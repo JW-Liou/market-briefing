@@ -1,0 +1,218 @@
+{
+  "id": "2026-12-07-pm",
+  "edition": "pm",
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T21:15:00+08:00",
+  "window_start": "2026-12-06T20:56:00+08:00",
+  "headline": "輝達內控風暴加上 AI 營收疑慮，台股暴跌 2,077 點、創史上第 4 大跌點；週三 Fed 升息與輝達財報期限是下一關",
+  "news": [
+    {
+      "time": "2026-12-07T14:10:00+08:00",
+      "title": "台積電跌 120 元，大盤重挫 2,077 點失守 39,000 點，創史上第 4 大收盤跌點",
+      "source": "鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6682945",
+      "impact": "bearish",
+      "importance": 5,
+      "tickers": [{"code": "2330", "name": "台積電", "market": "TW"}, {"code": "2308", "name": "台達電", "market": "TW"}],
+      "why": "加權指數收 38,886 點、跌 5.07%，櫃買跌 5.59%，上市櫃逾百檔跌停。主因是輝達內控問題與 AI 需求疑慮，市場擔心台灣 AI 供應鏈的訂單能見度。"
+    },
+    {
+      "time": "2026-12-07T19:00:00+08:00",
+      "title": "輝達延後申報 10-Q，承認財報內控有「重大缺陷」，過去的內控結論不應再被依賴",
+      "source": "BigGo Finance",
+      "url": "https://finance.biggo.com/news/01cff8d4-4574-4f92-b4b9-c28e3f254f25",
+      "impact": "bearish",
+      "importance": 5,
+      "tickers": [{"code": "NVDA", "name": "輝達", "market": "US"}, {"code": "2330", "name": "台積電", "market": "TW"}, {"code": "2382", "name": "廣達", "market": "TW"}],
+      "why": "這是輝達 2006 年以來首次延遲例行申報。董事會的調查涵蓋黃仁勳的個人關係，以及是否違反出口管制。公司稱不需重編過去財報，預計週三（12/9）前補交。補交內容是否乾淨，將決定 AI 供應鏈能否止穩。"
+    },
+    {
+      "time": "2026-12-07T18:51:00+08:00",
+      "title": "美股期貨漲跌互見，投資人備戰 Fed 決議；輝達、微軟、甲骨文成焦點",
+      "source": "Stocktwits / Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-futures-mixed-investors-brace-105117723.html",
+      "impact": "bearish",
+      "importance": 4,
+      "tickers": [{"code": "ORCL", "name": "甲骨文", "market": "US"}, {"code": "NVDA", "name": "輝達", "market": "US"}, {"code": "MSFT", "name": "微軟", "market": "US"}],
+      "why": "Nasdaq 100 期貨相對弱勢。甲骨文盤前續跌，原因是市場傳出 OpenAI 第四季營收未達內部目標、年化營收兩個月停在 500 億美元，而甲骨文與 OpenAI 簽有 3,000 億美元的雲端合約，AI 資本支出能否回收再受質疑。"
+    },
+    {
+      "time": "2026-12-07T19:30:00+08:00",
+      "title": "韓國 NHN Cloud 光州 AI 資料中心遭駭，疑利用輝達 GPU 驅動程式漏洞；輝達盤前再跌",
+      "source": "GuruFocus",
+      "url": "https://www.gurufocus.com/news/9241616/nvda-shares-dip-as-nhn-cloud-reports-gpu-driverlinked-data-center-breach",
+      "impact": "bearish",
+      "importance": 3,
+      "tickers": [{"code": "NVDA", "name": "輝達", "market": "US"}],
+      "why": "這是在內控風波之外的第二個利空，延長期間股價跌逾 2%。目前尚未確認個資外洩，也未公布漏洞編號，實質影響有限，但會加重短線賣壓。"
+    },
+    {
+      "time": "2026-12-07T19:00:00+08:00",
+      "title": "非農意外減少，美元漲勢面臨 Fed 考驗；市場仍有 96% 機率押注本週升息一碼",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/07/dollar-rally-fed-jobs-report.html",
+      "impact": "bearish",
+      "importance": 5,
+      "tickers": [],
+      "why": "11 月非農減少 6,000 人（預期增加 8.6 萬），但 CME FedWatch 仍反映 12/8–9 會議約 96% 機率升息一碼至 4.00%–4.25%。在景氣轉弱時升息，對高估值科技股最不利。美 10 年債殖利率約 5.03%。"
+    },
+    {
+      "time": "2026-12-07T20:30:00+08:00",
+      "title": "特斯拉與 SpaceX 終止合併談判，雙方無法就估值與條件達成共識",
+      "source": "Forbes",
+      "url": "https://www.forbes.com/sites/siladityaray/2026/12/07/elon-musks-tesla-and-spacex-terminate-merger-talks-after-failing-to-agree-on-valuation/",
+      "impact": "bearish",
+      "importance": 3,
+      "tickers": [{"code": "TSLA", "name": "特斯拉", "market": "US"}],
+      "why": "特斯拉申報文件確認，雙方特別委員會已解散。特斯拉股價應聲重挫約 8–9%，合併題材原本是支撐股價的重要理由，今晚美股將加重科技股的賣壓。"
+    },
+    {
+      "time": "2026-12-07T20:00:00+08:00",
+      "title": "Nasdaq 期貨走低，特斯拉重挫、輝達回落（CNBC 盤前即時更新）",
+      "source": "CNBC",
+      "url": "https://cnbc.com/2026/12/06/stock-market-today-live-updates.html",
+      "impact": "bearish",
+      "importance": 3,
+      "tickers": [{"code": "NVDA", "name": "輝達", "market": "US"}, {"code": "TSLA", "name": "特斯拉", "market": "US"}],
+      "why": "美國司法部長表示，目前沒有證據起訴黃仁勳或輝達任何人，算是消除了最壞情境；但 Fed 決議前資金仍偏保守，今晚美股開盤方向將影響明天台股能否止跌。"
+    },
+    {
+      "time": "2026-12-07T13:43:00+08:00",
+      "title": "史上第 4 慘：輝達供應鏈奇鋐、台達電跌停",
+      "source": "Yahoo 股市",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B2%E4%B8%8A%E7%AC%AC4%E6%85%98-%E5%8F%B0%E8%82%A1%E6%94%B6%E7%9B%A4%E6%9A%B4%E8%B7%8C2077%E9%BB%9E-%E8%BC%9D%E9%81%94%E4%BE%9B%E6%87%89%E9%8F%88%E5%A5%87%E9%8B%90-%E5%8F%B0%E9%81%94%E9%9B%BB%E8%B7%8C%E5%81%9C-054329609.html",
+      "impact": "bearish",
+      "importance": 4,
+      "tickers": [{"code": "2308", "name": "台達電", "market": "TW"}, {"code": "3017", "name": "奇鋐", "market": "TW"}],
+      "why": "台達電跌停，收 1,080 元，但外資逆勢買超 1,255 張、投信站在賣方。電源與散熱是 AI 伺服器漲幅最大的族群，這次修正也最重。"
+    },
+    {
+      "time": "2026-12-07T16:25:00+08:00",
+      "title": "PCB 綠光罩頂：17 檔跌停，富喬、台光電、欣興、金居都亮燈",
+      "source": "Yahoo 股市",
+      "url": "https://tw.stock.yahoo.com/news/pcb%E7%B6%A0%E5%85%89%E7%BD%A9%E9%A0%82-%E9%80%99%E6%AA%94-%E7%B4%AF%E6%BC%B241-%E5%BE%8C%E5%90%8C17%E6%AA%94%E8%B7%8C%E5%81%9C-%E5%AF%8C%E5%96%AC-082500872.html",
+      "impact": "bearish",
+      "importance": 4,
+      "tickers": [{"code": "2383", "name": "台光電", "market": "TW"}, {"code": "2368", "name": "金像電", "market": "TW"}, {"code": "3037", "name": "欣興", "market": "TW"}, {"code": "6274", "name": "台燿", "market": "TW"}],
+      "why": "銅箔基板與 ABF 載板全面跌停：台光電收 4,025 元，金像電、聯茂、台燿、欣興、景碩、南電、臻鼎-KY 同步跌停。高檔族群出現多殺多，要留意後續有沒有融資斷頭的連鎖賣壓。"
+    },
+    {
+      "time": "2026-12-07T15:10:00+08:00",
+      "title": "三大法人賣超台股 207.31 億元，外資賣超較上週五明顯收斂",
+      "source": "中央社",
+      "url": "https://www.cna.com.tw/news/afe/202612070143.aspx",
+      "impact": "bearish",
+      "importance": 4,
+      "tickers": [],
+      "why": "外資賣超 107.07 億元、投信賣超 67.78 億元、自營商賣超 32.46 億元。指數暴跌 5%，法人賣超卻比上週五的 412 億元還少，代表這次下殺主要是散戶與融資的恐慌賣壓，不是法人大舉撤出。"
+    },
+    {
+      "time": "2026-12-07T16:00:00+08:00",
+      "title": "台積電創收盤第 3 大跌點，盤中零股成交金額冠全台股",
+      "source": "中央社",
+      "url": "https://www.cna.com.tw/news/afe/202612070177.aspx",
+      "impact": "bearish",
+      "importance": 4,
+      "tickers": [{"code": "2330", "name": "台積電", "market": "TW"}],
+      "why": "台積電收 2,140 元、跌 5.31%，市值蒸發約 3.11 兆元。盤中零股新制首日，台積電零股成交 72.27 億元居冠，顯示散戶積極逢低承接。"
+    },
+    {
+      "time": "2026-12-07T15:30:00+08:00",
+      "title": "台積電第三度跌破年線，投信賣超直逼外資；成交值排行有三檔跌停",
+      "source": "經濟日報",
+      "url": "https://money.udn.com/money/story/5607/9925382",
+      "impact": "bearish",
+      "importance": 3,
+      "tickers": [{"code": "2330", "name": "台積電", "market": "TW"}],
+      "why": "台積電跌破年線，技術面轉弱。投信在年底作帳期反手賣超，力道接近外資，短線籌碼面偏空。"
+    },
+    {
+      "time": "2026-12-07T16:30:00+08:00",
+      "title": "股匯脫鉤：台股崩跌，新台幣逆勢升值 2.6 分，收 32.955 元",
+      "source": "鉅亨網",
+      "url": "https://news.cnyes.com/news/id/6683013",
+      "impact": "neutral",
+      "importance": 3,
+      "tickers": [],
+      "why": "外資賣超收斂，資金沒有大舉匯出，新台幣反而守住 33 元關卡。第四季以來新台幣已貶約 3.3%，是亞幣最弱，12/17 央行理監事會的匯率考量會是焦點。"
+    },
+    {
+      "time": "2026-12-07T15:00:00+08:00",
+      "title": "盤中零股新制上路首日，散戶狂搶台積電、元大台灣 50",
+      "source": "中時新聞網",
+      "url": "https://www.chinatimes.com/realtimenews/20261207003849-260410",
+      "impact": "neutral",
+      "importance": 2,
+      "tickers": [{"code": "2330", "name": "台積電", "market": "TW"}, {"code": "0050", "name": "元大台灣50", "market": "TW"}],
+      "why": "新制首日就遇上暴跌，零股買盤集中在權值龍頭與市值型 ETF，顯示散戶傾向分批承接，而不是恐慌出場，有助於緩和權值股的跌勢。"
+    },
+    {
+      "time": "2026-12-07T16:00:00+08:00",
+      "title": "全球股市週一多數下跌，AI 相關股仍受市場戒慎",
+      "source": "CP24 / AP",
+      "url": "https://www.cp24.com/news/money/2026/12/07/global-shares-mostly-decline-as-caution-sets-in-over-ai-related-shares/",
+      "impact": "bearish",
+      "importance": 3,
+      "tickers": [],
+      "why": "日經 225 跌 0.5%、收 59,623 點，歐股開低。台股跌幅明顯大於日韓，反映台股 AI 硬體占比極高，對輝達消息最敏感。"
+    },
+    {
+      "time": "2026-12-07T17:00:00+08:00",
+      "title": "法國興業銀行：Fed 將在 12 月與 1 月各升息一碼，終端利率看 4.375%",
+      "source": "FinScans",
+      "url": "https://finscans.com/news/2026/12/07/societe-generale-sees-usd-strength-as-fed-targets-4375",
+      "impact": "bearish",
+      "importance": 2,
+      "tickers": [],
+      "why": "如果週三 Fed 的點陣圖或記者會偏鷹，暗示 1 月續升，高估值科技股與成長股的評價壓力會再增加；反之，若暗示這是最後一次升息，可能成為反彈的觸發點。"
+    }
+  ],
+  "market": [
+    {"name": "加權指數", "value": "38,886.28", "change_pct": -5.07},
+    {"name": "櫃買指數", "value": "300.13", "change_pct": -5.59},
+    {"name": "台積電", "value": "2,140", "change_pct": -5.31},
+    {"name": "台積電 ADR（12/4）", "value": "358.41", "change_pct": -4.69},
+    {"name": "費城半導體（12/4）", "value": "9,362.48", "change_pct": -6.40},
+    {"name": "Nasdaq（12/4）", "value": "跌 586 點", "change_pct": -2.37},
+    {"name": "S&P 500（12/4）", "value": "—", "change_pct": -1.47},
+    {"name": "道瓊（12/4）", "value": "—", "change_pct": -0.77},
+    {"name": "日經 225", "value": "59,623.36", "change_pct": -0.5},
+    {"name": "美元／台幣", "value": "32.955", "change_pct": -0.08},
+    {"name": "美 10 年債殖利率", "value": "約 5.03%"}
+  ],
+  "stocks": [
+    {"code": "2330", "name": "台積電", "market": "TW", "note": "收 2,140 元、跌 5.31%，第三度跌破年線；外資與投信同步賣超，但零股買盤踴躍。週三輝達財報補件與 Fed 決議是兩大關卡。"},
+    {"code": "2308", "name": "台達電", "market": "TW", "note": "跌停，收 1,080 元，外資逆勢買超 1,255 張，籌碼面與股價走勢出現背離，值得觀察明天是否打開跌停。"},
+    {"code": "2383", "name": "台光電", "market": "TW", "note": "跌停，收 4,025 元，CCL 族群領跌；前波漲幅大，獲利了結賣壓重。"},
+    {"code": "3017", "name": "奇鋐", "market": "TW", "note": "散熱龍頭跌停，與輝達出貨連動最直接。"},
+    {"code": "3037", "name": "欣興", "market": "TW", "note": "ABF 載板三雄（欣興、景碩、南電）同步跌停。"},
+    {"code": "NVDA", "name": "輝達", "market": "US", "note": "上週五跌 7.8%，盤前再受韓國資料中心遭駭消息拖累；週三前補交 10-Q 是最大變數。"},
+    {"code": "ORCL", "name": "甲骨文", "market": "US", "note": "上週五跌 9.4%，OpenAI 營收不如預期，直接衝擊其 3,000 億美元的雲端合約前景。"},
+    {"code": "TSLA", "name": "特斯拉", "market": "US", "note": "與 SpaceX 終止合併談判，股價重挫約 8–9%。"},
+    {"code": "AVGO", "name": "博通", "market": "US", "note": "週三（12/9）盤後公布財報，是本週檢驗 AI 需求的最重要指標。"}
+  ],
+  "themes": [
+    {"title": "AI 供應鏈信心危機", "body": "輝達治理問題（延遲 10-Q、內控缺陷、出口管制調查）和 OpenAI 營收不如預期同時爆發，市場開始質疑 AI 資本支出能否回收。台股受傷最重的是前波漲最多的電源、散熱、PCB、CCL 與 ABF 載板。短線關鍵在週三：輝達補件是否乾淨、博通財報能否穩住需求預期。"},
+    {"title": "升息循環中的評價壓力", "body": "Fed 幾乎確定在 12/9 升息一碼，美 10 年債殖利率仍在 5% 以上。台灣央行 12/17 也有約七成機率升息半碼。利率上行加上景氣轉弱（非農轉負），對高本益比的科技股是雙重壓力。"},
+    {"title": "籌碼：散戶恐慌大於法人撤退", "body": "大盤跌 5%，三大法人卻只賣超 207 億元，外資賣超比上週五大幅收斂，新台幣還逆勢升值。這次的下殺比較像融資與散戶的恐慌賣壓。如果美股止穩，台股反彈的力道可能比預期強；但要留意融資追繳可能帶來的連續賣壓。"}
+  ],
+  "outlook": [
+    "今晚美股：觀察輝達、甲骨文能否止跌，以及費半是否延續跌勢，這將直接決定明天台股開盤方向。",
+    "台達電在跌停價外資仍有買超，明天是否打開跌停，可視為 AI 硬體股情緒的溫度計。",
+    "PCB／CCL 族群前波漲幅大，跌停後要留意融資斷頭的連鎖賣壓，先別急著搶反彈。",
+    "週三（12/9）是本週最關鍵的一天：輝達 10-Q 期限、博通財報、Fed 決議三件事同時落在這天（Fed 決議約台灣時間 12/10 凌晨 3 點公布）。"
+  ],
+  "predictions": [
+    {"target": "2330", "direction": "down", "horizon": "1w", "reason": "第三度跌破年線，投信與外資同步賣超，週三有輝達補件、博通財報與 Fed 升息三大不確定性，一週內難以收復今天的跌幅。"},
+    {"target": "NVDA", "direction": "up", "horizon": "1w", "reason": "公司表示不需重編財報，司法部長也表示目前沒有起訴證據；若週三如期補交 10-Q，最壞情境可望解除，股價有機會出現解套反彈。"},
+    {"target": "2383", "direction": "down", "horizon": "1d", "reason": "CCL 族群 17 檔跌停、前波漲幅大，高檔多殺多加上融資壓力，隔日通常還有延續賣壓。"}
+  ],
+  "review": [],
+  "calendar": [
+    {"date": "2026-12-08 ~ 12-09", "event": "美國 Fed FOMC 會議（決議約台灣時間 12/10 03:00 公布），市場預期升息一碼"},
+    {"date": "2026-12-09", "event": "輝達 10-Q 延期申報期限（公司預計在此日前補交）"},
+    {"date": "2026-12-09", "event": "博通（AVGO）、Adobe 公布財報（美股盤後，約台灣時間 12/10 清晨）"},
+    {"date": "2026-12-17", "event": "台灣央行第 4 季理監事會，市場預期約七成機率升息半碼"},
+    {"date": "12 月中（未確認）", "event": "甲骨文（ORCL）財報，日期尚待公司公告"}
+  ]
+}
