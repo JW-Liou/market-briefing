@@ -47,6 +47,14 @@ def _page(title: str, body: str) -> str:
     )
 
 
+def search_form(action: str, value: str = "") -> str:
+    """A GET form that sends field q to the stock page; stock.html upgrades it with live suggestions."""
+    return (f'<form class="search" action="{e(action)}" method="get" role="search">'
+            f'<input id="q" name="q" type="search" value="{e(value)}" placeholder="搜尋代號或名稱，例如 2330、台積" '
+            'autocomplete="off" enterkeyhint="search" aria-label="搜尋個股">'
+            '<button type="submit">搜尋</button></form>')
+
+
 def _change_class(pct) -> str:
     if not isinstance(pct, (int, float)) or pct == 0:
         return "flat"
@@ -181,8 +189,36 @@ def render_archive(reports: list) -> str:
     return _page(f"歷史報告｜{SITE_TITLE}", body)
 
 
-def build_site(reports_dir: Path, out_dir: Path) -> list:
+def _load_predictions(path: Path) -> list:
+    if not path.exists():
+        return []
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            print(f"warning: {path.name}: skipped a malformed line", file=sys.stderr)
+    return [r for r in rows if isinstance(r, dict) and r.get("target")]
+
+
+def _load_market(path: Path):
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def build_site(reports_dir: Path, out_dir: Path, predictions_path: Path = None) -> list:
+    """Validate every report, then write the report pages, archive and stock page data into out_dir.
+
+    predictions_path defaults to <reports_dir>/../knowledge/predictions.jsonl.
+    """
+    from stock_pages import build_stock_data  # imported here: stock_pages imports this module
+
     reports_dir, out_dir = Path(reports_dir), Path(out_dir)
+    if predictions_path is None:
+        predictions_path = reports_dir.parent / "knowledge" / "predictions.jsonl"
     reports, problems = [], []
     for path in sorted(reports_dir.glob("*.json")):
         try:
@@ -217,6 +253,8 @@ def build_site(reports_dir: Path, out_dir: Path) -> list:
     (archive / "index.html").write_text(render_archive(reports), encoding="utf-8")
     (out_dir / "index.html").write_text(render_report(reports[0], "archive/index.html"), encoding="utf-8")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
+    build_stock_data(reports, _load_predictions(Path(predictions_path)),
+                     _load_market(out_dir / "data" / "market.json"), out_dir)
     return [r["id"] for r in reports]
 
 
