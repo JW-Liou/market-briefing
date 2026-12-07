@@ -1,3 +1,4 @@
 {"target": "2330", "direction": "down", "horizon": "1w", "reason": "第三度跌破年線，投信與外資同步賣超，週三有輝達補件、博通財報與 Fed 升息三大不確定性，一週內難以收復今天的跌幅。", "report_id": "2026-12-07-pm", "status": "pending", "note": ""}
 {"target": "NVDA", "direction": "up", "horizon": "1w", "reason": "公司表示不需重編財報，司法部長也表示目前沒有起訴證據；若週三如期補交 10-Q，最壞情境可望解除，股價有機會出現解套反彈。", "report_id": "2026-12-07-pm", "status": "pending", "note": ""}
 {"target": "2383", "direction": "down", "horizon": "1d", "reason": "CCL 族群 17 檔跌停、前波漲幅大，高檔多殺多加上融資壓力，隔日通常還有延續賣壓。", "report_id": "2026-12-07-pm", "status": "pending", "note": ""}
+{"target": "2330", "direction": "down", "horizon": "1d", "reason": "台積電 ADR 收 340.80 美元、跌 4.91%，台積電期貨夜盤跌 19 元，今天現貨開盤仍有補跌壓力。", "report_id": "2026-12-08-am", "status": "pending", "note": ""}
