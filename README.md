@@ -2,7 +2,7 @@
 
 由 Claude 雲端排程每天自動產出的台股與美股消息面簡報。
 
-- **最新一期**：`https://<你的 GitHub 帳號>.github.io/market-briefing/`
+- **最新一期**：`https://jw-liou.github.io/market-briefing/`
 - **盤前版**：週一至週六 07:30（台北時間）
 - **盤後版**：週一至週五 15:00（台北時間）
 
