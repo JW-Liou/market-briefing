@@ -91,12 +91,13 @@ python scripts/predictions.py pending
 ### 5. 產出與檢查
 
 1. 把報告寫成 `reports/<id>.json`（UTF-8）。`market` 的 `value` 一律是字串（例如 `"23,456.78"`）；`change_pct` 是數字。
-2. 執行 `python scripts/build_site.py`。有 error 就修正**本期** JSON 後重跑，最多重試 3 次。修正規則：
+2. 執行 `python scripts/fetch_market.py`，更新個股頁用的上市櫃名錄與收盤行情（`docs/data/market.json`）。失敗時不要重試，也不要擋發布：舊檔會保留，繼續往下做，並在最後回報中註明「行情未更新」。
+3. 執行 `python scripts/build_site.py`。有 error 就修正**本期** JSON 後重跑，最多重試 3 次。修正規則：
    - 新聞早於 `window_start`（舊聞）：**刪掉這則**，絕不改它的 `time`，也絕不把 `window_start` 往前調。
    - 新聞晚於 `generated_at`：把 `generated_at` 更新為現在時間。
    - 3 次後仍失敗：不要 commit、不要 push，回報錯誤訊息後結束。
    warning 要看過，判斷是否合理。
-3. 執行 `python scripts/predictions.py add reports/<id>.json`。
+4. 執行 `python scripts/predictions.py add reports/<id>.json`，再執行一次 `python scripts/build_site.py`，讓個股頁也收進本期的預判。
 
 ### 6. 更新筆記
 
@@ -118,7 +119,7 @@ push 失敗時：
 2. 如果發生衝突：
    1. `git rebase --abort`。
    2. 檢查 `origin/main` 上是否已經有 `reports/<id>.json`。有的話代表別的執行已經發布過這期，直接結束。
-   3. 沒有的話：先把本期的 `reports/<id>.json` 和 `predictions` 備份到暫存位置，執行 `git reset --hard origin/main`，把本期 JSON 放回 `reports/`，再重跑第 5 步的 build 和 `predictions.py add`，重新 commit 後再 push。
+   3. 沒有的話：先把本期的 `reports/<id>.json` 和 `predictions` 備份到暫存位置，執行 `git reset --hard origin/main`，把本期 JSON 放回 `reports/`，再重跑第 5 步的第 2 到 4 點（行情、build、`predictions.py add` 與第二次 build），重新 commit 後再 push。
 3. 如果 push 被拒絕（權限不允許推到 main）：改成 `git push origin HEAD:claude/report-<id>`，並在回報中明確說「未發布到網站，需要開放推送到 main」。
 
 最後回報這期的 id、新聞則數、驗證了幾則預判，以及是否成功發布。
