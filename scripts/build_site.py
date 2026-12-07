@@ -7,6 +7,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 from report_schema import validate_report
 
@@ -61,16 +62,21 @@ def _change_class(pct) -> str:
     return "up" if pct > 0 else "down"
 
 
-def _tickers(tickers) -> str:
+def _stock_href(base: str, code) -> str:
+    return f"{base}stock.html?code={quote(str(code), safe='')}"
+
+
+def _tickers(tickers, base: str = "") -> str:
     if not tickers:
         return ""
     chips = "".join(
-        f'<span class="tk">{e(t["code"])} {e(t["name"])}<small>{e(t["market"])}</small></span>' for t in tickers
+        f'<a class="tk" href="{e(_stock_href(base, t["code"]))}">{e(t["code"])} {e(t["name"])}'
+        f'<small>{e(t["market"])}</small></a>' for t in tickers
     )
     return f'<div class="tickers">{chips}</div>'
 
 
-def _news_section(news) -> str:
+def _news_section(news, base: str = "") -> str:
     if not news:
         return '<div class="card empty">本期無重大新聞</div>'
     ordered = sorted(news, key=lambda n: (-n["importance"], -_tpe(n["time"]).timestamp()))
@@ -84,7 +90,7 @@ def _news_section(news) -> str:
             f'<span class="stars" title="重要度 {n["importance"]}/5">{stars}</span></div>'
             f'<h3>{e(n["title"])}</h3>'
             f'<p class="why"><b>為什麼重要：</b>{e(n["why"])}</p>'
-            f'{_tickers(n.get("tickers"))}'
+            f'{_tickers(n.get("tickers"), base)}'
             f'<div class="src">來源：<a href="{e(n["url"])}" target="_blank" rel="noopener">{e(n["source"])} ↗</a></div>'
             "</article>"
         )
@@ -104,9 +110,9 @@ def _market_section(items) -> str:
     return f'<div class="grid">{"".join(cells)}</div>'
 
 
-def _stocks_section(items) -> str:
+def _stocks_section(items, base: str = "") -> str:
     return "\n".join(
-        f'<div class="card"><b>{e(s["code"])} {e(s["name"])}</b> <span class="tk">{e(s.get("market", ""))}</span>'
+        f'<div class="card"><b><a href="{e(_stock_href(base, s["code"]))}">{e(s["code"])} {e(s["name"])}</a></b> <span class="tk">{e(s.get("market", ""))}</span>'
         f'<div>{e(s["note"])}</div></div>' for s in items
     )
 
@@ -149,10 +155,11 @@ def _footer(archive_href: str, home_href: str) -> str:
 def render_report(report: dict, archive_href: str, home_href: str = "index.html") -> str:
     edition = EDITION_LABEL.get(report["edition"], report["edition"])
     updated = _tpe(report["generated_at"]).strftime("%Y/%m/%d %H:%M")
-    sections = [("news", "最新重點新聞", _news_section(report.get("news", [])))]
+    base = home_href[: -len("index.html")] if home_href.endswith("index.html") else ""
+    sections = [("news", "最新重點新聞", _news_section(report.get("news", []), base))]
     optional = [
         ("market", "市場數字", report.get("market"), _market_section),
-        ("stocks", "重點個股", report.get("stocks"), _stocks_section),
+        ("stocks", "重點個股", report.get("stocks"), lambda items: _stocks_section(items, base)),
         ("themes", "產業與主題", report.get("themes"), _themes_section),
         ("review", "上期預判檢討", report.get("review"), _review_section),
         ("calendar", "近期行事曆", report.get("calendar"), _calendar_section),
@@ -171,6 +178,7 @@ def render_report(report: dict, archive_href: str, home_href: str = "index.html"
         f'<header class="top"><div class="brand">{e(SITE_TITLE)}</div>'
         f'<div class="meta"><span class="edition">{e(edition)}</span>{e(report["date"])} · 更新 {e(updated)}</div>'
         f'<h1>{e(report["headline"])}</h1></header>\n'
+        f'{search_form(base + "stock.html")}\n'
         f'<nav class="toc">{toc}</nav>\n'
         + "\n".join(f'<section id="{k}"><h2>{t}</h2>\n{html}\n</section>' for k, t, html in sections)
         + "\n" + _footer(archive_href, home_href)

@@ -20,6 +20,19 @@ class RenderReportTest(unittest.TestCase):
         self.assertIn("A&lt;b&gt;&amp;", out)
         self.assertNotIn("A<b>", out)
 
+    def test_render_has_search_form(self):
+        out = render_report(valid_report(), "archive/index.html")
+        self.assertIn('<form class="search" action="stock.html"', out)
+        self.assertIn('name="q"', out)
+        archived = render_report(valid_report(), "index.html", home_href="../index.html")
+        self.assertIn('action="../stock.html"', archived)
+
+    def test_ticker_chip_links_stock_page(self):
+        out = render_report(valid_report(), "archive/index.html")
+        self.assertIn('<a class="tk" href="stock.html?code=2330">', out)
+        archived = render_report(valid_report(), "index.html", home_href="../index.html")
+        self.assertIn('href="../stock.html?code=2330"', archived)
+
     def test_render_empty_news(self):
         r = valid_report()
         r["news"] = []
