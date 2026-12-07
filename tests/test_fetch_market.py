@@ -1,9 +1,13 @@
+import json
 import sys
+import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
+import fetch_market as fm  # noqa: E402
 from fetch_market import merge, parse_isin, parse_tpex_quotes, parse_twse_quotes  # noqa: E402
 
 TD = '<td bgcolor=#FAFAD2>{}</td>'
@@ -106,6 +110,66 @@ class FetchMarketTest(unittest.TestCase):
         self.assertIsNone(by["9999"]["pct"])
         self.assertEqual(out["dates"], {"上市": "2026-12-07", "上櫃": "2026-12-07"})
         self.assertEqual([s["c"] for s in out["stocks"]], sorted(by))
+
+
+
+BIG_ISIN = ("<table>" + isin_header("股票")
+            + "".join(isin_row(f"{c}　公司{c}", "TW", "2000/01/01", "上市", "其他業", "ESVUFR", "") for c in range(1000, 1600))
+            + "</table>").encode("cp950")
+EMPTY_TWSE = json.dumps({"stat": "很抱歉，沒有符合條件的資料!", "tables": []}).encode()
+
+
+class FetchAllTest(unittest.TestCase):
+    """fetch_all with the network stubbed: it must never leave a broken or partial market.json."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.out = Path(self.tmp.name) / "data" / "market.json"
+        self.requests, self.sleeps = [], []
+        self.orig = (fm._get, fm._sleep)
+        fm._sleep = self.sleeps.append
+
+    def tearDown(self):
+        fm._get, fm._sleep = self.orig
+        self.tmp.cleanup()
+
+    def stub(self, twse_by_date, tpex=None):
+        def get(url):
+            self.requests.append(url)
+            if "isin" in url:
+                return BIG_ISIN
+            if "MI_INDEX" in url:
+                ymd = url.split("date=")[1][:8]
+                return twse_by_date.get(ymd, EMPTY_TWSE)
+            return json.dumps(TPEX_ROWS if tpex is None else tpex).encode()
+        fm._get = get
+
+    def twse_requests(self):
+        return [u.split("date=")[1][:8] for u in self.requests if "MI_INDEX" in u]
+
+    def test_holiday_walks_back_skipping_weekends_with_pauses(self):
+        friday = dict(TWSE_JSON, date="20261204")
+        self.stub({"20261204": json.dumps(friday).encode()})
+        self.assertEqual(fm.fetch_all(self.out, date(2026, 12, 7)), 0)  # Monday, a holiday in this stub
+        self.assertEqual(self.twse_requests(), ["20261207", "20261204"])  # no Sat/Sun requests
+        self.assertEqual(len(self.sleeps), 1)
+        self.assertGreaterEqual(self.sleeps[0], 2)
+        data = json.loads(self.out.read_text(encoding="utf-8"))
+        self.assertEqual(data["dates"]["上市"], "2026-12-04")
+        self.assertGreater(len(data["stocks"]), 600)
+
+    def test_throttle_page_keeps_old_file(self):
+        self.out.parent.mkdir(parents=True)
+        self.out.write_text('{"old": true}', encoding="utf-8")
+        self.stub({"20261207": b"<html>too many requests</html>"})
+        self.assertEqual(fm.fetch_all(self.out, date(2026, 12, 7)), 1)
+        self.assertEqual(self.out.read_text(encoding="utf-8"), '{"old": true}')
+        self.assertEqual(list(self.out.parent.iterdir()), [self.out])
+
+    def test_empty_tpex_returns_1_and_writes_nothing(self):
+        self.stub({"20261207": json.dumps(TWSE_JSON).encode()}, tpex=[])
+        self.assertEqual(fm.fetch_all(self.out, date(2026, 12, 7)), 1)
+        self.assertFalse(self.out.exists())
 
 
 if __name__ == "__main__":

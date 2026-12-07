@@ -1,15 +1,17 @@
-"""Build the stock search page: docs/data/mentions.json plus one static docs/stock.html.
+"""Build the stock search page: one static docs/stock.html plus the report data it reads.
 
-stock.html renders a stock in the browser from data/market.json (written by fetch_market.py)
-and data/mentions.json (everything our reports said about each code).
-"""
+stock.html renders a stock in the browser from data/market.json (written by fetch_market.py),
+data/mentions-index.json (searchable codes) and data/m/<code>.json (everything our reports said
+about that code, loaded only when the stock is opened)."""
 import json
 import re
+import shutil
 from pathlib import Path
 
 from build_site import (DISCLAIMER, EDITION_LABEL, SITE_TITLE, _page, _tpe, e, search_form)
 
 TW_CODE = re.compile(r"^\d{4,6}[A-Z]?$")
+SAFE_CODE = re.compile(r"^[A-Z0-9][A-Z0-9.\-]{0,11}$")  # also the file name under data/m/
 MARKET_LABEL = {"TW": "台股", "US": "美股"}
 
 
@@ -27,6 +29,8 @@ def collect_mentions(reports: list, predictions: list) -> dict:
 
     def entry(code, name="", market=""):
         code = str(code).strip().upper()
+        if not SAFE_CODE.match(code):  # not a ticker: keep it out of the index and the file system
+            return {"n": "", "m": "", "news": [], "notes": [], "preds": []}
         item = out.setdefault(code, {"n": "", "m": _market_of(code, market), "news": [], "notes": [], "preds": []})
         if name and not item["n"]:
             item["n"] = name
@@ -56,7 +60,9 @@ def collect_mentions(reports: list, predictions: list) -> dict:
 
 
 def build_stock_data(reports: list, predictions: list, market, out_dir: Path) -> None:
-    """Write <out_dir>/data/mentions.json and <out_dir>/stock.html."""
+    """Write <out_dir>/stock.html, a small search index <out_dir>/data/mentions-index.json
+    ({code: [name, market, mention count]}) and one <out_dir>/data/m/<code>.json per mentioned code,
+    so a phone downloads only the stock it opens."""
     out_dir = Path(out_dir)
     mentions = collect_mentions(reports, predictions)
     names = {s["c"]: s.get("n", "") for s in (market or {}).get("stocks", []) if isinstance(s, dict) and "c" in s}
@@ -64,9 +70,17 @@ def build_stock_data(reports: list, predictions: list, market, out_dir: Path) ->
         if not item["n"]:
             item["n"] = names.get(code, "")
     data_dir = out_dir / "data"
-    data_dir.mkdir(parents=True, exist_ok=True)
-    (data_dir / "mentions.json").write_text(
-        json.dumps(mentions, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
+    per_code = data_dir / "m"
+    shutil.rmtree(per_code, ignore_errors=True)  # codes no longer mentioned must not keep a page
+    per_code.mkdir(parents=True)
+    index = {}
+    for code, item in mentions.items():
+        index[code] = [item["n"], item["m"], len(item["news"]) + len(item["notes"]) + len(item["preds"])]
+        (per_code / f"{code}.json").write_text(
+            json.dumps(item, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (data_dir / "mentions-index.json").write_text(
+        json.dumps(index, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
+    (data_dir / "mentions.json").unlink(missing_ok=True)  # replaced by the split files
     (out_dir / "stock.html").write_text(render_stock_page(), encoding="utf-8")
 
 
@@ -95,7 +109,7 @@ var main = document.getElementById("main");
 var input = document.getElementById("q");
 var form = input.form;
 var sug = document.getElementById("sug");
-var mentions = {}, market = null, byCode = {}, index = [];
+var mindex = {}, market = null, byCode = {}, index = [];
 
 function el(tag, cls, text) {
   var x = document.createElement(tag);
@@ -125,10 +139,7 @@ function fmt(n, digits) {
   return Number(n).toLocaleString("en-US", {minimumFractionDigits: digits, maximumFractionDigits: digits});
 }
 function mmdd(iso) { return iso ? iso.slice(5, 7) + "/" + iso.slice(8, 10) : "不明"; }
-function hot(code) {
-  var m = mentions[code];
-  return m ? m.news.length + m.notes.length + m.preds.length : 0;
-}
+function hot(code) { return mindex[code] ? mindex[code][2] : 0; }
 function section(title, children) {
   var s = el("section");
   add(s, el("h2", null, title));
@@ -138,8 +149,8 @@ function section(title, children) {
 
 function buildIndex() {
   ((market && market.stocks) || []).forEach(function (s) { byCode[s.c] = s; });
-  Object.keys(mentions).forEach(function (c) {
-    if (!byCode[c]) byCode[c] = {c: c, n: mentions[c].n, m: mentions[c].m, i: ""};
+  Object.keys(mindex).forEach(function (c) {
+    if (!byCode[c]) byCode[c] = {c: c, n: mindex[c][0], m: mindex[c][1], i: ""};
   });
   index = Object.keys(byCode).map(function (c) { return byCode[c]; });
 }
@@ -188,7 +199,7 @@ function render(nodes, title) {
   document.title = (title ? title + "｜" : "") + "個股查詢｜" + SITE;
 }
 function renderHome() {
-  var codes = Object.keys(mentions).sort(function (a, b) { return hot(b) - hot(a) || (a < b ? -1 : 1); });
+  var codes = Object.keys(mindex).sort(function (a, b) { return hot(b) - hot(a) || (a < b ? -1 : 1); });
   var nodes = [el("div", "card empty", "輸入代號或名稱，例如 2330、台積、NVDA")];
   if (codes.length) nodes.push(section("近期報告提到的個股", [hitList("hits", codes.slice(0, 30).map(function (c) { return byCode[c]; }))]));
   render(nodes, "");
@@ -269,7 +280,6 @@ function linksCard(s) {
 }
 function renderStock(code) {
   var s = byCode[code];
-  var m = mentions[code];
   if (!s) {
     var hits = search(code);
     var nodes = [el("div", "card empty", "找不到代號「" + code + "」。")];
@@ -278,11 +288,19 @@ function renderStock(code) {
     return;
   }
   input.value = "";
+  if (!hot(code)) return showStock(s, null, false);
+  getJSON("data/m/" + encodeURIComponent(code) + ".json").then(
+    function (m) { showStock(s, m, false); },
+    function () { showStock(s, null, true); });
+}
+function showStock(s, m, failed) {
   var head = el("header", "top");
   var meta = [s.m, s.i, s.d ? "上市日 " + s.d : ""].filter(Boolean).join(" · ");
   add(head, el("h1", null, s.c + " " + (s.n || "")), el("div", "meta", meta));
   var nodes = [head, quoteCard(s)];
-  if (!m || !hot(code)) {
+  if (failed) {
+    nodes.push(el("div", "card empty", "報告紀錄暫時無法載入，請稍後重新整理。"));
+  } else if (!m) {
     nodes.push(el("div", "card empty", "近期報告尚未提及"));
   } else {
     if (m.news.length) nodes.push(section("相關新聞（" + m.news.length + "）", m.news.map(newsCard)));
@@ -323,10 +341,10 @@ document.addEventListener("click", function (ev) {
 });
 
 Promise.all([
-  getJSON("data/mentions.json").catch(function () { return {}; }),
+  getJSON("data/mentions-index.json").catch(function () { return {}; }),
   getJSON("data/market.json").catch(function () { return null; })
 ]).then(function (res) {
-  mentions = res[0] || {};
+  mindex = res[0] || {};
   market = res[1];
   buildIndex();
   route();

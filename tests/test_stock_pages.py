@@ -80,17 +80,40 @@ class BuildStockDataTest(unittest.TestCase):
         self.assertNotIn("<script src", page)
         self.assertNotIn("innerHTML", page)
         self.assertIn("textContent", page)
-        self.assertIn("data/mentions.json", page)
+        self.assertIn("data/mentions-index.json", page)
+        self.assertIn("data/m/", page)
         self.assertIn("data/market.json", page)
         self.assertIn("不構成投資建議", page)
-        data = json.loads((self.root / "data" / "mentions.json").read_text(encoding="utf-8"))
-        self.assertIn("2330", data)
+
+    def test_mentions_split_into_small_index_and_per_code_files(self):
+        old, new = two_reports()
+        build_stock_data([old, new], PREDS, None, self.root)
+        index = json.loads((self.root / "data" / "mentions-index.json").read_text(encoding="utf-8"))
+        self.assertEqual(index["2330"], ["台積電", "台股", 6])  # 2 news + 2 notes + 2 preds
+        self.assertEqual(index["AVGO"], ["博通", "美股", 1])
+        tsmc = json.loads((self.root / "data" / "m" / "2330.json").read_text(encoding="utf-8"))
+        self.assertEqual([n["title"] for n in tsmc["news"]], ["新新聞", "舊新聞"])
+
+    def test_rebuild_drops_files_of_codes_no_longer_mentioned(self):
+        old, new = two_reports()
+        build_stock_data([old, new], PREDS, None, self.root)
+        build_stock_data([old], [], None, self.root)
+        self.assertFalse((self.root / "data" / "m" / "AVGO.json").exists())
+        self.assertTrue((self.root / "data" / "m" / "2330.json").exists())
+
+    def test_unsafe_code_is_not_written_outside_data_dir(self):
+        old, _ = two_reports()
+        old["news"][0]["tickers"].append({"code": "../../evil", "name": "x", "market": "US"})
+        build_stock_data([old], [], None, self.root)
+        self.assertFalse((self.root / "evil.json").exists())
+        index = json.loads((self.root / "data" / "mentions-index.json").read_text(encoding="utf-8"))
+        self.assertNotIn("../../EVIL", index)
 
     def test_market_names_fill_prediction_only_codes(self):
         market = {"stocks": [{"c": "2383", "n": "台光電", "m": "上市"}]}
         build_stock_data([], [dict(PREDS[0], target="2383")], market, self.root)
-        data = json.loads((self.root / "data" / "mentions.json").read_text(encoding="utf-8"))
-        self.assertEqual(data["2383"]["n"], "台光電")
+        index = json.loads((self.root / "data" / "mentions-index.json").read_text(encoding="utf-8"))
+        self.assertEqual(index["2383"][0], "台光電")
 
     def test_build_site_writes_stock_data(self):
         reports = self.root / "reports"
@@ -105,8 +128,8 @@ class BuildStockDataTest(unittest.TestCase):
             "".join(json.dumps(p, ensure_ascii=False) + "\n" for p in PREDS), encoding="utf-8")
         build_site(reports, out)
         self.assertTrue((out / "stock.html").exists())
-        data = json.loads((out / "data" / "mentions.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(data["2330"]["preds"]), 2)
+        data = json.loads((out / "data" / "m" / "2330.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(data["preds"]), 2)
 
 
 if __name__ == "__main__":

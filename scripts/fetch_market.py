@@ -6,6 +6,7 @@ On failure the previous market.json is kept and the script exits 1 with 行情�
 import json
 import re
 import sys
+import time
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -18,7 +19,10 @@ ISIN_URL = "https://isin.twse.com.tw/isin/C_public.jsp?strMode={mode}"
 TWSE_URL = "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date={ymd}&type=ALLBUT0999&response=json"
 TPEX_URL = "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes"
 
-KEEP_SECTIONS = {"股票", "ETF", "臺灣存託憑證"}
+WALK_BACK_PAUSE = 3  # seconds between MI_INDEX requests
+_sleep = time.sleep  # replaced in tests
+
+KEEP_SECTIONS ={"股票", "ETF", "臺灣存託憑證"}
 CODE_RE = re.compile(r"^([1-9]\d{3}|00\d{2,4}[A-Z]?)$")
 TAG_RE = re.compile(r"<[^>]+>")
 ROW_RE = re.compile(r"<tr>(.*?)</tr>", re.S)
@@ -141,19 +145,31 @@ def _get(url: str) -> bytes:
         return resp.read()
 
 
+def _json(raw: bytes, source: str):
+    try:
+        return json.loads(raw.decode("utf-8-sig"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        raise RuntimeError(f"{source} 回應不是 JSON（可能被限流）：{raw[:80]!r}") from None
+
+
 def fetch_all(out_path: Path, today: date) -> int:
     try:
         directory = []
         for mode, market in ((2, "上市"), (4, "上櫃")):
             html = _get(ISIN_URL.format(mode=mode)).decode("cp950", errors="replace")
             directory += parse_isin(html, market)
-        twse_day, twse = None, {}
-        for back in range(10):
+        twse_day, twse, asked = None, {}, 0
+        for back in range(10):  # walk back over holidays to the latest trading day
             d = today - timedelta(days=back)
-            twse_day, twse = parse_twse_quotes(json.loads(_get(TWSE_URL.format(ymd=d.strftime("%Y%m%d")))))
+            if d.weekday() >= 5:  # never a trading day: don't spend a request on it
+                continue
+            if asked:
+                _sleep(WALK_BACK_PAUSE)  # TWSE blocks clients that fire requests back to back
+            asked += 1
+            twse_day, twse = parse_twse_quotes(_json(_get(TWSE_URL.format(ymd=d.strftime("%Y%m%d"))), "TWSE"))
             if twse:
                 break
-        tpex_day, tpex = parse_tpex_quotes(json.loads(_get(TPEX_URL).decode("utf-8-sig")))
+        tpex_day, tpex = parse_tpex_quotes(_json(_get(TPEX_URL), "TPEx"))
         if len(directory) < 1000 or not twse or not tpex:
             raise RuntimeError(f"資料不完整：名錄 {len(directory)} 筆、上市行情 {len(twse)} 筆、上櫃行情 {len(tpex)} 筆")
     except Exception as exc:  # network, parse or completeness failure: keep the old file
