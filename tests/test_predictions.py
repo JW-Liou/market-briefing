@@ -50,6 +50,11 @@ class PredictionsTest(unittest.TestCase):
     def test_load_missing_file_is_empty(self):
         self.assertEqual(predictions.load(Path(self.tmp.name) / "nope.jsonl"), [])
 
+    def test_add_is_idempotent(self):
+        predictions.add(self.path, "2026-12-08-am", ITEMS)
+        predictions.add(self.path, "2026-12-08-am", ITEMS)
+        self.assertEqual(len(predictions.load(self.path)), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -29,6 +29,8 @@ def _save(path: Path, rows: list) -> None:
 
 def add(path: Path, report_id: str, items: list) -> None:
     rows = load(path)
+    if any(r.get("report_id") == report_id for r in rows):
+        return
     for item in items:
         rows.append({**item, "report_id": report_id, "status": "pending", "note": ""})
     _save(path, rows)

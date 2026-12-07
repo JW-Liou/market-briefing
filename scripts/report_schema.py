@@ -1,4 +1,5 @@
 """Validate a market-briefing report dict. Standard library only."""
+import re
 from datetime import datetime
 
 REQUIRED_TOP = ("id", "edition", "date", "generated_at", "window_start", "headline", "news")
@@ -9,6 +10,8 @@ DIRECTIONS = ("up", "down")
 HORIZONS = ("1d", "1w")
 RESULTS = ("correct", "wrong", "unclear")
 NEWS_MIN, NEWS_MAX = 15, 25
+
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 NEWS_KEYS = ("time", "title", "source", "url", "impact", "importance", "why")
 
@@ -38,8 +41,8 @@ def _check_list(data, key, required, errors, enums=None):
             if not _nonempty_str(item.get(k)):
                 errors.append(f"{key}[{i}].{k}: required non-empty string")
         for k, allowed in (enums or {}).items():
-            if k in item and item[k] not in allowed:
-                errors.append(f"{key}[{i}].{k}: must be one of {allowed}, got {item[k]!r}")
+            if item.get(k) not in allowed:
+                errors.append(f"{key}[{i}].{k}: must be one of {allowed}, got {item.get(k)!r}")
     return items
 
 
@@ -52,6 +55,9 @@ def validate_report(data):
     for key in REQUIRED_TOP:
         if key not in data:
             errors.append(f"{key}: missing")
+
+    if "date" in data and not (isinstance(data["date"], str) and DATE_RE.match(data["date"])):
+        errors.append(f"date: must be YYYY-MM-DD, got {data['date']!r}")
 
     edition = data.get("edition")
     if "edition" in data and edition not in EDITIONS:
@@ -67,6 +73,7 @@ def validate_report(data):
             if times[key] is None:
                 errors.append(f"{key}: must be ISO 8601 with timezone offset")
     window_start = times.get("window_start")
+    generated_at = times.get("generated_at")
 
     if "headline" in data and not _nonempty_str(data["headline"]):
         errors.append("headline: required non-empty string")
@@ -99,6 +106,8 @@ def validate_report(data):
                 errors.append(f"{p}.time: must be ISO 8601 with timezone offset")
             elif window_start is not None and t < window_start:
                 errors.append(f"{p}: time {item['time']} is before window_start (stale news)")
+            elif generated_at is not None and t > generated_at:
+                errors.append(f"{p}: time {item['time']} is after generated_at (future time)")
         tickers = item.get("tickers", [])
         if not isinstance(tickers, list):
             errors.append(f"{p}.tickers: must be a list")

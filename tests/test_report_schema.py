@@ -90,6 +90,33 @@ class ValidateReportTest(unittest.TestCase):
         validate_report(r)
         self.assertEqual(r, before)
 
+    def test_rejects_bad_date_format(self):
+        r = valid_report()
+        r["date"] = "../../evil"
+        r["id"] = "../../evil-am"
+        errors, _ = validate_report(r)
+        self.assertTrue(any(e.startswith("date") for e in errors), errors)
+
+    def test_rejects_news_after_generated_at(self):
+        r = valid_report()
+        r["news"][0]["time"] = "2026-12-08T09:00:00+08:00"
+        errors, _ = validate_report(r)
+        self.assertTrue(any("news[0]" in e and "generated_at" in e for e in errors), errors)
+
+    def test_rejects_prediction_missing_direction(self):
+        r = valid_report()
+        del r["predictions"][0]["direction"]
+        del r["review"][0]["result"]
+        errors, _ = validate_report(r)
+        self.assertTrue(any("predictions[0].direction" in e for e in errors), errors)
+        self.assertTrue(any("review[0].result" in e for e in errors), errors)
+
+    def test_rejects_numeric_market_value(self):
+        r = valid_report()
+        r["market"][0]["value"] = 23456
+        errors, _ = validate_report(r)
+        self.assertTrue(any("market[0].value" in e for e in errors), errors)
+
 
 if __name__ == "__main__":
     unittest.main()

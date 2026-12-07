@@ -39,7 +39,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:4px 0}
 .res.correct{background:#d9f5e6;color:#0b6b42}.res.wrong{background:#fde2e2;color:#a3121b}.res.unclear{background:var(--chip);color:var(--sub)}
 table.cal{width:100%;border-collapse:collapse;font-size:14.5px}
 table.cal td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
-table.cal td:first-child{white-space:nowrap;color:var(--sub);width:1%;padding-right:12px}
+table.cal td:first-child{color:var(--sub);width:7.5em;padding-right:12px}
 footer{margin-top:30px;font-size:13px;color:var(--sub);text-align:center;line-height:1.8}
 .list a.item{display:block}
 .list .item .h{font-weight:600;color:var(--ink)}

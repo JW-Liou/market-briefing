@@ -187,15 +187,22 @@ def build_site(reports_dir: Path, out_dir: Path) -> list:
     for path in sorted(reports_dir.glob("*.json")):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
             problems.append(f"{path.name}: cannot read JSON: {exc}")
             continue
         errors, warnings = validate_report(data)
+        if isinstance(data, dict) and data.get("id") is not None and path.name != f"{data['id']}.json":
+            errors.append(f"file name must be <id>.json ({data['id']}.json)")
         problems.extend(f"{path.name}: {err}" for err in errors)
         for w in warnings:
             print(f"warning: {path.name}: {w}", file=sys.stderr)
         if not errors:
             reports.append(data)
+    ordered = sorted(reports, key=lambda r: _tpe(r["generated_at"]))
+    for prev, cur in zip(ordered, ordered[1:]):
+        if _tpe(cur["window_start"]) < _tpe(prev["generated_at"]):
+            problems.append(f"{cur['id']}.json: window_start {cur['window_start']} is before the previous "
+                            f"report's generated_at {prev['generated_at']} ({prev['id']})")
     if problems:
         raise ValueError("invalid reports, nothing was built:\n" + "\n".join(problems))
     if not reports:
