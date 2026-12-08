@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="每日市場簡報">
+<meta name="theme-color" content="#1f5fbf">
+<title>2026-12-09 盤前版｜每日市場簡報</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#14171c;--sub:#5b6270;--line:#e3e6eb;--accent:#1f5fbf;--up:#d1242f;--down:#13895f;--flat:#6b7280;--chip:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--ink:#e9ecf1;--sub:#9aa3b2;--line:#2a2f38;--accent:#6ea2ff;--up:#ff5c63;--down:#3fcf8e;--flat:#9aa3b2;--chip:#232831}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+header.top{padding:8px 2px 14px}
+.brand{font-size:13px;color:var(--sub);letter-spacing:.04em}
+.edition{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;margin-right:6px;vertical-align:2px}
+.meta{font-size:13px;color:var(--sub);margin-top:2px}
+h1{font-size:22px;line-height:1.4;margin:8px 0 0}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 -2px 4px;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}
+section{margin-top:22px}
+h2{font-size:17px;margin:0 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.news .row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.badge{font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;color:#fff}
+.badge.bullish{background:var(--up)}.badge.bearish{background:var(--down)}.badge.neutral{background:var(--flat)}
+.stars{color:#e0a800;letter-spacing:-1px}
+.news h3{font-size:16px;line-height:1.45;margin:6px 0 4px}
+.why{margin:4px 0;color:var(--ink)}
+.why b{color:var(--sub);font-weight:600}
+.tickers{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tk{font-size:12.5px;padding:1px 8px;border-radius:6px;background:var(--chip)}
+.tk small{color:var(--sub);margin-left:3px}
+.src{font-size:13px;margin-top:6px}
+.empty{color:var(--sub);text-align:center;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.mk .n{font-size:12.5px;color:var(--sub)}.mk .v{font-size:17px;font-weight:700}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--flat)}
+.chg{font-size:13px;font-weight:600}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:4px 0}
+.res{font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;margin-right:6px}
+.res.correct{background:#d9f5e6;color:#0b6b42}.res.wrong{background:#fde2e2;color:#a3121b}.res.unclear{background:var(--chip);color:var(--sub)}
+table.cal{width:100%;border-collapse:collapse;font-size:14.5px}
+table.cal td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cal td:first-child{color:var(--sub);width:7.5em;padding-right:12px}
+footer{margin-top:30px;font-size:13px;color:var(--sub);text-align:center;line-height:1.8}
+.list a.item{display:block}
+.list .item .h{font-weight:600;color:var(--ink)}
+.search{display:flex;gap:6px;margin:4px 0 8px}
+.search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.search button{flex:0 0 auto;font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+.sug,.hits{list-style:none;margin:0 0 10px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sug a,.hits a{display:flex;gap:8px;align-items:baseline;padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)}
+.sug li:first-child a,.hits li:first-child a{border-top:0}
+.sug small,.hits small{color:var(--sub);font-size:12.5px}
+.sug .hot,.hits .hot{margin-left:auto;flex:0 0 auto;font-size:12px;color:var(--accent)}
+a.tk{color:var(--ink)}
+.quote .px{font-size:30px;font-weight:700;line-height:1.2}
+.quote .chg{font-size:16px;margin-left:8px}
+.quote .meta{margin-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.res.pending{background:var(--chip);color:var(--accent)}
+.from{font-size:12.5px;color:var(--sub);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">每日市場簡報</div><div class="meta"><span class="edition">盤前版</span>2026-12-09 · 更新 2026/12/09 07:47</div><h1>美股隔夜軟體股反彈、半導體續弱，台積電 ADR 再跌 0.93%、台指夜盤跌 101 點；今日聚焦輝達 10-Q 補件期限、博通盤後財報與 Fed 升息決議</h1></header>
+<form class="search" action="../stock.html" method="get" role="search"><input id="q" name="q" type="search" value="" placeholder="搜尋代號或名稱，例如 2330、台積" autocomplete="off" enterkeyhint="search" aria-label="搜尋個股"><button type="submit">搜尋</button></form>
+<nav class="toc"><a href="#news">最新重點新聞</a><a href="#market">市場數字</a><a href="#stocks">重點個股</a><a href="#themes">產業與主題</a><a href="#outlook">今日觀察與預判</a><a href="#calendar">近期行事曆</a></nav>
+<section id="news"><h2>最新重點新聞</h2>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/09 06:00</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>輝達再跌 0.77% 收 129.86 美元，台積電 ADR 跌 0.93% 收 337.64 美元，聯電 ADR 漲 0.53%</h3><p class="why"><b>為什麼重要：</b>2330 台積電 ADR 連兩日收黑，前一日已大跌 4.91%，這次跌幅縮小，但仍顯示外資對 AI 權值股偏保守。NVDA 輝達在 10-Q 補件與黃仁勳作證前持續承壓，是今天 2330 開盤的主要參考。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://ec.ltn.com.tw/article/breakingnews/5667154" target="_blank" rel="noopener">自由時報（自由財經） ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/09 05:00</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>Fed 兩天利率會議自 12/8 起舉行，市場預期週三升息一碼；道瓊盤中曾落後 158 點後翻紅</h3><p class="why"><b>為什麼重要：</b>決議將於台北時間 12/10 凌晨公布。升息一碼已被高度預期（單一來源提到機率約 98%），真正的變數是 Fed 主席華許記者會與點陣圖對 1 月續升的暗示。偏鷹將壓抑高評價科技股與台股。</p><div class="src">來源：<a href="https://investinglive.com/stocks/us-stocks-rise-as-software-leads-tech-rebound-ahead-of-fed-decision/" target="_blank" rel="noopener">InvestingLive ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/09 06:00</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>美股收盤：軟體股領漲，道瓊漲 318.19 點收 50,738.80、S&amp;P 500 漲 0.48%、Nasdaq 漲 0.84% 收 24,026.10，費半跌 0.65%</h3><p class="why"><b>為什麼重要：</b>前一日重挫後美股整體反彈，但漲的是軟體股，半導體族群沒有跟上，費半再跌 0.65%。對台股而言，美股大盤止跌是正面，但 AI 硬體供應鏈缺乏美股買盤帶動，開盤動能偏保守。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://tw.stock.yahoo.com/news/%E9%9D%9C%E5%BE%85fed%E5%8D%87%E6%81%AF%E6%B1%BA%E8%AD%B0-%E7%A7%91%E6%8A%80%E8%82%A1%E5%8F%8D%E5%BD%88%E9%81%93%E7%93%8A%E4%B8%8A%E6%8F%9A318%E9%BB%9E-%E8%BC%9D%E9%81%94-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E9%BD%8A%E8%B5%B0%E8%B7%8C-222120719.html" target="_blank" rel="noopener">Yahoo奇摩股市 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/09 06:00</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>【盤前】美股反彈靜待 Fed 升息決策，台指期夜盤下跌 101 點，台股拚重返 3 萬 9</h3><p class="why"><b>為什麼重要：</b>夜盤跌 101 點，暗示今天開盤小幅偏弱。文中點出關鍵是 2330 台積電能否止跌、電子權值股買盤是否回流，以及外資賣壓是否縮小。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://tw.news.yahoo.com/%E7%9B%A4%E5%89%8D-%E7%BE%8E%E8%82%A1%E5%8F%8D%E5%BD%88%E9%9D%9C%E5%BE%85fed%E5%8D%87%E6%81%AF%E6%B1%BA%E7%AD%96-%E5%8F%B0%E6%8C%87%E5%A4%9C%E7%9B%A4%E4%B8%8B%E8%B7%8C101%E9%BB%9E-%E5%8F%B0%E8%82%A1%E6%8B%9A%E9%87%8D%E8%BF%943%E8%90%AC9-222000950.html" target="_blank" rel="noopener">Yahoo奇摩股市（三立） ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/08 16:00</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>三大法人 12/8 合計賣超台股 281.84 億元；外資賣超 249.46 億元，連 3 賣累計 768.71 億元，投信賣超 50.54 億元</h3><p class="why"><b>為什麼重要：</b>指數翻紅但法人賣超金額比前一日（207.31 億元）更大，反彈主要靠自營商與散戶，不是外資回補。外資連賣是台股與新台幣的壓力來源；櫃買中心統計上櫃三大法人反而買超 46.23 億元。</p><div class="src">來源：<a href="https://news.cts.com.tw/cna/money/202612/202612083109719.html" target="_blank" rel="noopener">華視新聞（中央社） ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/09 06:00</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>盤勢分析：輝達風暴上沖下洗，台股驚險收紅；統一證券認為 Fed 升息若釋出偏鴿論調，有利大盤止跌反彈</h3><p class="why"><b>為什麼重要：</b>法人觀點分歧：Fed 措辭偏鴿可帶動反彈，偏鷹則可能讓目前的技術性修復失敗。屬事件前的觀點整理，需待 Fed 決議驗證。</p><div class="src">來源：<a href="https://ec.ltn.com.tw/article/paper/1781580" target="_blank" rel="noopener">自由時報（自由財經） ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/09 05:00</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>軟體與資安股帶動 Nasdaq 反彈：微軟漲 3.99%，AppLovin、Fortinet、Datadog 各漲逾 8%，輝達續跌</h3><p class="why"><b>為什麼重要：</b>資金自 AI 晶片股輪動到被前期殺低的軟體股，屬類股輪動而非全面追價。若輪動延續，AI 伺服器與半導體供應鏈的相對表現可能落後。</p><div class="tickers"><a class="tk" href="../stock.html?code=MSFT">MSFT 微軟<small>US</small></a><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a></div><div class="src">來源：<a href="https://unusualwhales.com/news/stock-market-close-software-cable-stocks-fed-2026-12-08" target="_blank" rel="noopener">Unusual Whales ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/08 18:00</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>台股千點震盪：外資賣超 249 億元，反手買進 7 檔 ETF；兆豐投顧點出輝達 10-Q、黃仁勳閉門聽證與 Fed 為三大變數</h3><p class="why"><b>為什麼重要：</b>外資賣個股、買 ETF，顯示是降低個股風險而非全面撤出。接下來 12/9 輝達補件、12/10 凌晨 Fed 決議與黃仁勳作證，任何一項偏負面都可能再度放大波動。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a></div><div class="src">來源：<a href="https://fnc.ebc.net.tw/fncnews/stock/224373" target="_blank" rel="noopener">東森財經新聞 ↗</a></div></article>
+</section>
+<section id="market"><h2>市場數字</h2>
+<div class="grid"><div class="mk"><div class="n">加權指數（12/8）</div><div class="v">38,976.81</div><div class="chg up">+0.23%</div></div><div class="mk"><div class="n">櫃買指數（12/8）</div><div class="v">304.39</div><div class="chg up">+1.42%</div></div><div class="mk"><div class="n">台指期夜盤</div><div class="v">跌 101 點</div></div><div class="mk"><div class="n">S&amp;P 500（12/8 收盤）</div><div class="v">7,257.08</div><div class="chg up">+0.48%</div></div><div class="mk"><div class="n">Nasdaq（12/8 收盤）</div><div class="v">24,026.10</div><div class="chg up">+0.84%</div></div><div class="mk"><div class="n">道瓊（12/8 收盤）</div><div class="v">50,738.80</div><div class="chg up">+0.63%</div></div><div class="mk"><div class="n">費城半導體（12/8 收盤）</div><div class="v">8,933.82</div><div class="chg down">-0.65%</div></div><div class="mk"><div class="n">輝達 NVDA（12/8 收盤）</div><div class="v">129.86</div><div class="chg down">-0.77%</div></div><div class="mk"><div class="n">台積電 ADR（12/8 收盤）</div><div class="v">337.64</div><div class="chg down">-0.93%</div></div></div>
+</section>
+<section id="stocks"><h2>重點個股</h2>
+<div class="card"><b><a href="../stock.html?code=2330">2330 台積電</a></b> <span class="tk">TW</span><div>ADR 連兩日收黑（前日 -4.91%、昨夜 -0.93%），外資連 3 日賣超，仍在年線下方；今天先看開盤能否守住 2,130 元。</div></div>
+<div class="card"><b><a href="../stock.html?code=NVDA">NVDA 輝達</a></b> <span class="tk">US</span><div>昨夜再跌 0.77% 收 129.86 美元；10-Q 補件期限為 12/9，黃仁勳 12/10 眾議院閉門作證，是 AI 供應鏈情緒最大變數。</div></div>
+<div class="card"><b><a href="../stock.html?code=AVGO">AVGO 博通</a></b> <span class="tk">US</span><div>12/9 盤後財報，財測 Q4 營收約 348 億美元、其中 AI 晶片 217 億美元；留意 Google 客戶集中度與下季指引。</div></div>
+<div class="card"><b><a href="../stock.html?code=MSFT">MSFT 微軟</a></b> <span class="tk">US</span><div>昨夜漲 3.99%，領先七巨頭，反映資金自 AI 晶片股輪動到軟體股。</div></div>
+<div class="card"><b><a href="../stock.html?code=2454">2454 聯發科</a></b> <span class="tk">TW</span><div>12/8 逆勢漲 1.34% 收 3,775 元，是撐盤主力；今天觀察強勢能否延續。</div></div>
+<div class="card"><b><a href="../stock.html?code=2317">2317 鴻海</a></b> <span class="tk">TW</span><div>12/8 漲逾 1%，11 月營收（12/5 公布）創同期新高；與聯發科同屬資金避險轉向的權值股。</div></div>
+</section>
+<section id="themes"><h2>產業與主題</h2>
+<div class="card"><b>AI 硬體轉向軟體的類股輪動</b><div>昨夜美股由微軟、資安與廣告科技股領漲，費半與輝達續跌。若輪動延續，台灣 AI 伺服器與半導體供應鏈在輝達事件落幕前，美股端缺乏買盤支持。</div></div>
+<div class="card"><b>法人偏空、反彈仍屬技術性</b><div>12/8 三大法人賣超 281.84 億元，外資連 3 賣累計 768.71 億元，台股千點震盪後僅小漲 0.23%，量縮至約 6,000 億元。外資買 ETF、賣個股，反映避險為主。</div></div>
+<div class="card"><b>事件密集的 12/9–12/10</b><div>輝達 10-Q 期限、博通盤後財報、Fed 升息決議（台北時間 12/10 凌晨）、美國 CPI 與黃仁勳作證接連登場，開盤後波動可能放大。</div></div>
+</section>
+<section id="outlook"><h2>今日觀察與預判</h2>
+<div class="card"><ul class="plain"><li>夜盤跌 101 點，台股開盤可能小幅偏弱；2330 台積電能否守住 2,130 元、外資賣超是否縮小，是止跌關鍵。</li><li>輝達若如期補交 10-Q 且不需重編財報，AI 供應鏈情緒有機會緩和；若再延後，風險將擴大。</li><li>Fed 預期升息一碼已被市場反映，重點在華許記者會與點陣圖是否暗示 1 月續升。</li><li>博通盤後財報檢驗 AI 客製晶片需求，結果將影響 12/10 台股 AI 供應鏈開盤方向。</li></ul></div>
+<div class="card"><b>可驗證預判</b><ul class="plain"><li><b>2330</b> 看跌（1 日）：台積電 ADR 連兩日下跌、台指期夜盤跌 101 點，外資連 3 日賣超，且 Fed 決議與輝達補件前資金偏保守，預期 12/9 收盤低於 12/8 的 2,130 元。</li><li><b>AVGO</b> 看漲（1 週）：博通本財年每季 AI 營收都優於自家財測，Q4 財測 AI 晶片 217 億美元、年增 236%；若財報維持此趨勢，一週內股價有機會走高。風險是客戶集中與 AI 資本支出疑慮。</li></ul></div>
+</section>
+<section id="calendar"><h2>近期行事曆</h2>
+<div class="card"><table class="cal"><tr><td>2026-12-09</td><td>輝達 10-Q 延期申報期限</td></tr><tr><td>2026-12-09</td><td>博通（AVGO）Q4 財報（美股盤後）</td></tr><tr><td>2026-12-10</td><td>Fed FOMC 決議（台灣時間 12/10 約 03:00 公布），市場預期升息一碼，華許記者會</td></tr><tr><td>2026-12-10</td><td>台積電等公司公布 11 月營收（次月 10 日前）</td></tr><tr><td>2026-12-10</td><td>美國 CPI 公布；黃仁勳於眾議院情報委員會閉門作證（依媒體報導）</td></tr><tr><td>2026-12-17</td><td>台灣央行第 4 季理監事會</td></tr></table></div>
+</section>
+<footer><a href="../index.html">最新一期</a> · <a href="index.html">歷史報告</a><br>本報告由 AI 自動整理，僅供參考，不構成投資建議。</footer>
+</div>
+</body>
+</html>
