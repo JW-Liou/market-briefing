@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="每日市場簡報">
+<meta name="theme-color" content="#1f5fbf">
+<title>2026-12-08 盤後版｜每日市場簡報</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#14171c;--sub:#5b6270;--line:#e3e6eb;--accent:#1f5fbf;--up:#d1242f;--down:#13895f;--flat:#6b7280;--chip:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--ink:#e9ecf1;--sub:#9aa3b2;--line:#2a2f38;--accent:#6ea2ff;--up:#ff5c63;--down:#3fcf8e;--flat:#9aa3b2;--chip:#232831}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+header.top{padding:8px 2px 14px}
+.brand{font-size:13px;color:var(--sub);letter-spacing:.04em}
+.edition{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;margin-right:6px;vertical-align:2px}
+.meta{font-size:13px;color:var(--sub);margin-top:2px}
+h1{font-size:22px;line-height:1.4;margin:8px 0 0}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 -2px 4px;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}
+section{margin-top:22px}
+h2{font-size:17px;margin:0 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.news .row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.badge{font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;color:#fff}
+.badge.bullish{background:var(--up)}.badge.bearish{background:var(--down)}.badge.neutral{background:var(--flat)}
+.stars{color:#e0a800;letter-spacing:-1px}
+.news h3{font-size:16px;line-height:1.45;margin:6px 0 4px}
+.why{margin:4px 0;color:var(--ink)}
+.why b{color:var(--sub);font-weight:600}
+.tickers{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tk{font-size:12.5px;padding:1px 8px;border-radius:6px;background:var(--chip)}
+.tk small{color:var(--sub);margin-left:3px}
+.src{font-size:13px;margin-top:6px}
+.empty{color:var(--sub);text-align:center;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.mk .n{font-size:12.5px;color:var(--sub)}.mk .v{font-size:17px;font-weight:700}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--flat)}
+.chg{font-size:13px;font-weight:600}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:4px 0}
+.res{font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;margin-right:6px}
+.res.correct{background:#d9f5e6;color:#0b6b42}.res.wrong{background:#fde2e2;color:#a3121b}.res.unclear{background:var(--chip);color:var(--sub)}
+table.cal{width:100%;border-collapse:collapse;font-size:14.5px}
+table.cal td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cal td:first-child{color:var(--sub);width:7.5em;padding-right:12px}
+footer{margin-top:30px;font-size:13px;color:var(--sub);text-align:center;line-height:1.8}
+.list a.item{display:block}
+.list .item .h{font-weight:600;color:var(--ink)}
+.search{display:flex;gap:6px;margin:4px 0 8px}
+.search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.search button{flex:0 0 auto;font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+.sug,.hits{list-style:none;margin:0 0 10px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sug a,.hits a{display:flex;gap:8px;align-items:baseline;padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)}
+.sug li:first-child a,.hits li:first-child a{border-top:0}
+.sug small,.hits small{color:var(--sub);font-size:12.5px}
+.sug .hot,.hits .hot{margin-left:auto;flex:0 0 auto;font-size:12px;color:var(--accent)}
+a.tk{color:var(--ink)}
+.quote .px{font-size:30px;font-weight:700;line-height:1.2}
+.quote .chg{font-size:16px;margin-left:8px}
+.quote .meta{margin-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.res.pending{background:var(--chip);color:var(--accent)}
+.from{font-size:12.5px;color:var(--sub);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">每日市場簡報</div><div class="meta"><span class="edition">盤後版</span>2026-12-08 · 更新 2026/12/08 15:07</div><h1>台股盤中跌逾 600 點後千點大逆轉，加權收 38,976.81 點、小漲 0.23%；台積電小跌 0.47%、聯發科逆勢走強，櫃買漲 1.42%，焦點轉向週三輝達補件、博通財報與 Fed 升息</h1></header>
+<form class="search" action="../stock.html" method="get" role="search"><input id="q" name="q" type="search" value="" placeholder="搜尋代號或名稱，例如 2330、台積" autocomplete="off" enterkeyhint="search" aria-label="搜尋個股"><button type="submit">搜尋</button></form>
+<nav class="toc"><a href="#news">最新重點新聞</a><a href="#market">市場數字</a><a href="#stocks">重點個股</a><a href="#themes">產業與主題</a><a href="#outlook">今日觀察與預判</a><a href="#review">上期預判檢討</a><a href="#calendar">近期行事曆</a></nav>
+<section id="news"><h2>最新重點新聞</h2>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/08 13:30</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>台股千點大逆轉：盤中一度跌至 38,244 點，終場翻紅收 38,976.81 點、漲 90.53 點，成交量 6,077 億元</h3><p class="why"><b>為什麼重要：</b>在前一日重挫 2,077 點、費半再跌近 4% 的背景下，早盤一度跌逾 600 點，之後由權值股帶動翻紅。量縮到 6,000 億元附近，反彈的持續性仍待週三輝達補件、博通財報與 Fed 決議檢驗。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a><a class="tk" href="../stock.html?code=2454">2454 聯發科<small>TW</small></a></div><div class="src">來源：<a href="https://www.storm.mg/article/11188680" target="_blank" rel="noopener">風傳媒 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/08 13:30</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>台積電收 2,130 元、跌 10 元（-0.47%），拖累大盤約 80 點；聯發科收 3,775 元、漲 1.34%，鴻海漲逾 1%</h3><p class="why"><b>為什麼重要：</b>2330 台積電 ADR 前夜大跌 4.91%，現貨盤中一度翻紅、收盤僅小跌，跌幅明顯小於 ADR，顯示逢低買盤進場；2454 聯發科與 2317 鴻海走強，資金轉向相對抗跌的權值股。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a><a class="tk" href="../stock.html?code=2454">2454 聯發科<small>TW</small></a><a class="tk" href="../stock.html?code=2317">2317 鴻海<small>TW</small></a></div><div class="src">來源：<a href="https://www.ftnn.com.tw/news/603415" target="_blank" rel="noopener">FTNN 新聞網 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/08 13:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>台股收盤翻紅：櫃買指數收 304.39 點、漲 1.42%，近 800 檔上市股票上漲</h3><p class="why"><b>為什麼重要：</b>櫃買指數漲幅明顯大於加權，並有近 800 檔上市股上漲，代表前一日的恐慌殺盤在中小型股出現反彈；但前一日 17 至 20 檔 PCB 族群跌停，是否持續回補仍要看量能。</p><div class="src">來源：<a href="https://www.nownews.com/news/6899108" target="_blank" rel="noopener">NOWnews ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/08 09:00</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>亞股早盤延續全球下挫：日經 225 早盤跌 1.37%，WTI 原油 80.94 美元、布蘭特 89.21 美元，日圓 160.34 兌 1 美元</h3><p class="why"><b>為什麼重要：</b>輝達延後申報 10-Q 並揭露內控重大缺失，美股前一夜下跌 5.7%，亞股風險偏好同步轉弱；油價仍在高檔，加上通膨自 3 月以來升溫，市場普遍預期 Fed 本週升息。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a></div><div class="src">來源：<a href="https://investing.com/news/economy-news/asian-shares-extend-slump-as-ai-jitters-weigh-oil-aussie-dollar-fall-5072303" target="_blank" rel="noopener">Reuters（經 Investing.com 轉載） ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/08 13:35</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>亞股回神點火！台股翻紅收盤漲 90 點，量僅 6,000 億，緊盯兩大變數</h3><p class="why"><b>為什麼重要：</b>成交量未明顯放大，反彈屬於技術性修復，後續變數集中在週三（12/9）輝達 10-Q 補件與 Fed 決議，兩者結果都可能讓波動再度放大。</p><div class="src">來源：<a href="https://www.chinatimes.com/realtimenews/20261208002704-260410" target="_blank" rel="noopener">中時新聞網 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/08 13:30</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>聯發科率多頭力推大盤漲 90.53 點，聯亞、昇達科強勢漲停</h3><p class="why"><b>為什麼重要：</b>聯發科盤中一度大漲 140 元、觸及 3,865 元，是撐盤主力；聯亞、昇達科（光通訊與衛星相關）漲停，顯示資金在 PCB／CCL 重挫後轉向其他 AI 相關題材。</p><div class="tickers"><a class="tk" href="../stock.html?code=2454">2454 聯發科<small>TW</small></a></div><div class="src">來源：<a href="https://money.udn.com/money/story/5607/9927167" target="_blank" rel="noopener">經濟日報 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/08 13:30</span><span class="stars" title="重要度 2/5">★★☆☆☆</span></div><h3>0053 一拆八後恢復交易，收 24.96 元</h3><p class="why"><b>為什麼重要：</b>元大科技市值 ETF（0053）完成 1 拆 8、不配息，成分股以台積電、聯發科、廣達、台達電等權值股為主；分割後單價下降，可能吸引小額資金，但不改變成分股基本面。</p><div class="src">來源：<a href="https://pocket.tw/school/articles/article-mxebwgcl" target="_blank" rel="noopener">Pocket 證券 ↗</a></div></article>
+</section>
+<section id="market"><h2>市場數字</h2>
+<div class="grid"><div class="mk"><div class="n">加權指數（12/8）</div><div class="v">38,976.81</div><div class="chg up">+0.23%</div></div><div class="mk"><div class="n">櫃買指數（12/8）</div><div class="v">304.39</div><div class="chg up">+1.42%</div></div><div class="mk"><div class="n">台積電 2330（12/8）</div><div class="v">2,130</div><div class="chg down">-0.47%</div></div><div class="mk"><div class="n">聯發科 2454（12/8）</div><div class="v">3,775</div><div class="chg up">+1.34%</div></div><div class="mk"><div class="n">S&amp;P 500（12/7 收盤）</div><div class="v">7,222</div><div class="chg down">-1.00%</div></div><div class="mk"><div class="n">Nasdaq（12/7 收盤）</div><div class="v">23,826</div><div class="chg down">-1.50%</div></div><div class="mk"><div class="n">道瓊（12/7 收盤）</div><div class="v">50,420</div><div class="chg down">-0.70%</div></div><div class="mk"><div class="n">費城半導體（12/7 收盤）</div><div class="v">8,991.85</div><div class="chg down">-3.96%</div></div><div class="mk"><div class="n">WTI 原油（亞洲時段）</div><div class="v">80.94</div><div class="chg down">-0.81%</div></div></div>
+</section>
+<section id="stocks"><h2>重點個股</h2>
+<div class="card"><b><a href="../stock.html?code=2330">2330 台積電</a></b> <span class="tk">TW</span><div>收 2,130 元、跌 0.47%，跌幅遠小於 ADR 前夜的 4.91%，盤中一度翻紅；仍在年線下方，觀察能否收復。</div></div>
+<div class="card"><b><a href="../stock.html?code=2454">2454 聯發科</a></b> <span class="tk">TW</span><div>收 3,775 元、漲 1.34%，盤中一度漲 140 元，是今天撐盤主力。</div></div>
+<div class="card"><b><a href="../stock.html?code=2317">2317 鴻海</a></b> <span class="tk">TW</span><div>漲逾 1%，與聯發科同為資金避險轉向的權值股。</div></div>
+<div class="card"><b><a href="../stock.html?code=NVDA">NVDA 輝達</a></b> <span class="tk">US</span><div>前一夜收 130.87 美元、跌 5.72%；10-Q 預計 12/9 前補交，另有黃仁勳 12/10 眾議院情報委員會閉門作證，是最大變數。</div></div>
+<div class="card"><b><a href="../stock.html?code=AVGO">AVGO 博通</a></b> <span class="tk">US</span><div>週三（12/9）盤後財報，檢驗 AI 客製晶片需求。</div></div>
+</section>
+<section id="themes"><h2>產業與主題</h2>
+<div class="card"><b>權值股撐盤、中小型股反彈</b><div>台股開盤受費半重挫拖累一度跌逾 600 點，之後由聯發科、鴻海帶動翻紅，櫃買指數漲 1.42%。但成交量僅約 6,000 億元，屬恐慌後的技術性修復，尚未確認止跌。</div></div>
+<div class="card"><b>事件密集的週三</b><div>輝達 10-Q 補件期限、博通盤後財報與 Fed 升息決議都落在 12/9，美股隔夜與台股 12/10 開盤的波動可能放大；另有美國 CPI 與黃仁勳作證接續登場。</div></div>
+</section>
+<section id="outlook"><h2>今日觀察與預判</h2>
+<div class="card"><ul class="plain"><li>台股反彈量縮，12/9 先觀察 2330 台積電能否站回年線，以及櫃買反彈是否延續。</li><li>輝達若如期補交 10-Q 且不需重編財報，AI 供應鏈情緒可望緩和；若再延後，風險將再擴大。</li><li>Fed 12/9 決議預期升息一碼，留意點陣圖與記者會對 1 月續升的暗示，以及對科技股評價的影響。</li><li>12/10 前後各公司公布 11 月營收，可檢驗台灣 AI 供應鏈的實際出貨。</li></ul></div>
+<div class="card"><b>可驗證預判</b><ul class="plain"><li><b>2454</b> 看漲（1 日）：12/8 逆勢收紅 1.34%、盤中領漲大盤，資金偏好相對抗跌的權值股；惟輝達與 Fed 的不確定性高，屬相對強勢延續的判斷。</li><li><b>2317</b> 看漲（1 日）：12/8 漲逾 1% 且是撐盤權值股之一，短線資金轉向避險型權值股，預期續強；風險同上。</li></ul></div>
+</section>
+<section id="review"><h2>上期預判檢討</h2>
+<div class="card"><ul class="plain" style="list-style:none;padding-left:0"><li><span class="res correct">對</span><b>2330</b> 看跌：12/8 收 2,130 元、較前收 2,140 元跌 0.47%，與預判方向一致（跌幅小於 ADR）。</li></ul></div>
+</section>
+<section id="calendar"><h2>近期行事曆</h2>
+<div class="card"><table class="cal"><tr><td>2026-12-09</td><td>輝達 10-Q 延期申報期限</td></tr><tr><td>2026-12-09</td><td>Fed FOMC 決議（台灣時間 12/10 約 03:00 公布），市場預期升息一碼</td></tr><tr><td>2026-12-09</td><td>博通（AVGO）、Adobe 財報（美股盤後）</td></tr><tr><td>2026-12-10</td><td>台積電等公司公布 11 月營收（各公司於次月 10 日前公告）</td></tr><tr><td>2026-12-10</td><td>美國 CPI 公布；黃仁勳於眾議院情報委員會閉門作證（依媒體報導）</td></tr><tr><td>2026-12-17</td><td>台灣央行第 4 季理監事會</td></tr></table></div>
+</section>
+<footer><a href="../index.html">最新一期</a> · <a href="index.html">歷史報告</a><br>本報告由 AI 自動整理，僅供參考，不構成投資建議。</footer>
+</div>
+</body>
+</html>
