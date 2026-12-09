@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="每日市場簡報">
+<meta name="theme-color" content="#1f5fbf">
+<title>2026-12-09 盤後版｜每日市場簡報</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#14171c;--sub:#5b6270;--line:#e3e6eb;--accent:#1f5fbf;--up:#d1242f;--down:#13895f;--flat:#6b7280;--chip:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--ink:#e9ecf1;--sub:#9aa3b2;--line:#2a2f38;--accent:#6ea2ff;--up:#ff5c63;--down:#3fcf8e;--flat:#9aa3b2;--chip:#232831}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+header.top{padding:8px 2px 14px}
+.brand{font-size:13px;color:var(--sub);letter-spacing:.04em}
+.edition{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;margin-right:6px;vertical-align:2px}
+.meta{font-size:13px;color:var(--sub);margin-top:2px}
+h1{font-size:22px;line-height:1.4;margin:8px 0 0}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 -2px 4px;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}
+section{margin-top:22px}
+h2{font-size:17px;margin:0 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.news .row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.badge{font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;color:#fff}
+.badge.bullish{background:var(--up)}.badge.bearish{background:var(--down)}.badge.neutral{background:var(--flat)}
+.stars{color:#e0a800;letter-spacing:-1px}
+.news h3{font-size:16px;line-height:1.45;margin:6px 0 4px}
+.why{margin:4px 0;color:var(--ink)}
+.why b{color:var(--sub);font-weight:600}
+.tickers{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tk{font-size:12.5px;padding:1px 8px;border-radius:6px;background:var(--chip)}
+.tk small{color:var(--sub);margin-left:3px}
+.src{font-size:13px;margin-top:6px}
+.empty{color:var(--sub);text-align:center;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.mk .n{font-size:12.5px;color:var(--sub)}.mk .v{font-size:17px;font-weight:700}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--flat)}
+.chg{font-size:13px;font-weight:600}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:4px 0}
+.res{font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;margin-right:6px}
+.res.correct{background:#d9f5e6;color:#0b6b42}.res.wrong{background:#fde2e2;color:#a3121b}.res.unclear{background:var(--chip);color:var(--sub)}
+table.cal{width:100%;border-collapse:collapse;font-size:14.5px}
+table.cal td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cal td:first-child{color:var(--sub);width:7.5em;padding-right:12px}
+footer{margin-top:30px;font-size:13px;color:var(--sub);text-align:center;line-height:1.8}
+.list a.item{display:block}
+.list .item .h{font-weight:600;color:var(--ink)}
+.search{display:flex;gap:6px;margin:4px 0 8px}
+.search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.search button{flex:0 0 auto;font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+.sug,.hits{list-style:none;margin:0 0 10px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sug a,.hits a{display:flex;gap:8px;align-items:baseline;padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)}
+.sug li:first-child a,.hits li:first-child a{border-top:0}
+.sug small,.hits small{color:var(--sub);font-size:12.5px}
+.sug .hot,.hits .hot{margin-left:auto;flex:0 0 auto;font-size:12px;color:var(--accent)}
+a.tk{color:var(--ink)}
+.quote .px{font-size:30px;font-weight:700;line-height:1.2}
+.quote .chg{font-size:16px;margin-left:8px}
+.quote .meta{margin-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.res.pending{background:var(--chip);color:var(--accent)}
+.from{font-size:12.5px;color:var(--sub);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">每日市場簡報</div><div class="meta"><span class="edition">盤後版</span>2026-12-09 · 更新 2026/12/09 15:05</div><h1>Fed 決議與輝達 10-Q 補件前夕，台股量縮收跌 343 點至 38,633 點；聯發科重挫 4.5%、金融股走弱，台積電尾盤守在 2,120 元</h1></header>
+<form class="search" action="../stock.html" method="get" role="search"><input id="q" name="q" type="search" value="" placeholder="搜尋代號或名稱，例如 2330、台積" autocomplete="off" enterkeyhint="search" aria-label="搜尋個股"><button type="submit">搜尋</button></form>
+<nav class="toc"><a href="#news">最新重點新聞</a><a href="#market">市場數字</a><a href="#stocks">重點個股</a><a href="#themes">產業與主題</a><a href="#outlook">今日觀察與預判</a><a href="#review">上期預判檢討</a><a href="#calendar">近期行事曆</a></nav>
+<section id="news"><h2>最新重點新聞</h2>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/09 14:00</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>〈台股盤後〉靜待 Fed 利率決策觀望氣氛濃，台股跌 343 點收 38,633 點、成交量續縮</h3><p class="why"><b>為什麼重要：</b>加權指數收 38,633.29 點、跌 0.88%，盤中最低 38,323 點（一度下挫 653 點），尾盤靠 2330 台積電買單拉回；2330 收 2,120 元、跌 10 元（-0.47%），表現優於大盤。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://news.cnyes.com/news/id/6684589" target="_blank" rel="noopener">鉅亨網 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/09 14:00</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>觀望 Fed 升息及輝達財報 台股收跌 343 點，量縮至 5,395 億元</h3><p class="why"><b>為什麼重要：</b>成交值僅 5,395 億元，為今年第二低（東森財經報導），顯示資金在 Fed 決議（台灣時間 12/10 凌晨）與 NVDA 輝達財報補件結果出爐前明顯觀望。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a></div><div class="src">來源：<a href="https://www.cna.com.tw/news/afe/202612090153.aspx" target="_blank" rel="noopener">中央社 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/09 14:00</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>靜待 Fed 決策 台股量縮收跌 343 點，權值股熄火、AI 與光通訊仍有亮點</h3><p class="why"><b>為什麼重要：</b>2454 聯發科跌 4.5%、2308 台達電跌 3.26%，2330 台積電、2317 鴻海與 3711 日月光投控同步走低，是大盤下跌主因；金融股 2881 富邦金（-1.99%）、2882 國泰金（-1.78%）、2891 中信金（-2.11%）也疲弱。原本列為相對抗跌的聯發科、鴻海未能延續。</p><div class="tickers"><a class="tk" href="../stock.html?code=2454">2454 聯發科<small>TW</small></a><a class="tk" href="../stock.html?code=2308">2308 台達電<small>TW</small></a><a class="tk" href="../stock.html?code=2317">2317 鴻海<small>TW</small></a></div><div class="src">來源：<a href="https://money.udn.com/money/story/5607/9929526" target="_blank" rel="noopener">經濟日報 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/09 14:00</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>12 月台股期指跌 410 點</h3><p class="why"><b>為什麼重要：</b>台指期 12 月契約跌幅大於現貨（410 點對 343 點），顯示期貨空方部位在重大事件前偏保守。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://cna.com.tw/news/afe/202612090142.aspx" target="_blank" rel="noopener">中央社 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/09 14:00</span><span class="stars" title="重要度 2/5">★★☆☆☆</span></div><h3>台股下跌 343 點！成交量今年第二低</h3><p class="why"><b>為什麼重要：</b>量縮代表追價意願低、觀望氣氛濃；Fed 與輝達結果出爐後，量能是否放大才是方向確認的訊號。</p><div class="src">來源：<a href="https://fnc.ebc.net.tw/fncnews/stock/224430" target="_blank" rel="noopener">東森財經新聞 ↗</a></div></article>
+</section>
+<section id="market"><h2>市場數字</h2>
+<div class="grid"><div class="mk"><div class="n">加權指數（12/9）</div><div class="v">38,633.29</div><div class="chg down">-0.88%</div></div><div class="mk"><div class="n">台股成交值（12/9）</div><div class="v">約 5,395 億元</div></div><div class="mk"><div class="n">電子類股指數（12/9）</div><div class="v">漲跌幅</div><div class="chg down">-0.93%</div></div><div class="mk"><div class="n">金融類股指數（12/9）</div><div class="v">漲跌幅</div><div class="chg down">-1.20%</div></div><div class="mk"><div class="n">台指期 12 月契約（12/9）</div><div class="v">跌 410 點</div></div><div class="mk"><div class="n">台積電 2330（12/9）</div><div class="v">2,120</div><div class="chg down">-0.47%</div></div></div>
+</section>
+<section id="stocks"><h2>重點個股</h2>
+<div class="card"><b><a href="../stock.html?code=2330">2330 台積電</a></b> <span class="tk">TW</span><div>尾盤獲買單拉回，收 2,120 元（-0.47%），明顯抗跌於大盤；仍在年線下方，法人動向未查到。</div></div>
+<div class="card"><b><a href="../stock.html?code=2454">2454 聯發科</a></b> <span class="tk">TW</span><div>跌 4.5%，前日逆勢撐盤的強勢全數回吐。</div></div>
+<div class="card"><b><a href="../stock.html?code=2308">2308 台達電</a></b> <span class="tk">TW</span><div>跌 3.26%，延續 12/7 跌停後的弱勢。</div></div>
+<div class="card"><b><a href="../stock.html?code=2317">2317 鴻海</a></b> <span class="tk">TW</span><div>與台積電、聯發科同步走低（漲跌幅未查到），12/8 的避險轉強未延續。</div></div>
+<div class="card"><b><a href="../stock.html?code=2891">2891 中信金</a></b> <span class="tk">TW</span><div>跌 2.11%，金融股 2881 富邦金（-1.99%）、2882 國泰金（-1.78%）同步走弱。</div></div>
+<div class="card"><b><a href="../stock.html?code=NVDA">NVDA 輝達</a></b> <span class="tk">US</span><div>10-Q 補件期限為 12/9（美東），截至本報告時未查到已補交的報導；結果是 AI 供應鏈情緒的最大變數。</div></div>
+</section>
+<section id="themes"><h2>產業與主題</h2>
+<div class="card"><b>重大事件前的量縮觀望</b><div>12/9 成交值僅 5,395 億元，為今年第二低，大盤、電子與金融同步走弱，資金等待 Fed 升息決議（12/10 凌晨）、點陣圖與輝達補件結果。</div></div>
+<div class="card"><b>前日強勢權值股回吐</b><div>12/8 逆勢收紅的 2454 聯發科單日重挫 4.5%，顯示避險型權值股行情不穩；台股仍缺乏明確領漲族群。</div></div>
+</section>
+<section id="outlook"><h2>今日觀察與預判</h2>
+<div class="card"><ul class="plain"><li>Fed 預期升息一碼已被反映，關鍵是記者會與點陣圖是否暗示 1 月續升；結果於台灣時間 12/10 約 03:00 公布。</li><li>輝達是否如期補交 10-Q、是否需重編財報，將決定 12/10 AI 供應鏈開盤方向。</li><li>博通 12/9 美股盤後財報檢驗 AI 客製晶片需求，需留意對 2454 聯發科等 ASIC 相關供應鏈的連動。</li><li>台積電等公司 11 月營收將在 12/10 前陸續公布，留意 AI 需求是否仍強。</li></ul></div>
+<div class="card"><b>可驗證預判</b><ul class="plain"><li><b>2330</b> 看漲（1 日）：12/9 在大盤重挫、量縮的情況下尾盤收斂跌幅至 -0.47%，相對抗跌；若 Fed 決議符合預期且輝達如期補件，事件不確定性消除後有機會小幅反彈。風險是結果不如預期。</li><li><b>2454</b> 看漲（1 週）：12/9 單日重挫 4.5%，在事件不確定性消退後有機會跌深反彈；另有研究報告指出 GPU 出口管制趨嚴可能提高雲端業者自研 ASIC 的意願，聯發科為受惠名單之一。風險是博通與輝達結果拖累 AI 族群。</li></ul></div>
+</section>
+<section id="review"><h2>上期預判檢討</h2>
+<div class="card"><ul class="plain" style="list-style:none;padding-left:0"><li><span class="res correct">對</span><b>2330</b> 看跌：12/9 收 2,120 元、較 12/8 的 2,130 元跌 0.47%，與預判方向一致。</li><li><span class="res wrong">錯</span><b>2454</b> 看漲：12/9 聯發科收跌約 4.5%，與看多預判相反；『相對強勢延續』的假設被大盤事件前的賣壓推翻。</li></ul></div>
+</section>
+<section id="calendar"><h2>近期行事曆</h2>
+<div class="card"><table class="cal"><tr><td>2026-12-09</td><td>輝達 10-Q 延期申報期限；博通（AVGO）Q4 財報（美股盤後）</td></tr><tr><td>2026-12-10</td><td>Fed FOMC 決議與記者會（台灣時間約 03:00），市場預期升息一碼</td></tr><tr><td>2026-12-10</td><td>台灣上市櫃公司 11 月營收公布截止日；美國 CPI 預定公布；參議院銀行委員會有輝達與出口管制相關聽證（媒體報導，細節以最新消息為準）</td></tr><tr><td>2026-12-17</td><td>台灣央行第 4 季理監事會</td></tr></table></div>
+</section>
+<footer><a href="../index.html">最新一期</a> · <a href="index.html">歷史報告</a><br>本報告由 AI 自動整理，僅供參考，不構成投資建議。</footer>
+</div>
+</body>
+</html>
