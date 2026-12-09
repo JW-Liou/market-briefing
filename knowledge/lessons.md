@@ -24,3 +24,4 @@
 - 2026-12-09-am 起：多數網站（Yahoo、自由時報、CNA 等）WebFetch 無法連線，且 WebSearch 對「當日」新聞命中率低，單期新聞僅能收 8 則左右（連 3 期低於 15 則）；若要補足，需在環境網路設定開放這些網域。
 - 2026-12-07-pm 預判 2383 1d 看跌：12/8 收盤漲跌找不到可靠來源（僅見盤中 +0.62%），暫列無法驗證，仍為 pending。
 - 2026-12-09-pm：fetch_market.py 逾時（網路受限），行情未更新；WebFetch 台媒網域皆無法解析，僅能靠 WebSearch 摘要，本期新聞僅 5 則。
+- 2026-12-10-am：fetch_market.py 成功，但 WebFetch 全面被擋、WebSearch 查不到 12/10 盤前數字（ADR、費半、夜盤），本期僅 2 則可查證新聞；博通、輝達結果日期未能確認而未收。若要補足，需開放 marketscreener、yahoo、udn、cnyes 等網域。
