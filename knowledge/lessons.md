@@ -25,3 +25,4 @@
 - 2026-12-07-pm 預判 2383 1d 看跌：12/8 收盤漲跌找不到可靠來源（僅見盤中 +0.62%），暫列無法驗證，仍為 pending。
 - 2026-12-09-pm：fetch_market.py 逾時（網路受限），行情未更新；WebFetch 台媒網域皆無法解析，僅能靠 WebSearch 摘要，本期新聞僅 5 則。
 - 2026-12-10-am：fetch_market.py 成功，但 WebFetch 全面被擋、WebSearch 查不到 12/10 盤前數字（ADR、費半、夜盤），本期僅 2 則可查證新聞；博通、輝達結果日期未能確認而未收。若要補足，需開放 marketscreener、yahoo、udn、cnyes 等網域。
+- 2026-12-10-pm：fetch_market.py 逾時（行情未更新）；WebFetch 對 investing.com 等無法解析，WebSearch 可查到台積電 11 月營收與博通財報，但查不到 12/10 台股收盤與法人數字，本期僅 1 則新聞；無預判到期可驗證。
