@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="每日市場簡報">
+<meta name="theme-color" content="#1f5fbf">
+<title>2026-12-14 盤前版｜每日市場簡報</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#14171c;--sub:#5b6270;--line:#e3e6eb;--accent:#1f5fbf;--up:#d1242f;--down:#13895f;--flat:#6b7280;--chip:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--ink:#e9ecf1;--sub:#9aa3b2;--line:#2a2f38;--accent:#6ea2ff;--up:#ff5c63;--down:#3fcf8e;--flat:#9aa3b2;--chip:#232831}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+header.top{padding:8px 2px 14px}
+.brand{font-size:13px;color:var(--sub);letter-spacing:.04em}
+.edition{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;margin-right:6px;vertical-align:2px}
+.meta{font-size:13px;color:var(--sub);margin-top:2px}
+h1{font-size:22px;line-height:1.4;margin:8px 0 0}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 -2px 4px;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}
+section{margin-top:22px}
+h2{font-size:17px;margin:0 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.news .row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.badge{font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;color:#fff}
+.badge.bullish{background:var(--up)}.badge.bearish{background:var(--down)}.badge.neutral{background:var(--flat)}
+.stars{color:#e0a800;letter-spacing:-1px}
+.news h3{font-size:16px;line-height:1.45;margin:6px 0 4px}
+.why{margin:4px 0;color:var(--ink)}
+.why b{color:var(--sub);font-weight:600}
+.tickers{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tk{font-size:12.5px;padding:1px 8px;border-radius:6px;background:var(--chip)}
+.tk small{color:var(--sub);margin-left:3px}
+.src{font-size:13px;margin-top:6px}
+.empty{color:var(--sub);text-align:center;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.mk .n{font-size:12.5px;color:var(--sub)}.mk .v{font-size:17px;font-weight:700}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--flat)}
+.chg{font-size:13px;font-weight:600}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:4px 0}
+.res{font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;margin-right:6px}
+.res.correct{background:#d9f5e6;color:#0b6b42}.res.wrong{background:#fde2e2;color:#a3121b}.res.unclear{background:var(--chip);color:var(--sub)}
+table.cal{width:100%;border-collapse:collapse;font-size:14.5px}
+table.cal td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cal td:first-child{color:var(--sub);width:7.5em;padding-right:12px}
+footer{margin-top:30px;font-size:13px;color:var(--sub);text-align:center;line-height:1.8}
+.list a.item{display:block}
+.list .item .h{font-weight:600;color:var(--ink)}
+.search{display:flex;gap:6px;margin:4px 0 8px}
+.search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.search button{flex:0 0 auto;font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+.sug,.hits{list-style:none;margin:0 0 10px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sug a,.hits a{display:flex;gap:8px;align-items:baseline;padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)}
+.sug li:first-child a,.hits li:first-child a{border-top:0}
+.sug small,.hits small{color:var(--sub);font-size:12.5px}
+.sug .hot,.hits .hot{margin-left:auto;flex:0 0 auto;font-size:12px;color:var(--accent)}
+a.tk{color:var(--ink)}
+.quote .px{font-size:30px;font-weight:700;line-height:1.2}
+.quote .chg{font-size:16px;margin-left:8px}
+.quote .meta{margin-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.res.pending{background:var(--chip);color:var(--accent)}
+.from{font-size:12.5px;color:var(--sub);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">每日市場簡報</div><div class="meta"><span class="edition">盤前版</span>2026-12-14 · 更新 2026/12/14 07:45</div><h1>週末無新交易日：台股週一預期反彈，市場等待甲骨文財報、PPI 與台灣央行升息決議</h1></header>
+<form class="search" action="../stock.html" method="get" role="search"><input id="q" name="q" type="search" value="" placeholder="搜尋代號或名稱，例如 2330、台積" autocomplete="off" enterkeyhint="search" aria-label="搜尋個股"><button type="submit">搜尋</button></form>
+<nav class="toc"><a href="#news">最新重點新聞</a><a href="#market">市場數字</a><a href="#stocks">重點個股</a><a href="#themes">產業與主題</a><a href="#outlook">今日觀察與預判</a><a href="#calendar">近期行事曆</a></nav>
+<section id="news"><h2>最新重點新聞</h2>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/13 12:00</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>學者看央行 17 日升息半碼機率高，房市管制維持審慎基調</h3><p class="why"><b>為什麼重要：</b>台灣央行 12/17 理監事會若升息半碼，將影響資金成本與台幣，對高本益比科技股估值偏空，金融股利差則相對受惠；Fed 12/9 已升息一碼，是主要背景。</p><div class="tickers"><a class="tk" href="../stock.html?code=2882">2882 國泰金<small>TW</small></a><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://www.cna.com.tw/news/afe/202612130032.aspx" target="_blank" rel="noopener">中央社 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/13 12:00</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>本週市場焦點：甲骨文、美光財報與 Fed 官員談話、PPI</h3><p class="why"><b>為什麼重要：</b>甲骨文 12/14 盤後財報（市場預期營收約 213 億美元），美光 12/17 盤後財報，兩者將決定 AI 資本支出與記憶體循環是否延續，並牽動台灣 AI 伺服器與記憶體供應鏈。</p><div class="tickers"><a class="tk" href="../stock.html?code=ORCL">ORCL 甲骨文<small>US</small></a><a class="tk" href="../stock.html?code=MU">MU 美光<small>US</small></a><a class="tk" href="../stock.html?code=2408">2408 南亞科<small>TW</small></a></div><div class="src">來源：<a href="https://finance.yahoo.com/markets/stocks/articles/expect-markets-week-orcl-mu-093858795.html" target="_blank" rel="noopener">Yahoo Finance ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/13 12:00</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>央行利率連十凍將告終？Q4 理監事會升息機率大增</h3><p class="why"><b>為什麼重要：</b>金融業人士多預期升息半碼（合庫金首席經濟學家估機率約 7 成），但第一金與兆豐金傾向維持不變，市場分歧，決議前後台幣與銀行股波動可能放大。</p><div class="src">來源：<a href="https://www.ctee.com.tw/news/20261213700037-439901" target="_blank" rel="noopener">工商時報 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/13 12:00</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>美擬收緊晶片管制，北京警告將反制（國防授權法案納入對中晶片限制）</h3><p class="why"><b>為什麼重要：</b>美國會把遠端算力、設備維修與晶片追蹤納入 NDAA，並可能年底前立法；中國商務部警告反制，輝達、超微與台灣 AI 供應鏈的出貨與政策不確定性升高。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=AMD">AMD 超微<small>US</small></a><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://n.yam.com/Article/20261213647077" target="_blank" rel="noopener">Yam 天空新聞 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/13 12:00</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>11 月 PPI 週二公布，Polymarket 將 1 月 Fed 升息機率推至 77%</h3><p class="why"><b>為什麼重要：</b>1 月升息預期從一週前 53% 升至 77%，若 12/15 PPI 或 12/16 零售銷售偏強，殖利率與美元走升，將壓抑科技股估值。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://unusualwhales.com/news/week-ahead-november-ppi-retail-sales-fed-hike-odds-oracle-micron-2026-12-13" target="_blank" rel="noopener">Unusual Whales ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/12 20:00</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>台股週一開高機率大，台積電守 2000 元成關鍵</h3><p class="why"><b>為什麼重要：</b>費半週五 +4.24%、台積電 ADR +2.07%、台指期夜盤漲 779 點，週一開盤偏多；但外資連 5 日賣超，上週三大法人合計賣超 1,618.95 億元，反彈能否延續要看外資是否停賣。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://www.setn.com/news/1955267" target="_blank" rel="noopener">三立新聞網 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/13 12:00</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>布蘭特原油 84.77 美元創 8 月以來新低，中東降溫與伊拉克出口回升</h3><p class="why"><b>為什麼重要：</b>油價下滑有助緩和通膨壓力、降低升息預期，對航空與運輸成本有利，但對能源股不利；12/11 油價大跌也是夜盤與美股科技股反彈的助力之一。</p><div class="tickers"><a class="tk" href="../stock.html?code=2603">2603 長榮<small>TW</small></a></div><div class="src">來源：<a href="https://www.fxleaders.com/news/2026/12/13/brent-and-wti-crude-oil-price-extend-decline-on-iraqs-record-supply-and-middle-east-de-escalation-hopes/" target="_blank" rel="noopener">FX Leaders ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/13 12:00</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>本週央行週：歐洲央行、英國央行、日本央行決議，加上美國 PPI 與零售銷售</h3><p class="why"><b>為什麼重要：</b>多國央行同週決議，若日本央行偏鷹將牽動日圓與亞洲匯市，對台幣與外資資金流向有間接影響。</p><div class="src">來源：<a href="https://www.newsquawk.com/headlines/week-in-focus---14-18th-dec-2026-highlights-include-ecb-boe-boj-us-ppi-us-retail-sales-china-activity-data-and-japanese-inflation" target="_blank" rel="noopener">Newsquawk ↗</a></div></article>
+</section>
+<section id="market"><h2>市場數字</h2>
+<div class="grid"><div class="mk"><div class="n">加權指數（12/11 收盤）</div><div class="v">36,814.39</div><div class="chg down">-5.31%</div></div><div class="mk"><div class="n">台指期夜盤（12/11 夜盤收）</div><div class="v">37,301</div><div class="chg up">+2.13%</div></div><div class="mk"><div class="n">道瓊工業指數（12/11）</div><div class="v">48,993.88</div><div class="chg down">-0.31%</div></div><div class="mk"><div class="n">S&amp;P 500（12/11）</div><div class="v">7,066.17</div><div class="chg up">+0.28%</div></div><div class="mk"><div class="n">Nasdaq（12/11）</div><div class="v">23,587.96</div><div class="chg up">+1.09%</div></div><div class="mk"><div class="n">費城半導體指數（12/11）</div><div class="v">9,167.84</div><div class="chg up">+4.24%</div></div><div class="mk"><div class="n">台積電 ADR（12/11）</div><div class="v">330.97</div><div class="chg up">+2.07%</div></div><div class="mk"><div class="n">布蘭特原油（12/11 結算）</div><div class="v">84.77</div><div class="chg down">-6.00%</div></div></div>
+</section>
+<section id="stocks"><h2>重點個股</h2>
+<div class="card"><b><a href="../stock.html?code=2330">2330 台積電</a></b> <span class="tk">TW</span><div>12/11 收 2,010 元；ADR +2.07%、夜盤 +2.13%，週一開盤偏多，關鍵是 2,000 元能否守住。</div></div>
+<div class="card"><b><a href="../stock.html?code=2454">2454 聯發科</a></b> <span class="tk">TW</span><div>12/11 -8.17% 收 3,485 元，11 月營收年增 52.48%，超跌後觀察反彈力道。</div></div>
+<div class="card"><b><a href="../stock.html?code=2317">2317 鴻海</a></b> <span class="tk">TW</span><div>12/11 -3.29%，相對抗跌，11 月營收年增 49.33%。</div></div>
+<div class="card"><b><a href="../stock.html?code=ORCL">ORCL 甲骨文</a></b> <span class="tk">US</span><div>12/14 盤後財報，選擇權隱含波動約 12.6%；焦點是融資、OpenAI 訂單與自由現金流。</div></div>
+<div class="card"><b><a href="../stock.html?code=MU">MU 美光</a></b> <span class="tk">US</span><div>12/11 +6.62%，12/17 盤後財報，市場預期營收約 62 億美元以上，影響記憶體族群與南亞科。</div></div>
+<div class="card"><b><a href="../stock.html?code=AVGO">AVGO 博通</a></b> <span class="tk">US</span><div>12/11 +8.72%，AI 營收展望強勁，帶動 ASIC 供應鏈。</div></div>
+<div class="card"><b><a href="../stock.html?code=NVDA">NVDA 輝達</a></b> <span class="tk">US</span><div>遭國會關注與出口管制新規夾擊，股價在年內低檔附近。</div></div>
+</section>
+<section id="themes"><h2>產業與主題</h2>
+<div class="card"><b>央行週：台灣與全球升息預期</b><div>台灣央行 12/17 理監事會升息半碼是市場主流預期（但仍有金控預期維持不變），Fed 1 月升息機率約 77% 至 80%。本週 PPI（12/15）與零售銷售（12/16）將決定殖利率與美元方向，高估值科技股對利率最敏感。</div></div>
+<div class="card"><b>AI 資本支出與融資疑慮</b><div>甲骨文（12/14）與美光（12/17）財報是本週 AI 交易的檢驗點。甲骨文股價今年已腰斬、債務與稀釋疑慮高，若指引優於預期可延續 12/11 反彈；反之可能再度拖累 AI 伺服器供應鏈。</div></div>
+<div class="card"><b>晶片出口管制再升級</b><div>美國會 NDAA 擬納入遠端算力與設備維修管制，中國商務部警告反制；台灣經濟部也研議擴大高階晶片出口管制。法人估台灣直接曝險有限，但政策不確定性會壓抑 AI 族群風險偏好。</div></div>
+</section>
+<section id="outlook"><h2>今日觀察與預判</h2>
+<div class="card"><ul class="plain"><li>週一開盤：台指期夜盤 37,301 點（+2.13%）、費半 +4.24%，開高機率大；留意台積電 2,000 元關卡與外資是否停止賣超（已連 5 至 6 日）。</li><li>12/14 盤後甲骨文財報：看 RPO、資本支出、融資與 OpenAI 依賴度，結果會在 12/15 台股早盤反映。</li><li>12/15 美國 11 月 PPI（共識總體 -0.2%、核心 +0.2%）：偏強將推升 1 月升息預期。</li><li>12/17 台灣央行決議：升息半碼為主流預期，留意台幣與銀行股反應。</li><li>風險：美國 NDAA 晶片管制與中國反制、油價與中東情勢。</li></ul></div>
+<div class="card"><b>可驗證預判</b><ul class="plain"><li><b>2330</b> 看漲（1 日）：ADR 12/11 +2.07%、費半 +4.24%、台指期夜盤 +2.13%，週一有補漲動能；風險是甲骨文財報前觀望與外資續賣。</li><li><b>MU</b> 看漲（1 週）：美光 12/17 盤後財報，記憶體需求強勁，12/11 單日 +6.62%；一週內若財報與 HBM 展望優於預期，股價有機會走高。風險是 AI 融資疑慮與升息預期。</li></ul></div>
+</section>
+<section id="calendar"><h2>近期行事曆</h2>
+<div class="card"><table class="cal"><tr><td>2026-12-14</td><td>甲骨文（ORCL）FY2027 Q2 財報（美股盤後）</td></tr><tr><td>2026-12-15</td><td>美國 11 月 PPI 公布</td></tr><tr><td>2026-12-16</td><td>美國 11 月零售銷售；博通 1w 預判到期</td></tr><tr><td>2026-12-17</td><td>台灣央行理監事會；美光、Nike 財報（美股盤後）</td></tr><tr><td>2026-12-18</td><td>日本央行、歐洲央行、英國央行決議（本週央行週，確切日期以官方公告為準）</td></tr></table></div>
+</section>
+<footer><a href="../index.html">最新一期</a> · <a href="index.html">歷史報告</a><br>本報告由 AI 自動整理，僅供參考，不構成投資建議。</footer>
+</div>
+</body>
+</html>

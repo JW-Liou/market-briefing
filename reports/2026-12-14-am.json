@@ -1,0 +1,295 @@
+{
+  "id": "2026-12-14-am",
+  "edition": "am",
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T07:45:00+08:00",
+  "window_start": "2026-12-12T07:37:00+08:00",
+  "headline": "週末無新交易日：台股週一預期反彈，市場等待甲骨文財報、PPI 與台灣央行升息決議",
+  "news": [
+    {
+      "time": "2026-12-13T12:00:00+08:00",
+      "title": "學者看央行 17 日升息半碼機率高，房市管制維持審慎基調",
+      "source": "中央社",
+      "url": "https://www.cna.com.tw/news/afe/202612130032.aspx",
+      "impact": "bearish",
+      "importance": 5,
+      "tickers": [
+        {
+          "code": "2882",
+          "name": "國泰金",
+          "market": "TW"
+        },
+        {
+          "code": "2330",
+          "name": "台積電",
+          "market": "TW"
+        }
+      ],
+      "why": "台灣央行 12/17 理監事會若升息半碼，將影響資金成本與台幣，對高本益比科技股估值偏空，金融股利差則相對受惠；Fed 12/9 已升息一碼，是主要背景。"
+    },
+    {
+      "time": "2026-12-13T12:00:00+08:00",
+      "title": "央行利率連十凍將告終？Q4 理監事會升息機率大增",
+      "source": "工商時報",
+      "url": "https://www.ctee.com.tw/news/20261213700037-439901",
+      "impact": "neutral",
+      "importance": 4,
+      "tickers": [],
+      "why": "金融業人士多預期升息半碼（合庫金首席經濟學家估機率約 7 成），但第一金與兆豐金傾向維持不變，市場分歧，決議前後台幣與銀行股波動可能放大。"
+    },
+    {
+      "time": "2026-12-13T12:00:00+08:00",
+      "title": "美擬收緊晶片管制，北京警告將反制（國防授權法案納入對中晶片限制）",
+      "source": "Yam 天空新聞",
+      "url": "https://n.yam.com/Article/20261213647077",
+      "impact": "bearish",
+      "importance": 4,
+      "tickers": [
+        {
+          "code": "NVDA",
+          "name": "輝達",
+          "market": "US"
+        },
+        {
+          "code": "AMD",
+          "name": "超微",
+          "market": "US"
+        },
+        {
+          "code": "2330",
+          "name": "台積電",
+          "market": "TW"
+        }
+      ],
+      "why": "美國會把遠端算力、設備維修與晶片追蹤納入 NDAA，並可能年底前立法；中國商務部警告反制，輝達、超微與台灣 AI 供應鏈的出貨與政策不確定性升高。"
+    },
+    {
+      "time": "2026-12-13T12:00:00+08:00",
+      "title": "11 月 PPI 週二公布，Polymarket 將 1 月 Fed 升息機率推至 77%",
+      "source": "Unusual Whales",
+      "url": "https://unusualwhales.com/news/week-ahead-november-ppi-retail-sales-fed-hike-odds-oracle-micron-2026-12-13",
+      "impact": "bearish",
+      "importance": 4,
+      "tickers": [
+        {
+          "code": "2330",
+          "name": "台積電",
+          "market": "TW"
+        }
+      ],
+      "why": "1 月升息預期從一週前 53% 升至 77%，若 12/15 PPI 或 12/16 零售銷售偏強，殖利率與美元走升，將壓抑科技股估值。"
+    },
+    {
+      "time": "2026-12-13T12:00:00+08:00",
+      "title": "本週市場焦點：甲骨文、美光財報與 Fed 官員談話、PPI",
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/expect-markets-week-orcl-mu-093858795.html",
+      "impact": "neutral",
+      "importance": 5,
+      "tickers": [
+        {
+          "code": "ORCL",
+          "name": "甲骨文",
+          "market": "US"
+        },
+        {
+          "code": "MU",
+          "name": "美光",
+          "market": "US"
+        },
+        {
+          "code": "2408",
+          "name": "南亞科",
+          "market": "TW"
+        }
+      ],
+      "why": "甲骨文 12/14 盤後財報（市場預期營收約 213 億美元），美光 12/17 盤後財報，兩者將決定 AI 資本支出與記憶體循環是否延續，並牽動台灣 AI 伺服器與記憶體供應鏈。"
+    },
+    {
+      "time": "2026-12-13T12:00:00+08:00",
+      "title": "布蘭特原油 84.77 美元創 8 月以來新低，中東降溫與伊拉克出口回升",
+      "source": "FX Leaders",
+      "url": "https://www.fxleaders.com/news/2026/12/13/brent-and-wti-crude-oil-price-extend-decline-on-iraqs-record-supply-and-middle-east-de-escalation-hopes/",
+      "impact": "bullish",
+      "importance": 3,
+      "tickers": [
+        {
+          "code": "2603",
+          "name": "長榮",
+          "market": "TW"
+        }
+      ],
+      "why": "油價下滑有助緩和通膨壓力、降低升息預期，對航空與運輸成本有利，但對能源股不利；12/11 油價大跌也是夜盤與美股科技股反彈的助力之一。"
+    },
+    {
+      "time": "2026-12-13T12:00:00+08:00",
+      "title": "本週央行週：歐洲央行、英國央行、日本央行決議，加上美國 PPI 與零售銷售",
+      "source": "Newsquawk",
+      "url": "https://www.newsquawk.com/headlines/week-in-focus---14-18th-dec-2026-highlights-include-ecb-boe-boj-us-ppi-us-retail-sales-china-activity-data-and-japanese-inflation",
+      "impact": "neutral",
+      "importance": 3,
+      "tickers": [],
+      "why": "多國央行同週決議，若日本央行偏鷹將牽動日圓與亞洲匯市，對台幣與外資資金流向有間接影響。"
+    },
+    {
+      "time": "2026-12-12T20:00:00+08:00",
+      "title": "台股週一開高機率大，台積電守 2000 元成關鍵",
+      "source": "三立新聞網",
+      "url": "https://www.setn.com/news/1955267",
+      "impact": "bullish",
+      "importance": 4,
+      "tickers": [
+        {
+          "code": "2330",
+          "name": "台積電",
+          "market": "TW"
+        }
+      ],
+      "why": "費半週五 +4.24%、台積電 ADR +2.07%、台指期夜盤漲 779 點，週一開盤偏多；但外資連 5 日賣超，上週三大法人合計賣超 1,618.95 億元，反彈能否延續要看外資是否停賣。"
+    }
+  ],
+  "market": [
+    {
+      "name": "加權指數（12/11 收盤）",
+      "value": "36,814.39",
+      "change_pct": -5.31
+    },
+    {
+      "name": "台指期夜盤（12/11 夜盤收）",
+      "value": "37,301",
+      "change_pct": 2.13
+    },
+    {
+      "name": "道瓊工業指數（12/11）",
+      "value": "48,993.88",
+      "change_pct": -0.31
+    },
+    {
+      "name": "S&P 500（12/11）",
+      "value": "7,066.17",
+      "change_pct": 0.28
+    },
+    {
+      "name": "Nasdaq（12/11）",
+      "value": "23,587.96",
+      "change_pct": 1.09
+    },
+    {
+      "name": "費城半導體指數（12/11）",
+      "value": "9,167.84",
+      "change_pct": 4.24
+    },
+    {
+      "name": "台積電 ADR（12/11）",
+      "value": "330.97",
+      "change_pct": 2.07
+    },
+    {
+      "name": "布蘭特原油（12/11 結算）",
+      "value": "84.77",
+      "change_pct": -6.0
+    }
+  ],
+  "stocks": [
+    {
+      "code": "2330",
+      "name": "台積電",
+      "market": "TW",
+      "note": "12/11 收 2,010 元；ADR +2.07%、夜盤 +2.13%，週一開盤偏多，關鍵是 2,000 元能否守住。"
+    },
+    {
+      "code": "2454",
+      "name": "聯發科",
+      "market": "TW",
+      "note": "12/11 -8.17% 收 3,485 元，11 月營收年增 52.48%，超跌後觀察反彈力道。"
+    },
+    {
+      "code": "2317",
+      "name": "鴻海",
+      "market": "TW",
+      "note": "12/11 -3.29%，相對抗跌，11 月營收年增 49.33%。"
+    },
+    {
+      "code": "ORCL",
+      "name": "甲骨文",
+      "market": "US",
+      "note": "12/14 盤後財報，選擇權隱含波動約 12.6%；焦點是融資、OpenAI 訂單與自由現金流。"
+    },
+    {
+      "code": "MU",
+      "name": "美光",
+      "market": "US",
+      "note": "12/11 +6.62%，12/17 盤後財報，市場預期營收約 62 億美元以上，影響記憶體族群與南亞科。"
+    },
+    {
+      "code": "AVGO",
+      "name": "博通",
+      "market": "US",
+      "note": "12/11 +8.72%，AI 營收展望強勁，帶動 ASIC 供應鏈。"
+    },
+    {
+      "code": "NVDA",
+      "name": "輝達",
+      "market": "US",
+      "note": "遭國會關注與出口管制新規夾擊，股價在年內低檔附近。"
+    }
+  ],
+  "themes": [
+    {
+      "title": "央行週：台灣與全球升息預期",
+      "body": "台灣央行 12/17 理監事會升息半碼是市場主流預期（但仍有金控預期維持不變），Fed 1 月升息機率約 77% 至 80%。本週 PPI（12/15）與零售銷售（12/16）將決定殖利率與美元方向，高估值科技股對利率最敏感。"
+    },
+    {
+      "title": "AI 資本支出與融資疑慮",
+      "body": "甲骨文（12/14）與美光（12/17）財報是本週 AI 交易的檢驗點。甲骨文股價今年已腰斬、債務與稀釋疑慮高，若指引優於預期可延續 12/11 反彈；反之可能再度拖累 AI 伺服器供應鏈。"
+    },
+    {
+      "title": "晶片出口管制再升級",
+      "body": "美國會 NDAA 擬納入遠端算力與設備維修管制，中國商務部警告反制；台灣經濟部也研議擴大高階晶片出口管制。法人估台灣直接曝險有限，但政策不確定性會壓抑 AI 族群風險偏好。"
+    }
+  ],
+  "outlook": [
+    "週一開盤：台指期夜盤 37,301 點（+2.13%）、費半 +4.24%，開高機率大；留意台積電 2,000 元關卡與外資是否停止賣超（已連 5 至 6 日）。",
+    "12/14 盤後甲骨文財報：看 RPO、資本支出、融資與 OpenAI 依賴度，結果會在 12/15 台股早盤反映。",
+    "12/15 美國 11 月 PPI（共識總體 -0.2%、核心 +0.2%）：偏強將推升 1 月升息預期。",
+    "12/17 台灣央行決議：升息半碼為主流預期，留意台幣與銀行股反應。",
+    "風險：美國 NDAA 晶片管制與中國反制、油價與中東情勢。"
+  ],
+  "predictions": [
+    {
+      "target": "2330",
+      "direction": "up",
+      "horizon": "1d",
+      "reason": "ADR 12/11 +2.07%、費半 +4.24%、台指期夜盤 +2.13%，週一有補漲動能；風險是甲骨文財報前觀望與外資續賣。"
+    },
+    {
+      "target": "MU",
+      "direction": "up",
+      "horizon": "1w",
+      "reason": "美光 12/17 盤後財報，記憶體需求強勁，12/11 單日 +6.62%；一週內若財報與 HBM 展望優於預期，股價有機會走高。風險是 AI 融資疑慮與升息預期。"
+    }
+  ],
+  "review": [],
+  "calendar": [
+    {
+      "date": "2026-12-14",
+      "event": "甲骨文（ORCL）FY2027 Q2 財報（美股盤後）"
+    },
+    {
+      "date": "2026-12-15",
+      "event": "美國 11 月 PPI 公布"
+    },
+    {
+      "date": "2026-12-16",
+      "event": "美國 11 月零售銷售；博通 1w 預判到期"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "台灣央行理監事會；美光、Nike 財報（美股盤後）"
+    },
+    {
+      "date": "2026-12-18",
+      "event": "日本央行、歐洲央行、英國央行決議（本週央行週，確切日期以官方公告為準）"
+    }
+  ]
+}

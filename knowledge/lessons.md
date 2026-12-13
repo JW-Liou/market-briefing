@@ -36,3 +36,5 @@
 - 2026-12-11-am：fetch_market.py 名錄 0 筆（行情未更新）；WebFetch 對 udn、ltn、investinglive 皆無法解析，僅靠 WebSearch，本期新聞 6 則（遠低於 15 則）。台股 12/10 收盤與法人數字發布時間早於 window_start，只放入 market／themes，未列為新聞。
 
 - 2026-12-12-am：fetch_market.py 成功；WebSearch 能查到 12/11 台股與美股收盤摘要，WebFetch 未使用，本期 16 則新聞，首度達標。週六版以台股週五收盤與美股週五收盤為主。
+
+- 2026-12-14-am：週日版（無新交易日）。fetch_market.py 成功；WebFetch 台媒域名仍無法解析，僅靠 WebSearch，新聞 8 則（週末本就少）。無預判到期（12/12-am 的 1d 預判待 12/14 收盤驗證）。
