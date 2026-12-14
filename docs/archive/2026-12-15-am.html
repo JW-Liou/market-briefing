@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="每日市場簡報">
+<meta name="theme-color" content="#1f5fbf">
+<title>2026-12-15 盤前版｜每日市場簡報</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#14171c;--sub:#5b6270;--line:#e3e6eb;--accent:#1f5fbf;--up:#d1242f;--down:#13895f;--flat:#6b7280;--chip:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--ink:#e9ecf1;--sub:#9aa3b2;--line:#2a2f38;--accent:#6ea2ff;--up:#ff5c63;--down:#3fcf8e;--flat:#9aa3b2;--chip:#232831}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+header.top{padding:8px 2px 14px}
+.brand{font-size:13px;color:var(--sub);letter-spacing:.04em}
+.edition{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;margin-right:6px;vertical-align:2px}
+.meta{font-size:13px;color:var(--sub);margin-top:2px}
+h1{font-size:22px;line-height:1.4;margin:8px 0 0}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 -2px 4px;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}
+section{margin-top:22px}
+h2{font-size:17px;margin:0 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.news .row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.badge{font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;color:#fff}
+.badge.bullish{background:var(--up)}.badge.bearish{background:var(--down)}.badge.neutral{background:var(--flat)}
+.stars{color:#e0a800;letter-spacing:-1px}
+.news h3{font-size:16px;line-height:1.45;margin:6px 0 4px}
+.why{margin:4px 0;color:var(--ink)}
+.why b{color:var(--sub);font-weight:600}
+.tickers{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tk{font-size:12.5px;padding:1px 8px;border-radius:6px;background:var(--chip)}
+.tk small{color:var(--sub);margin-left:3px}
+.src{font-size:13px;margin-top:6px}
+.empty{color:var(--sub);text-align:center;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.mk .n{font-size:12.5px;color:var(--sub)}.mk .v{font-size:17px;font-weight:700}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--flat)}
+.chg{font-size:13px;font-weight:600}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:4px 0}
+.res{font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;margin-right:6px}
+.res.correct{background:#d9f5e6;color:#0b6b42}.res.wrong{background:#fde2e2;color:#a3121b}.res.unclear{background:var(--chip);color:var(--sub)}
+table.cal{width:100%;border-collapse:collapse;font-size:14.5px}
+table.cal td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cal td:first-child{color:var(--sub);width:7.5em;padding-right:12px}
+footer{margin-top:30px;font-size:13px;color:var(--sub);text-align:center;line-height:1.8}
+.list a.item{display:block}
+.list .item .h{font-weight:600;color:var(--ink)}
+.search{display:flex;gap:6px;margin:4px 0 8px}
+.search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.search button{flex:0 0 auto;font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+.sug,.hits{list-style:none;margin:0 0 10px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sug a,.hits a{display:flex;gap:8px;align-items:baseline;padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)}
+.sug li:first-child a,.hits li:first-child a{border-top:0}
+.sug small,.hits small{color:var(--sub);font-size:12.5px}
+.sug .hot,.hits .hot{margin-left:auto;flex:0 0 auto;font-size:12px;color:var(--accent)}
+a.tk{color:var(--ink)}
+.quote .px{font-size:30px;font-weight:700;line-height:1.2}
+.quote .chg{font-size:16px;margin-left:8px}
+.quote .meta{margin-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.res.pending{background:var(--chip);color:var(--accent)}
+.from{font-size:12.5px;color:var(--sub);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">每日市場簡報</div><div class="meta"><span class="edition">盤前版</span>2026-12-15 · 更新 2026/12/15 07:45</div><h1>美股 12/14 科技、金融雙殺，費半重挫 3.07%、台積電 ADR 跌 2.35%，輝達出口管制疑雲未解；甲骨文財報優於預期盤後走高，今日台股開盤承壓</h1></header>
+<form class="search" action="../stock.html" method="get" role="search"><input id="q" name="q" type="search" value="" placeholder="搜尋代號或名稱，例如 2330、台積" autocomplete="off" enterkeyhint="search" aria-label="搜尋個股"><button type="submit">搜尋</button></form>
+<nav class="toc"><a href="#news">最新重點新聞</a><a href="#market">市場數字</a><a href="#stocks">重點個股</a><a href="#themes">產業與主題</a><a href="#outlook">今日觀察與預判</a><a href="#review">上期預判檢討</a><a href="#calendar">近期行事曆</a></nav>
+<section id="news"><h2>最新重點新聞</h2>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/15 05:40</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>科技、金融股成重災區！美股週一全面下挫 台積電 ADR 跌逾 2%</h3><p class="why"><b>為什麼重要：</b>台積電 ADR -2.35% 收 323.20 美元，日月光 ADR -3.78%、聯電 ADR -5.56%。12/14 台積電現貨收 2,050 元，ADR 溢價結構偏向今日開盤向下修正；聯電、日月光跌幅更深，晶圓代工與封測股壓力較大。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a><a class="tk" href="../stock.html?code=3711">3711 日月光投控<small>TW</small></a><a class="tk" href="../stock.html?code=2303">2303 聯電<small>TW</small></a></div><div class="src">來源：<a href="https://www.ftvnews.com.tw/news/detail/2026C15W0063" target="_blank" rel="noopener">民視新聞網 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/15 05:35</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>美股三大指數跌 1%、費半重挫 3%：輝達下跌 3.1%，出口管制疑慮與 AI 融資風險持續</h3><p class="why"><b>為什麼重要：</b>輝達 -3.07% 收 123.62 美元，續創年內新低，是拖累標普 500 最大個股。報導指出市場關注黃仁勳被披露與疑似涉中國情報背景人士往來，以及美國商務部長 Lutnick 週四（12/17）將赴參院聽證，說明中國為何仍能取得部分高階 AI 晶片；輝達供應鏈（伺服器代工）短線承壓。傳聞部分尚未獲官方證實。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=2317">2317 鴻海<small>TW</small></a><a class="tk" href="../stock.html?code=2382">2382 廣達<small>TW</small></a><a class="tk" href="../stock.html?code=3231">3231 緯創<small>TW</small></a></div><div class="src">來源：<a href="https://www.worldjournal.com/wj/story/121208/9940344" target="_blank" rel="noopener">世界日報 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/15 05:30</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>美股收盤：三大指數跌逾 1%，費半重挫 3%，輝達與 AI 相關類股領跌大盤</h3><p class="why"><b>為什麼重要：</b>道瓊 -1.01% 收 48,499.55、標普 500 -1.15% 收 6,984.58（失守 7,000 點）、那斯達克 -1.18% 收 23,308.75、費半 -3.07% 收 8,886.08。AI 與晶片股賣壓直接衝擊台灣 AI 供應鏈今日開盤。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a><a class="tk" href="../stock.html?code=2382">2382 廣達<small>TW</small></a></div><div class="src">來源：<a href="https://udn.com/news/story/6811/9940335" target="_blank" rel="noopener">聯合新聞網 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/15 05:10</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>Oracle 財報優於預期：營收年增 38% 至 221 億美元，調高 EPS 財測，雲端基礎設施營收年增 146%</h3><p class="why"><b>為什麼重要：</b>FY27 Q2 調整後 EPS 2.04 美元（預期 1.89）、營收約 221 億美元（預期約 213 億），OCI 營收 100.4 億美元；FY27 營收財測維持逾 900 億美元，EPS 財測上調至至少 8.10 美元。各媒體報導盤後漲幅約 0.6% 至 6%，時間點不同。屬 AI 資本支出需求的正面佐證，但需對照資本支出與現金流。</p><div class="tickers"><a class="tk" href="../stock.html?code=ORCL">ORCL 甲骨文<small>US</small></a><a class="tk" href="../stock.html?code=2382">2382 廣達<small>TW</small></a><a class="tk" href="../stock.html?code=3231">3231 緯創<small>TW</small></a><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://finance.yahoo.com/markets/stocks/articles/oracle-beats-quarterly-forecasts-cloud-213900560.html" target="_blank" rel="noopener">Yahoo Finance ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/15 05:20</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>〈美股盤後〉科技股、銀行股雙殺！道瓊挫近 500 點 費半摔逾 3% 台積電 ADR 跌超 2%</h3><p class="why"><b>為什麼重要：</b>報導點出科技與金融股同遭拋售，應用材料 -4.07%、高通 -4.69%、超微 -2.80%、博通 -0.76%；半導體設備與 ASIC 概念股同步走弱，台灣設備與 IC 設計股恐跟跌。銀行股下跌的具體事件，來源僅提到駭客攻擊風險升溫，細節不足。</p><div class="tickers"><a class="tk" href="../stock.html?code=AMAT">AMAT 應用材料<small>US</small></a><a class="tk" href="../stock.html?code=QCOM">QCOM 高通<small>US</small></a><a class="tk" href="../stock.html?code=AMD">AMD 超微<small>US</small></a></div><div class="src">來源：<a href="https://news.cnyes.com/news/id/6692871" target="_blank" rel="noopener">鉅亨網 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/15 05:15</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>Oracle 營收成長 38% 優於預期，但在手訂單由 6,640 億降至 6,380 億美元；資本支出 308 億、自由現金流 -244 億美元</h3><p class="why"><b>為什麼重要：</b>在手訂單（RPO）季減約 260 億美元、自由現金流為負且資本支出攀升，AI 融資疑慮未完全消除；這是市場此前最在意的訂單與融資指標，可能讓 AI 供應鏈資金面疑慮延續。</p><div class="tickers"><a class="tk" href="../stock.html?code=ORCL">ORCL 甲骨文<small>US</small></a><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=AVGO">AVGO 博通<small>US</small></a></div><div class="src">來源：<a href="https://stockanalysis.com/news/orcl-q2-fy2027-earnings-beat" target="_blank" rel="noopener">StockAnalysis ↗</a></div></article>
+</section>
+<section id="market"><h2>市場數字</h2>
+<div class="grid"><div class="mk"><div class="n">道瓊工業指數（12/14）</div><div class="v">48,499.55</div><div class="chg down">-1.01%</div></div><div class="mk"><div class="n">S&amp;P 500（12/14）</div><div class="v">6,984.58</div><div class="chg down">-1.15%</div></div><div class="mk"><div class="n">那斯達克（12/14）</div><div class="v">23,308.75</div><div class="chg down">-1.18%</div></div><div class="mk"><div class="n">費城半導體指數（12/14）</div><div class="v">8,886.08</div><div class="chg down">-3.07%</div></div><div class="mk"><div class="n">台積電 ADR（12/14）</div><div class="v">323.20</div><div class="chg down">-2.35%</div></div><div class="mk"><div class="n">輝達 NVDA（12/14）</div><div class="v">123.62</div><div class="chg down">-3.07%</div></div><div class="mk"><div class="n">加權指數（12/14 收盤）</div><div class="v">37,028.17</div><div class="chg up">+0.58%</div></div><div class="mk"><div class="n">台積電 2330（12/14 收盤）</div><div class="v">2,050</div><div class="chg up">+1.99%</div></div></div>
+</section>
+<section id="stocks"><h2>重點個股</h2>
+<div class="card"><b><a href="../stock.html?code=2330">2330 台積電</a></b> <span class="tk">TW</span><div>12/14 收 2,050 元；ADR 隔夜 -2.35%，今日開盤面臨修正，2,000 元為關鍵支撐。</div></div>
+<div class="card"><b><a href="../stock.html?code=2303">2303 聯電</a></b> <span class="tk">TW</span><div>ADR -5.56%，晶圓代工族群跌幅最深，今日開盤壓力大。</div></div>
+<div class="card"><b><a href="../stock.html?code=3711">3711 日月光投控</a></b> <span class="tk">TW</span><div>ADR -3.78%，封測股同步承壓。</div></div>
+<div class="card"><b><a href="../stock.html?code=2382">2382 廣達</a></b> <span class="tk">TW</span><div>輝達 -3.1% 加上甲骨文財報好壞參半，AI 伺服器供應鏈方向分歧。</div></div>
+<div class="card"><b><a href="../stock.html?code=NVDA">NVDA 輝達</a></b> <span class="tk">US</span><div>收 123.62 美元（-3.07%）創年內新低；週四 Lutnick 參院聽證為下一個事件。</div></div>
+<div class="card"><b><a href="../stock.html?code=ORCL">ORCL 甲骨文</a></b> <span class="tk">US</span><div>財報營收與 EPS 雙超預期、EPS 財測上調，但 RPO 季減、自由現金流 -244 億美元，盤後走高。</div></div>
+<div class="card"><b><a href="../stock.html?code=AMAT">AMAT 應用材料</a></b> <span class="tk">US</span><div>-4.07%，半導體設備股走弱，留意台灣設備供應鏈。</div></div>
+</section>
+<section id="themes"><h2>產業與主題</h2>
+<div class="card"><b>AI 與晶片股再度承壓</b><div>費半 -3.07%、輝達創新低，主因出口管制與黃仁勳風波未解、AI 融資疑慮延續；台積電 ADR -2.35%、聯電 ADR -5.56%，今日台股開盤偏向修正，12/14 的反彈量縮，承接力道有待觀察。</div></div>
+<div class="card"><b>甲骨文財報：需求強但現金流壓力</b><div>營收與 EPS 優於預期、OCI 年增 146%，盤後股價走高；但 RPO 由 6,640 億降至 6,380 億美元、資本支出 308 億、自由現金流 -244 億，AI 資本支出的資金面疑慮仍在。</div></div>
+<div class="card"><b>金融股與資安風險</b><div>美股銀行股同步下跌，媒體提到駭客攻擊風險升溫，但缺乏具體事件細節，需持續追蹤是否有明確事件。</div></div>
+</section>
+<section id="outlook"><h2>今日觀察與預判</h2>
+<div class="card"><ul class="plain"><li>開盤前看台積電 2,000 元關卡與 ADR 溢價；ADR -2.35% 下，現貨易跟跌，且 12/14 反彈量能不足。</li><li>今日美國 11 月 PPI（盤前），偏強將推升 1 月 Fed 升息預期，壓抑成長股。</li><li>週三（12/16）台指期結算，外資淨空單偏高，留意結算前後波動。</li><li>12/17 台灣央行理監事會與美光財報（美股盤後）、週四 Lutnick 參院聽證，為本週後半事件風險。</li><li>本期因工具限制，僅查到 12/14 美股收盤與甲骨文財報；台指期夜盤、美債殖利率、匯率未查到可靠數字，未列入。</li></ul></div>
+<div class="card"><b>可驗證預判</b><ul class="plain"><li><b>2330</b> 看跌（1 日）：台積電 ADR 隔夜 -2.35%、費半 -3.07%，12/14 現貨反彈量能不足；12/15 現貨容易跟隨 ADR 修正。風險是甲骨文財報盤後走高帶動買盤。</li><li><b>2303</b> 看跌（1 日）：聯電 ADR 隔夜 -5.56%，為台股相關 ADR 中跌幅最深；12/15 現貨跟跌機率偏高。風險是前一日已有反彈、跌幅被低估。</li></ul></div>
+</section>
+<section id="review"><h2>上期預判檢討</h2>
+<div class="card"><ul class="plain" style="list-style:none;padding-left:0"><li><span class="res correct">對</span><b>2330</b> 看跌：2026-12-07-pm 預判 1w：12/14 收 2,050 元，較 12/7 收盤約 2,140 元下跌約 4.2%。</li><li><span class="res wrong">錯</span><b>NVDA</b> 看漲：2026-12-07-pm 預判 1w：12/14 收 123.62 美元，低於 12/7 收盤（約 130 美元，精確值未查到）；預判的解套反彈未出現，股價創新低。</li></ul></div>
+</section>
+<section id="calendar"><h2>近期行事曆</h2>
+<div class="card"><table class="cal"><tr><td>2026-12-15</td><td>美國 11 月 PPI</td></tr><tr><td>2026-12-16</td><td>美國 11 月零售銷售；台指期結算；博通、聯發科 1w 預判到期</td></tr><tr><td>2026-12-17</td><td>台灣央行理監事會；美光、Nike 財報（美股盤後）；Lutnick 參院聽證（週四）</td></tr><tr><td>2026-12-18</td><td>日本央行決議（市場預期升息）</td></tr></table></div>
+</section>
+<footer><a href="../index.html">最新一期</a> · <a href="index.html">歷史報告</a><br>本報告由 AI 自動整理，僅供參考，不構成投資建議。</footer>
+</div>
+</body>
+</html>
