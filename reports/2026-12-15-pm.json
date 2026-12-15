@@ -1,0 +1,356 @@
+{
+ "id": "2026-12-15-pm",
+ "edition": "pm",
+ "date": "2026-12-15",
+ "generated_at": "2026-12-15T15:10:00+08:00",
+ "window_start": "2026-12-15T07:45:00+08:00",
+ "headline": "加權指數 12/15 重挫 926 點收 36,102（-2.50%），台積電險守 2,000 元；費半大跌與輝達暫停對中出貨傳聞讓 AI 供應鏈全面承壓",
+ "news": [
+  {
+   "time": "2026-12-15T14:30:00+08:00",
+   "title": "台股力守36,000點大關、終場下挫926點 權值股領跌、日月光挫4.27%",
+   "source": "聯合新聞網",
+   "url": "https://udn.com/news/story/7251/9941296",
+   "impact": "bearish",
+   "importance": 5,
+   "tickers": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TW"
+    },
+    {
+     "code": "3711",
+     "name": "日月光投控",
+     "market": "TW"
+    },
+    {
+     "code": "2454",
+     "name": "聯發科",
+     "market": "TW"
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "market": "TW"
+    },
+    {
+     "code": "2308",
+     "name": "台達電",
+     "market": "TW"
+    }
+   ],
+   "why": "加權指數收 36,102.06 點、-926.11 點（-2.50%），成交值約 6,020 億元；聯發科、鴻海、台達電、日月光投控五大權值股同步收黑，日月光投控 -4.27%。隔夜美股費半重挫與輝達消息直接傳導，12/14 的反彈全數回吐。"
+  },
+  {
+   "time": "2026-12-15T14:20:00+08:00",
+   "title": "台股收盤重挫926點！台積電驚險守住2000元、五大權值股全倒",
+   "source": "風傳媒",
+   "url": "https://www.storm.mg/article/11191081",
+   "impact": "bearish",
+   "importance": 5,
+   "tickers": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TW"
+    }
+   ],
+   "why": "台積電盤中最低 1,995 元，收 2,000 元（-50 元、-2.44%），尾盤才守住整數關卡；盤中一度跌破 36,000 點（最低 35,981）。2,000 元為近期關鍵支撐，續弱將測試投資人信心。"
+  },
+  {
+   "time": "2026-12-15T14:10:00+08:00",
+   "title": "台股收跌926點 台積電摔回2000元 「4檔」無人機逆勢收漲停",
+   "source": "東森新聞",
+   "url": "https://news.ebc.net.tw/news/business/585642",
+   "impact": "neutral",
+   "importance": 3,
+   "tickers": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TW"
+    }
+   ],
+   "why": "大盤重挫之際，4 檔無人機概念股逆勢漲停，屬題材性資金輪動；美股四大指數週一全面收黑、南韓股市重挫逾 3%，亞股同步承壓。"
+  },
+  {
+   "time": "2026-12-15T14:40:00+08:00",
+   "title": "台股暴跌926點！「11檔PCB」營收全飄紅卻陷殺陣",
+   "source": "工商時報／FTNN",
+   "url": "https://www.ftnn.com.tw/news/605288",
+   "impact": "bearish",
+   "importance": 4,
+   "tickers": [
+    {
+     "code": "2383",
+     "name": "台光電",
+     "market": "TW"
+    },
+    {
+     "code": "3037",
+     "name": "欣興",
+     "market": "TW"
+    }
+   ],
+   "why": "11 月營收年增亮眼的 PCB 族群仍遭殺盤，其中一檔年增 226% 也被割，顯示賣壓來自 AI 伺服器鏈的資金面與輝達消息，而非基本面；個別跌停細節各報導不一，需以交易所資料為準。"
+  },
+  {
+   "time": "2026-12-15T10:30:00+08:00",
+   "title": "輝達百億大單生變？驚傳已通知中國客戶暫停出貨多款合規 AI 晶片",
+   "source": "聯合新聞網",
+   "url": "https://money.udn.com/money/story/123398/9941249",
+   "impact": "bearish",
+   "importance": 5,
+   "tickers": [
+    {
+     "code": "NVDA",
+     "name": "輝達",
+     "market": "US"
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "market": "TW"
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "market": "TW"
+    }
+   ],
+   "why": "路透引述兩名知情人士，輝達已通知中國客戶暫停出貨 4 款符合美國出口規範的 AI 晶片（含 L20、RTX Pro 5000、RTX Pro 6000D），並取消 12 月 RTX Pro 5500 小量出貨；原因與期間未說明。路透稱 ByteDance、阿里、騰訊 10 月曾下單逾 300 萬張 RTX Pro 5500，單一消息來源、輝達未公開回應。"
+  },
+  {
+   "time": "2026-12-15T11:00:00+08:00",
+   "title": "傳輝達對中銷售策略急轉彎 多款合規AI晶片出貨喊卡",
+   "source": "中央社",
+   "url": "https://www.cna.com.tw/news/aopl/202612150159.aspx",
+   "impact": "bearish",
+   "importance": 4,
+   "tickers": [
+    {
+     "code": "NVDA",
+     "name": "輝達",
+     "market": "US"
+    }
+   ],
+   "why": "中央社轉述路透報導，指輝達長期極大化中國銷售的策略出現急轉彎；背景是美國兩黨議員對輝達與黃仁勳的關注（含晶片轉運中國疑慮）。與 Lutnick 12/17 參院聽證同屬出口管制風險鏈。"
+  },
+  {
+   "time": "2026-12-15T11:00:00+08:00",
+   "title": "輝達對中銷售策略急轉彎！傳4款合規AI晶片暫停出貨",
+   "source": "鉅亨網",
+   "url": "https://news.cnyes.com/news/id/6694086",
+   "impact": "bearish",
+   "importance": 3,
+   "tickers": [
+    {
+     "code": "NVDA",
+     "name": "輝達",
+     "market": "US"
+    }
+   ],
+   "why": "鉅亨網同步報導 4 款合規晶片暫停出貨，與路透報導一致，未提供新的原因說明；可作為台股盤中 AI 族群走弱的背景。"
+  },
+  {
+   "time": "2026-12-15T10:00:00+08:00",
+   "title": "Exclusive-Nvidia halts China shipments of AI chips that comply with US export rules, sources say",
+   "source": "Reuters（Yahoo Finance）",
+   "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-halts-china-shipments-050918960.html",
+   "impact": "bearish",
+   "importance": 5,
+   "tickers": [
+    {
+     "code": "NVDA",
+     "name": "輝達",
+     "market": "US"
+    },
+    {
+     "code": "AVGO",
+     "name": "博通",
+     "market": "US"
+    }
+   ],
+   "why": "原始路透獨家：輝達對中出貨急停，反轉其長年的中國策略；市場另有報導將其連結到黃仁勳與 Megaspeed 前高管的私人關係風波，但路透原文未證實因果。"
+  },
+  {
+   "time": "2026-12-15T09:30:00+08:00",
+   "title": "Morning Bid: Nvidia's China pullback clouds Oracle's AI cheer",
+   "source": "Reuters（Investing.com）",
+   "url": "https://investing.com/news/economy-news/morning-bid-nvidias-china-pullback-clouds-oracles-ai-cheer-5086477",
+   "impact": "neutral",
+   "importance": 3,
+   "tickers": [
+    {
+     "code": "ORCL",
+     "name": "甲骨文",
+     "market": "US"
+    },
+    {
+     "code": "NVDA",
+     "name": "輝達",
+     "market": "US"
+    }
+   ],
+   "why": "路透晨間評論指出，輝達中國消息蓋過甲骨文財報的 AI 樂觀情緒；甲骨文雖營收與 EPS 優於預期，自由現金流 -244 億美元仍是市場疑慮。"
+  },
+  {
+   "time": "2026-12-15T09:00:00+08:00",
+   "title": "Stocks Inch Up Ahead of Oracle, PPI, Central Banks",
+   "source": "Charles Schwab",
+   "url": "https://www.schwab.com/learn/story/stock-market-update-open",
+   "impact": "neutral",
+   "importance": 3,
+   "tickers": [],
+   "why": "美股開盤前小幅走高，市場等待美國 11 月 PPI（美東 8:30，經濟日曆預測月增約 -0.2% 至 -0.1%，前值 +0.3%）及本週多國央行會議；本期未查到 PPI 實際公布值。"
+  },
+  {
+   "time": "2026-12-15T10:20:00+08:00",
+   "title": "Japanese Yen edges lower before US PPI release as risks of intervention rise",
+   "source": "TMGM",
+   "url": "https://tmgm.com/en-in/analysis/market-news/article/japanese-yen-softens-ahead-of-us-ppi-data-intervention-risks-grow-202612150232",
+   "impact": "neutral",
+   "importance": 3,
+   "tickers": [],
+   "why": "美元兌日圓逼近 160 至 161，日本央行 12/18 預期升息；日圓干預風險與美元指數近 105 的高檔，可能牽動亞幣與台幣走勢。"
+  }
+ ],
+ "market": [
+  {
+   "name": "加權指數（12/15 收盤）",
+   "value": "36,102.06",
+   "change_pct": -2.5
+  },
+  {
+   "name": "台積電 2330（12/15 收盤）",
+   "value": "2,000",
+   "change_pct": -2.44
+  },
+  {
+   "name": "道瓊工業指數（12/14）",
+   "value": "48,499.55",
+   "change_pct": -1.01
+  },
+  {
+   "name": "S&P 500（12/14）",
+   "value": "6,984.58",
+   "change_pct": -1.15
+  },
+  {
+   "name": "那斯達克（12/14）",
+   "value": "23,308.75",
+   "change_pct": -1.18
+  },
+  {
+   "name": "費城半導體指數（12/14）",
+   "value": "8,886.08",
+   "change_pct": -3.07
+  },
+  {
+   "name": "台積電 ADR（12/14）",
+   "value": "323.20",
+   "change_pct": -2.35
+  },
+  {
+   "name": "輝達 NVDA（12/14）",
+   "value": "123.62",
+   "change_pct": -3.07
+  }
+ ],
+ "stocks": [
+  {
+   "code": "2330",
+   "name": "台積電",
+   "market": "TW",
+   "note": "收 2,000 元（-2.44%），盤中最低 1,995 元，2,000 元為關鍵關卡；明日看 ADR 與外資動向。"
+  },
+  {
+   "code": "3711",
+   "name": "日月光投控",
+   "market": "TW",
+   "note": "-4.27%，封測股跟隨 ADR 修正，為權值股跌幅較大者。"
+  },
+  {
+   "code": "2383",
+   "name": "台光電",
+   "market": "TW",
+   "note": "PCB 族群遭殺盤，營收亮眼仍下跌。"
+  },
+  {
+   "code": "2317",
+   "name": "鴻海",
+   "market": "TW",
+   "note": "五大權值股同步收黑，受輝達出貨消息牽動。"
+  },
+  {
+   "code": "NVDA",
+   "name": "輝達",
+   "market": "US",
+   "note": "12/14 收 123.62 美元創年內新低；暫停對中出貨傳聞與 12/17 Lutnick 聽證為接續風險。"
+  },
+  {
+   "code": "ORCL",
+   "name": "甲骨文",
+   "market": "US",
+   "note": "財報優於預期，但 RPO 季減、自由現金流 -244 億美元。"
+  }
+ ],
+ "themes": [
+  {
+   "title": "AI 供應鏈雙重壓力",
+   "body": "費半 -3.07% 與輝達暫停對中出貨傳聞讓台股 AI 權值與 PCB 族群同步回檔，12/14 外資買超 249 億的反彈被一天回吐；單一消息來源，後續需看輝達是否回應。"
+  },
+  {
+   "title": "題材輪動",
+   "body": "大盤重挫下，無人機概念股有 4 檔逆勢漲停，顯示資金偏向短線題材；12/14 資安股亦屬同類，持續性有限。"
+  }
+ ],
+ "outlook": [
+  "12/15 美股今晚 PPI 後反應：美股期貨早盤小幅走高，但費半與輝達能否止穩未明。",
+  "12/16 台指期結算，外資空單偏高，波動可能放大。",
+  "12/17 台灣央行理監事會、美光財報（盤後）、Lutnick 參院聽證。",
+  "12/18 日本央行預期升息，留意美元兌日圓與亞幣。",
+  "本期查不到 12/15 三大法人買賣超、櫃買指數與成交家數、美債殖利率、台幣匯率，未列入；新聞僅 11 則（低於 15）。"
+ ],
+ "predictions": [
+  {
+   "target": "2330",
+   "direction": "up",
+   "horizon": "1d",
+   "reason": "12/15 收 2,000 元守住整數關卡，連兩日跌幅受 ADR 與費半拖累；若今晚美股止穩，12/16 有技術性反彈空間。風險是輝達出貨疑雲擴大與台指期結算波動。"
+  },
+  {
+   "target": "3711",
+   "direction": "up",
+   "horizon": "1d",
+   "reason": "12/15 單日 -4.27%，跌幅較大，12/16 若美股止穩，有跌深反彈可能；不過 12/11、12/14 類似的超跌反彈預判成功率偏低，風險較高。"
+  }
+ ],
+ "review": [
+  {
+   "target": "2330",
+   "direction": "down",
+   "result": "correct",
+   "note": "2026-12-14-pm 與 2026-12-15-am 的 1d 預判：12/15 收 2,000 元，較 12/14 的 2,050 元下跌 2.44%。"
+  }
+ ],
+ "calendar": [
+  {
+   "date": "2026-12-16",
+   "event": "台指期結算；美國 11 月零售銷售；博通（AVGO）1w 與聯發科（2454）1w 預判到期"
+  },
+  {
+   "date": "2026-12-17",
+   "event": "台灣央行理監事會；美光財報（美股盤後）；Lutnick 參院聽證"
+  },
+  {
+   "date": "2026-12-18",
+   "event": "日本央行決議（市場預期升息）；輝達 1w 預判到期"
+  },
+  {
+   "date": "2026-12-21",
+   "event": "2618 長榮航 1w 預判到期"
+  }
+ ]
+}
