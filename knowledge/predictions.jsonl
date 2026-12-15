@@ -22,3 +22,4 @@
 {"target": "2303", "direction": "down", "horizon": "1d", "reason": "聯電 ADR 隔夜 -5.56%，為台股相關 ADR 中跌幅最深；12/15 現貨跟跌機率偏高。風險是前一日已有反彈、跌幅被低估。", "report_id": "2026-12-15-am", "status": "pending", "note": ""}
 {"target": "2330", "direction": "up", "horizon": "1d", "reason": "12/15 收 2,000 元守住整數關卡，連兩日跌幅受 ADR 與費半拖累；若今晚美股止穩，12/16 有技術性反彈空間。風險是輝達出貨疑雲擴大與台指期結算波動。", "report_id": "2026-12-15-pm", "status": "pending", "note": ""}
 {"target": "3711", "direction": "up", "horizon": "1d", "reason": "12/15 單日 -4.27%，跌幅較大，12/16 若美股止穩，有跌深反彈可能；不過 12/11、12/14 類似的超跌反彈預判成功率偏低，風險較高。", "report_id": "2026-12-15-pm", "status": "pending", "note": ""}
+{"target": "2454", "direction": "down", "horizon": "1d", "reason": "核心 PPI 高於預期使 Fed 升息預期升溫，高估值 IC 設計股對利率敏感；12/16 台指期結算日波動大，ADR 與輝達同步走弱。此前 2454 看跌預判 2 筆命中。風險是費半跌幅已收斂至 -0.52%，現貨可能開低後反彈。", "report_id": "2026-12-16-am", "status": "pending", "note": ""}

@@ -1,0 +1,49 @@
+{
+ "id":"2026-12-16-am","edition":"am","date":"2026-12-16",
+ "generated_at":"2026-12-16T07:50:00+08:00",
+ "window_start":"2026-12-15T15:10:00+08:00",
+ "headline":"美股 12/15 全面收黑、道瓊抹去今年漲幅：核心 PPI 高於預期推升 Fed 升息預期，甲骨文大漲仍擋不住輝達再創低，費半小跌 0.52%、台積電 ADR 跌 1.79%",
+ "news":[
+  {"time":"2026-12-16T06:00:00+08:00","title":"美股收盤：S&P 500 跌 1.30%、道瓊跌 1.62% 連五跌並抹去 2026 年漲幅","source":"The Motley Fool／Vistap Global 收盤報導","url":"https://vistapglobal.com/stock-market-today-december-15-2026-bearish-sp-500-falls-1-30-dow-sheds-786-points-as-hot-core-ppi-views-fuel-fed-hike-fears-ant-azn-eprx-kod-modd-net-orcl-ser-spcx-tsla/","impact":"bearish","importance":5,"tickers":[{"code":"NVDA","name":"輝達","market":"US"},{"code":"ORCL","name":"甲骨文","market":"US"}],"why":"S&P 500 收 6,893.46（-1.30%）、道瓊收 47,713.51（-1.62%，連五跌）、Nasdaq 收 23,106.43（-0.87%）；道瓊與 Nasdaq 皆已抹去 2026 年漲幅。早盤一度走高後尾盤轉弱，隔夜風險偏好轉差，對台股開盤偏空。"},
+  {"time":"2026-12-16T06:00:00+08:00","title":"11 月 PPI：整體月減 0.1%，核心月增 0.4% 為預期兩倍，Fed 升息機率升至約 82.7%","source":"The Motley Fool","url":"https://www.fool.com/coverage/stock-market-today/2026/12/15/stock-market-today-dec-15-oracle-s-surge-isn-t-enough-to-overcome-sticky-inflation-data/","impact":"bearish","importance":5,"tickers":[{"code":"2330","name":"台積電","market":"TW"},{"code":"2454","name":"聯發科","market":"TW"}],"why":"整體 PPI -0.1% 符合預期，但不含食品與能源的核心 PPI +0.4%，高於預期的 +0.2%，顯示通膨黏著；市場對 1 月 Fed 升息的定價升至約 82.7%。高估值科技與成長股對利率最敏感，台灣電子權值股今日承壓。"},
+  {"time":"2026-12-16T06:00:00+08:00","title":"甲骨文單日大漲約 9.9% 收 108.35 美元，第二季營收 220.9 億美元優於預期","source":"The Motley Fool","url":"https://www.fool.com/coverage/stock-market-today/2026/12/15/stock-market-today-dec-15-oracle-s-surge-isn-t-enough-to-overcome-sticky-inflation-data/","impact":"bullish","importance":4,"tickers":[{"code":"ORCL","name":"甲骨文","market":"US"},{"code":"2382","name":"廣達","market":"TW"},{"code":"3231","name":"緯創","market":"TW"}],"why":"財報營收優於預期使 ORCL 反彈，緩解部分 AI 資本支出回收疑慮，對 AI 伺服器供應鏈（如廣達、緯創）情緒略有支撐；但大盤仍收黑，顯示利多不足以抵銷利率與輝達風險。"},
+  {"time":"2026-12-16T06:00:00+08:00","title":"輝達再跌 3.6% 收 119.13 美元，創 52 週新低","source":"Yahoo Finance／自由時報收盤報導","url":"https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-15-dow-sp-500-nasdaq-ppi-bitcoin-135520987.html","impact":"bearish","importance":5,"tickers":[{"code":"NVDA","name":"輝達","market":"US"},{"code":"2317","name":"鴻海","market":"TW"},{"code":"2383","name":"台光電","market":"TW"},{"code":"3711","name":"日月光投控","market":"TW"}],"why":"輝達連日創低，背景為黃仁勳受國會審查及晶片流入中國的調查；報導各家跌幅略有出入（約 3.56%–3.63%）。輝達為台灣 AI 伺服器、PCB 與封測供應鏈的關鍵客戶，股價續弱不利相關個股。"},
+  {"time":"2026-12-16T06:00:00+08:00","title":"美股收盤：費半跌 0.52% 收 8,840.19，台積電 ADR 跌 1.79% 收 317.41 美元","source":"自由時報","url":"https://ec.ltn.com.tw/article/breakingnews/5672827","impact":"bearish","importance":4,"tickers":[{"code":"2330","name":"台積電","market":"TW"}],"why":"費半跌幅較前一日（-3.07%）明顯收斂，台積電 ADR 跌 5.79 美元收 317.41 美元（前日 323.20），隔夜 ADR 跌幅小於 12/14，但仍偏弱；今日 12/16 為台指期結算日，2,000 元關卡能否守住是觀察重點。註：連結頁面所列的標題與 12/14 收盤報導相近，數字已與前期報告的 12/14 收盤（8,886.08、323.20）交叉核對一致。"}
+ ],
+ "market":[
+  {"name":"S&P 500（12/15）","value":"6,893.46","change_pct":-1.30},
+  {"name":"道瓊工業指數（12/15）","value":"47,713.51","change_pct":-1.62},
+  {"name":"那斯達克（12/15）","value":"23,106.43","change_pct":-0.87},
+  {"name":"費城半導體指數（12/15）","value":"8,840.19","change_pct":-0.52},
+  {"name":"台積電 ADR（12/15）","value":"317.41","change_pct":-1.79},
+  {"name":"輝達 NVDA（12/15）","value":"119.13","change_pct":-3.63},
+  {"name":"甲骨文 ORCL（12/15）","value":"108.35","change_pct":9.89}
+ ],
+ "stocks":[
+  {"code":"2330","name":"台積電","market":"TW","note":"12/15 收 2,000 元；ADR 隔夜 -1.79%，今日台指期結算，關注 2,000 元能否守住。"},
+  {"code":"2454","name":"聯發科","market":"TW","note":"核心 PPI 偏高、升息預期升溫，高估值 IC 設計股對利率敏感。"},
+  {"code":"2317","name":"鴻海","market":"TW","note":"輝達再創低，AI 伺服器供應鏈情緒承壓。"},
+  {"code":"NVDA","name":"輝達","market":"US"  ,"note":"收 119.13 美元創 52 週新低，12/17 Lutnick 聽證為下一個風險點。"},
+  {"code":"ORCL","name":"甲骨文","market":"US","note":"財報優於預期，單日約 +9.9%，為少數逆勢上漲的 AI 相關股。"}
+ ],
+ "themes":[
+  {"title":"利率風險重新主導","body":"核心 PPI 高於預期，Fed 1 月升息機率升至約 82.7%，道瓊與 Nasdaq 抹去 2026 年漲幅；利率敏感的高估值科技股是台股今日主要壓力來源。"},
+  {"title":"AI 族群內部分化","body":"甲骨文財報帶動單股大漲，但輝達因出口與國會審查疑慮續創低，費半僅小跌 0.52%，顯示半導體整體賣壓較前一日減輕，個股事件風險仍大。"}
+ ],
+ "outlook":[
+  "12/16 台指期結算：外資淨空單偏高，開盤受美股收黑與 ADR 小跌影響，波動可能放大；今日未查到台指期夜盤收盤數字，未列入。",
+  "12/16 美國 11 月零售銷售；博通（AVGO）與聯發科（2454）1w 預判於今日到期，待收盤後驗證。",
+  "12/17 台灣央行理監事會、美光財報（美股盤後）、Lutnick 參院聽證，皆為本週關鍵事件。",
+  "本期因搜尋資源受限（多數網站無法 WebFetch），僅收 5 則可查證新聞，查不到美債殖利率、台幣、VIX、台指期夜盤，故未列入。"
+ ],
+ "predictions":[
+  {"target":"2454","direction":"down","horizon":"1d","reason":"核心 PPI 高於預期使 Fed 升息預期升溫，高估值 IC 設計股對利率敏感；12/16 台指期結算日波動大，ADR 與輝達同步走弱。此前 2454 看跌預判 2 筆命中。風險是費半跌幅已收斂至 -0.52%，現貨可能開低後反彈。"}
+ ],
+ "review":[],
+ "calendar":[
+  {"date":"2026-12-16","event":"台指期結算；美國 11 月零售銷售；博通（AVGO）與聯發科（2454）1w 預判到期"},
+  {"date":"2026-12-17","event":"台灣央行理監事會；美光財報（美股盤後）；Lutnick 參院聽證"},
+  {"date":"2026-12-18","event":"日本央行決議（市場預期升息）；輝達 1w 預判到期"},
+  {"date":"2026-12-21","event":"2618 長榮航 1w 預判到期"}
+ ]
+}
