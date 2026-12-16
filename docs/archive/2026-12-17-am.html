@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="每日市場簡報">
+<meta name="theme-color" content="#1f5fbf">
+<title>2026-12-17 盤前版｜每日市場簡報</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#14171c;--sub:#5b6270;--line:#e3e6eb;--accent:#1f5fbf;--up:#d1242f;--down:#13895f;--flat:#6b7280;--chip:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--ink:#e9ecf1;--sub:#9aa3b2;--line:#2a2f38;--accent:#6ea2ff;--up:#ff5c63;--down:#3fcf8e;--flat:#9aa3b2;--chip:#232831}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+header.top{padding:8px 2px 14px}
+.brand{font-size:13px;color:var(--sub);letter-spacing:.04em}
+.edition{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;margin-right:6px;vertical-align:2px}
+.meta{font-size:13px;color:var(--sub);margin-top:2px}
+h1{font-size:22px;line-height:1.4;margin:8px 0 0}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 -2px 4px;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}
+section{margin-top:22px}
+h2{font-size:17px;margin:0 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.news .row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.badge{font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;color:#fff}
+.badge.bullish{background:var(--up)}.badge.bearish{background:var(--down)}.badge.neutral{background:var(--flat)}
+.stars{color:#e0a800;letter-spacing:-1px}
+.news h3{font-size:16px;line-height:1.45;margin:6px 0 4px}
+.why{margin:4px 0;color:var(--ink)}
+.why b{color:var(--sub);font-weight:600}
+.tickers{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tk{font-size:12.5px;padding:1px 8px;border-radius:6px;background:var(--chip)}
+.tk small{color:var(--sub);margin-left:3px}
+.src{font-size:13px;margin-top:6px}
+.empty{color:var(--sub);text-align:center;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.mk .n{font-size:12.5px;color:var(--sub)}.mk .v{font-size:17px;font-weight:700}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--flat)}
+.chg{font-size:13px;font-weight:600}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:4px 0}
+.res{font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;margin-right:6px}
+.res.correct{background:#d9f5e6;color:#0b6b42}.res.wrong{background:#fde2e2;color:#a3121b}.res.unclear{background:var(--chip);color:var(--sub)}
+table.cal{width:100%;border-collapse:collapse;font-size:14.5px}
+table.cal td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cal td:first-child{color:var(--sub);width:7.5em;padding-right:12px}
+footer{margin-top:30px;font-size:13px;color:var(--sub);text-align:center;line-height:1.8}
+.list a.item{display:block}
+.list .item .h{font-weight:600;color:var(--ink)}
+.search{display:flex;gap:6px;margin:4px 0 8px}
+.search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.search button{flex:0 0 auto;font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+.sug,.hits{list-style:none;margin:0 0 10px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sug a,.hits a{display:flex;gap:8px;align-items:baseline;padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)}
+.sug li:first-child a,.hits li:first-child a{border-top:0}
+.sug small,.hits small{color:var(--sub);font-size:12.5px}
+.sug .hot,.hits .hot{margin-left:auto;flex:0 0 auto;font-size:12px;color:var(--accent)}
+a.tk{color:var(--ink)}
+.quote .px{font-size:30px;font-weight:700;line-height:1.2}
+.quote .chg{font-size:16px;margin-left:8px}
+.quote .meta{margin-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.res.pending{background:var(--chip);color:var(--accent)}
+.from{font-size:12.5px;color:var(--sub);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">每日市場簡報</div><div class="meta"><span class="edition">盤前版</span>2026-12-17 · 更新 2026/12/17 07:38</div><h1>費半暴衝近 6%、台積電 ADR 大漲 5%，夜盤飆 935 點；但央行升息、美光財報與 Lutnick 聽證三大事件待驗證</h1></header>
+<form class="search" action="../stock.html" method="get" role="search"><input id="q" name="q" type="search" value="" placeholder="搜尋代號或名稱，例如 2330、台積" autocomplete="off" enterkeyhint="search" aria-label="搜尋個股"><button type="submit">搜尋</button></form>
+<nav class="toc"><a href="#news">最新重點新聞</a><a href="#market">市場數字</a><a href="#stocks">重點個股</a><a href="#themes">產業與主題</a><a href="#outlook">今日觀察與預判</a><a href="#review">上期預判檢討</a><a href="#calendar">近期行事曆</a></nav>
+<section id="news"><h2>最新重點新聞</h2>
+<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/17 05:30</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>美股收盤：費半大漲 5.99%、台積電ADR 漲 5.04% 收 333.40 美元</h3><p class="why"><b>為什麼重要：</b>那斯達克 +1.48%、S&amp;P 500 +1.17%、道瓊 +0.43%（結束連五黑），費半收 9,369.93 點，為反彈主力；台積電ADR 較台北溢價約 9.2%，12/17 台股開盤有補漲壓力。反彈是否延續，取決於 12/17 美光財報與 Lutnick 聽證。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=AMD">AMD 超微<small>US</small></a></div><div class="src">來源：<a href="https://ec.ltn.com.tw/article/breakingnews/5675164" target="_blank" rel="noopener">自由財經 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/17 05:00</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>台指期夜盤大漲 935 點收 37,849 點，台積電期貨收 2,083 元</h3><p class="why"><b>為什麼重要：</b>夜盤 +2.53%，對照 12/16 現貨收 36,866.52 點，預告 12/17 台股開高、有機會重回 37,000 點上方。外資期貨淨空單近 10 萬口，是否繼續回補是關鍵。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://money.udn.com/money/story/123398/9945102" target="_blank" rel="noopener">經濟日報／聯合新聞網 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/17 05:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>晶片股反彈：中國官媒稱川普向習近平表示願擴大對中晶片出口</h3><p class="why"><b>為什麼重要：</b>消息主要來自中國官媒，白宮尚未證實，範圍與時程不明；同時國會的 NDAA 仍有加嚴晶片出口管制的條文，政策方向互相拉扯，利多可信度需打折。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=AMD">AMD 超微<small>US</small></a><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://en.sedaily.com/world/2026/12/17/chip-stocks-rebound-on-micron-apple-deal-china-hopes-nasdaq" target="_blank" rel="noopener">首爾經濟日報（Seoul Economic Daily） ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/17 05:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>美光與蘋果簽下約 85 億美元記憶體供應合約，美光漲約 8%</h3><p class="why"><b>為什麼重要：</b>晶片股合計增加約 5,300 億美元市值；美光 12/17 盤後財報前預期已升溫，財報後可能出現利多出盡，與台灣記憶體股（2408 南亞科、2344 華邦電）連動。</p><div class="tickers"><a class="tk" href="../stock.html?code=MU">MU 美光<small>US</small></a><a class="tk" href="../stock.html?code=AAPL">AAPL 蘋果<small>US</small></a></div><div class="src">來源：<a href="https://www.benzinga.com/markets/equities/26/12/64233275/chip-stocks-530-billion-micron-apple-deal-trump-hoover" target="_blank" rel="noopener">Benzinga ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/17 01:00</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>美元逼近 21 個月高點、金價跌至兩週低，Fed 1 月升息機率約 81.5%</h3><p class="why"><b>為什麼重要：</b>核心 PPI 高於預期後，市場重新定價 2027 年續升息；強美元與高殖利率不利新台幣與外資回流，也使 12/17 台灣央行理監事會的升息半碼預期更受關注。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://www.cnbc.com/2026/12/16/gold-price-today-federal-reserve-metals.html" target="_blank" rel="noopener">CNBC ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/17 00:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>Lutnick 12/17 參院聽證將被問輝達晶片如何流入中國</h3><p class="why"><b>為什麼重要：</b>聽證於美東 12/17 上午 9 點（台北 12/17 22:00）；Lutnick 傳出向共和黨參議員表示 Bessent 應負責，若出現更嚴格的出口審查，將衝擊輝達與台灣 AI 伺服器供應鏈。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://www.csmonitor.com/USA/Politics/2026/1216/lutnick-hearing-nvidia-chips-china" target="_blank" rel="noopener">基督教科學箴言報（CSMonitor） ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/16 23:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>紐約州檢察長調查輝達：涉黃仁勳與 Megaspeed 往來及揭露問題（AP）</h3><p class="why"><b>為什麼重要：</b>屬民事調查、處於早期階段，消息來自匿名人士，輝達未公開回應；加州檢察長與 SEC、司法部、商務部的調查也在進行，輝達較 10 月高點仍跌近五成，治理風險持續壓抑 AI 供應鏈評價。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a></div><div class="src">來源：<a href="https://www.ksat.com/business/2026/12/16/the-new-york-attorney-general-is-investigating-nvidia-a-source-tells-ap/" target="_blank" rel="noopener">AP（KSAT 轉載） ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/17 05:30</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>日月光投控 ADR 12/16 大漲 8.02% 收 31.12 美元，折台股約 515 元</h3><p class="why"><b>為什麼重要：</b>換算價約 515 元，高於 12/16 台股收盤 492 元（+1.97%），約 4.7% 溢價；封測與先進封裝族群 12/17 有望補漲，但換算值非實際成交價。</p><div class="tickers"><a class="tk" href="../stock.html?code=3711">3711 日月光投控<small>TW</small></a></div><div class="src">來源：<a href="https://news.pchome.com.tw/finance/cna_business/20261217/index-17974575941910822003.html" target="_blank" rel="noopener">中央社（PChome 新聞） ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/16 23:50</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>超微（AMD）盤中漲逾 6%，領漲 AI 晶片股</h3><p class="why"><b>為什麼重要：</b>主因是中國官媒報導與 AI 晶片股整體反彈，並傳輝達暫停部分對中出貨的晶片；收盤漲幅各來源不一（約 6% 至 9%）。</p><div class="tickers"><a class="tk" href="../stock.html?code=AMD">AMD 超微<small>US</small></a></div><div class="src">來源：<a href="https://www.fool.com/investing/2026/12/16/why-advanced-micro-devices-stock-is-up-today/" target="_blank" rel="noopener">Motley Fool ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/16 21:30</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>美國 11 月零售銷售持平於 7,487 億美元，年增 6.2%</h3><p class="why"><b>為什麼重要：</b>加油站銷售月減 5.3% 拖累整體，餐飲與無店鋪零售成長；各媒體對核心項目解讀不一，但數據未明顯降低市場對 1 月 Fed 升息的預期。</p><div class="src">來源：<a href="https://www.advisorperspectives.com/dshort/updates/2026/12/16/retail-sales-november-2026" target="_blank" rel="noopener">Advisor Perspectives ↗</a></div></article>
+</section>
+<section id="market"><h2>市場數字</h2>
+<div class="grid"><div class="mk"><div class="n">加權指數（12/16）</div><div class="v">36,866.52</div><div class="chg up">+2.12%</div></div><div class="mk"><div class="n">櫃買指數（12/16）</div><div class="v">290.92</div><div class="chg up">+3.62%</div></div><div class="mk"><div class="n">成交值（億元，12/16）</div><div class="v">8,646.17</div></div><div class="mk"><div class="n">三大法人（12/16 合計買超，億元）</div><div class="v">43.55</div></div><div class="mk"><div class="n">台指期夜盤（12/16 夜盤收）</div><div class="v">37,849</div><div class="chg up">+2.53%</div></div><div class="mk"><div class="n">道瓊工業（12/16）</div><div class="v">47,916.42</div><div class="chg up">+0.43%</div></div><div class="mk"><div class="n">S&amp;P 500（12/16）</div><div class="v">6,974.08</div><div class="chg up">+1.17%</div></div><div class="mk"><div class="n">那斯達克（12/16）</div><div class="v">23,448.50</div><div class="chg up">+1.48%</div></div><div class="mk"><div class="n">費城半導體（12/16）</div><div class="v">9,369.93</div><div class="chg up">+5.99%</div></div><div class="mk"><div class="n">台積電 ADR（12/16）</div><div class="v">333.40</div><div class="chg up">+5.04%</div></div><div class="mk"><div class="n">輝達 NVDA（12/16）</div><div class="v">123.28</div><div class="chg up">+3.41%</div></div><div class="mk"><div class="n">VIX（12/15）</div><div class="v">25.40</div></div><div class="mk"><div class="n">美國 10 年期公債殖利率（12/15）</div><div class="v">4.86%</div></div><div class="mk"><div class="n">布蘭特原油（12/15 結算，美元）</div><div class="v">83.17</div></div></div>
+</section>
+<section id="stocks"><h2>重點個股</h2>
+<div class="card"><b><a href="../stock.html?code=2330">2330 台積電</a></b> <span class="tk">TW</span><div>ADR +5.04%、台積電期貨收 2,083 元（12/16 現貨收 2,020 元），12/17 預期開高；留意央行與外資是否續回補。</div></div>
+<div class="card"><b><a href="../stock.html?code=3711">3711 日月光投控</a></b> <span class="tk">TW</span><div>ADR +8.02%，換算約 515 元；封測族群有跟漲動能。</div></div>
+<div class="card"><b><a href="../stock.html?code=2454">2454 聯發科</a></b> <span class="tk">TW</span><div>12/16 +4.62% 收 3,510 元，ASIC 與 IC 設計領漲；12/17 能否站穩視夜盤延續。</div></div>
+<div class="card"><b><a href="../stock.html?code=NVDA">NVDA 輝達</a></b> <span class="tk">US</span><div>+3.41% 收 123.28 美元，落後晶片族群；紐約州檢察長調查與 Lutnick 聽證是下一個風險。</div></div>
+<div class="card"><b><a href="../stock.html?code=AMD">AMD 超微</a></b> <span class="tk">US</span><div>盤中漲逾 6%，領漲 AI 晶片；受惠中國官媒報導與族群反彈。</div></div>
+<div class="card"><b><a href="../stock.html?code=MU">MU 美光</a></b> <span class="tk">US</span><div>與蘋果簽約約 85 億美元，漲約 8%；12/17 盤後財報，隱含波動約 ±9.8%。</div></div>
+<div class="card"><b><a href="../stock.html?code=AAPL">AAPL 蘋果</a></b> <span class="tk">US</span><div>成為美光 Virginia 廠記憶體大客戶，供應鏈在地化題材。</div></div>
+<div class="card"><b><a href="../stock.html?code=2317">2317 鴻海</a></b> <span class="tk">TW</span><div>12/16 外資買超金額最高（約 25.8 億元），200 元整數關卡成為支撐。</div></div>
+</section>
+<section id="themes"><h2>產業與主題</h2>
+<div class="card"><b>AI 晶片股全面反彈，但屬政策與題材驅動</b><div>費半單日 +5.99%，推手是中國官媒稱川普願擴大對中晶片出口，以及美光與蘋果的合約。然而白宮未證實，NDAA 仍有加嚴管制條文，加上輝達的調查未解，反彈持續性有待 12/17 美光財報與 Lutnick 聽證檢驗。</div></div>
+<div class="card"><b>升息與強美元壓力仍在</b><div>核心 PPI 偏高後 1 月 Fed 升息機率約 81.5%，美元逼近 21 個月高點、金價跌至兩週低。12/17 台灣央行理監事會市場多預期升息半碼（Bloomberg Intelligence 預估升至 2.125%），也有學者認為可能再觀察一季。</div></div>
+<div class="card"><b>台股結算日大 V 轉後的籌碼</b><div>12/16 加權指數盤中低 34,847.88、收 36,866.52 點，三大法人合計買超 43.55 億元（自營商 33.75 億、投信 9.24 億、外資僅 0.56 億），櫃買 +3.62%。外資台指期淨空單約 9.3 萬至 10 萬口，12/17 夜盤已漲 935 點，空單是否回補是觀察重點。</div></div>
+</section>
+<section id="outlook"><h2>今日觀察與預判</h2>
+<div class="card"><ul class="plain"><li>台指期夜盤收 37,849 點，台股 12/17 預期開高；觀察 37,000 點能否收復，以及外資期貨空單變化。</li><li>台灣央行 12/17 理監事會：市場多預期升息半碼，決議與新台幣反應將牽動金融股與外資動向。</li><li>美光 12/17 美股盤後財報，財測營收 615 億美元、隱含波動約 ±9.8%，需留意利多出盡風險，台灣記憶體族群與之連動。</li><li>Lutnick 參院聽證（台北 12/17 晚間）與紐約州檢察長調查，是輝達與 AI 供應鏈的事件風險；中國官媒說法未獲白宮證實，勿過度解讀。</li><li>12/18 日本央行決議與富時羅素換股，留意匯率與盤後資金動向。</li></ul></div>
+<div class="card"><b>可驗證預判</b><ul class="plain"><li><b>2330</b> 看漲（1 日）：ADR +5.04% 且台指期夜盤 +935 點同向偏多，12/11、12/15 的經驗顯示 ADR 與夜盤同步時，現貨隔日多跟隨方向。風險是 12/17 央行升息與外資期貨空單，以及盤後美光財報前的觀望。</li><li><b>3711</b> 看漲（1 日）：ADR 12/16 +8.02%，換算約 515 元，高於台股 12/16 收盤 492 元，12/17 現貨有補漲空間。風險是 12/11、12/14 類似的超跌反彈預判成功率偏低。</li></ul></div>
+</section>
+<section id="review"><h2>上期預判檢討</h2>
+<div class="card"><ul class="plain" style="list-style:none;padding-left:0"><li><span class="res correct">對</span><b>AVGO</b> 看漲：2026-12-09-am 的 1w 預判：12/9 收 316.37 美元，12/15 收約 350 美元（約 +10%，來源間數字略有差異），12/16 晶片股再大漲，一週內走高。</li><li><span class="res correct">對</span><b>3711</b> 看漲：2026-12-15-pm 的 1d 預判：12/16 收 492 元，+1.97%，跌深反彈（證交所收盤行情）。</li></ul></div>
+</section>
+<section id="calendar"><h2>近期行事曆</h2>
+<div class="card"><table class="cal"><tr><td>2026-12-17</td><td>台灣央行理監事會（市場預期升息半碼）；美光財報（美股盤後）；Lutnick 參院聽證（台北晚間）</td></tr><tr><td>2026-12-18</td><td>日本央行決議；富時羅素台灣指數換股盤後生效；輝達 1w 預判到期</td></tr><tr><td>2026-12-19</td><td>2317 鴻海 1w 預判到期（以 12/19 後首個收盤驗證）</td></tr><tr><td>2026-12-21</td><td>2618 長榮航 1w 預判到期</td></tr><tr><td>2026-12-23</td><td>美光 1w 預判（2026-12-14-am）到期</td></tr></table></div>
+</section>
+<footer><a href="../index.html">最新一期</a> · <a href="index.html">歷史報告</a><br>本報告由 AI 自動整理，僅供參考，不構成投資建議。</footer>
+</div>
+</body>
+</html>
