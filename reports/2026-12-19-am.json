@@ -1,0 +1,442 @@
+{
+  "id": "2026-12-19-am",
+  "edition": "am",
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T07:55:00+08:00",
+  "window_start": "2026-12-18T15:12:00+08:00",
+  "headline": "週六版：美股連三紅、道瓊收 49,581 點，但美光財測失色收 -6.2% 壓抑費半，台積電 ADR 小跌 0.56%；週一台股看記憶體止血與外資買超能否延續",
+  "market": [
+    {
+      "name": "加權指數（12/18 收）",
+      "value": "38,437.38",
+      "change_pct": 0.44
+    },
+    {
+      "name": "台股成交值（億元，12/18）",
+      "value": "10,211.88"
+    },
+    {
+      "name": "外資買賣超（億元，上市，12/18）",
+      "value": "買超 207.71"
+    },
+    {
+      "name": "櫃買指數（12/18，點數未查到）",
+      "value": "—",
+      "change_pct": -1.14
+    },
+    {
+      "name": "道瓊工業指數（12/18 收，初步）",
+      "value": "49,581.44",
+      "change_pct": 1.24
+    },
+    {
+      "name": "S&P 500（12/18 收，初步）",
+      "value": "7,302.03",
+      "change_pct": 1.48
+    },
+    {
+      "name": "Nasdaq（12/18 收，初步）",
+      "value": "24,892.04",
+      "change_pct": 1.93
+    },
+    {
+      "name": "費城半導體（12/18 收）",
+      "value": "約 10,194",
+      "change_pct": 0.14
+    },
+    {
+      "name": "台積電 ADR（12/18 收，美元）",
+      "value": "355.06",
+      "change_pct": -0.56
+    },
+    {
+      "name": "美光 MU（12/18 收，美元）",
+      "value": "806.37",
+      "change_pct": -6.2
+    },
+    {
+      "name": "美國 10 年期公債殖利率（12/18，約）",
+      "value": "約 4.98%"
+    },
+    {
+      "name": "布蘭特原油（12/17 結算，美元）",
+      "value": "89.66",
+      "change_pct": 4.0
+    }
+  ],
+  "news": [
+    {
+      "time": "2026-12-19T05:30:00+08:00",
+      "title": "美股收盤：道瓊漲逾 600 點連三紅，美光財測失色拖累費半，台積電 ADR 小跌 0.56%",
+      "source": "自由財經",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5677464",
+      "impact": "neutral",
+      "importance": 5,
+      "tickers": [
+        {
+          "code": "2330",
+          "name": "台積電",
+          "market": "TW"
+        },
+        {
+          "code": "MU",
+          "name": "美光",
+          "market": "US"
+        },
+        {
+          "code": "NVDA",
+          "name": "輝達",
+          "market": "US"
+        }
+      ],
+      "why": "道瓊收 49,574.63 點（+1.23%）、Nasdaq +1.92%，費半僅 +0.14%（前兩日合計約 +15%）；台積電 ADR 收 355.06 美元（-0.56%），輝達盤中翻黑後收 +2.5%。AI 反彈進入消化期，是週一台股開盤的基調。"
+    },
+    {
+      "time": "2026-12-19T05:30:00+08:00",
+      "title": "美股連三漲但美光拖累晶片股：美光收 806.37 美元（-6.2%），費半盤中一度重挫 3.3%",
+      "source": "Reuters（經 Virginia Business 轉載）",
+      "url": "https://virginiabusiness.com/stocks-rise-for-third-day-as-micron-warning-stalls-chip-rally/",
+      "impact": "bearish",
+      "importance": 5,
+      "tickers": [
+        {
+          "code": "MU",
+          "name": "美光",
+          "market": "US"
+        },
+        {
+          "code": "2408",
+          "name": "南亞科",
+          "market": "TW"
+        },
+        {
+          "code": "2344",
+          "name": "華邦電",
+          "market": "TW"
+        }
+      ],
+      "why": "美光財報雖優於預期，但財測區間下緣略低於市場預期，並示警出口管制與資料中心管制；費半收 10,194 點（+0.14%）。記憶體族群『利多出盡』在美股正常盤獲得確認，台灣記憶體股 12/18 已先行重挫。"
+    },
+    {
+      "time": "2026-12-18T22:45:00+08:00",
+      "title": "美光示警資料中心限制：輝達、超微開盤同步下挫，輝達 -1.2%、超微 -2.5%",
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-amd-shares-fall-micron-131553244.html",
+      "impact": "bearish",
+      "importance": 4,
+      "tickers": [
+        {
+          "code": "NVDA",
+          "name": "輝達",
+          "market": "US"
+        },
+        {
+          "code": "AMD",
+          "name": "超微",
+          "market": "US"
+        },
+        {
+          "code": "MU",
+          "name": "美光",
+          "market": "US"
+        },
+        {
+          "code": "2330",
+          "name": "台積電",
+          "market": "TW"
+        }
+      ],
+      "why": "輝達與超微前一日漲逾 11%，美光對資料中心管制與融資的警語引發獲利了結。輝達後來收 +2.5%，顯示買盤仍在，但 AI 鏈對『融資、電力、監管』消息仍敏感，台積電與伺服器供應鏈同受牽動。"
+    },
+    {
+      "time": "2026-12-18T23:30:00+08:00",
+      "title": "Sandisk 重挫、美光引爆記憶體賣壓：富國銀行調降美光目標價至 860 美元",
+      "source": "Schaeffer's Investment Research",
+      "url": "https://www.schaeffersresearch.com/content/news/2026/12/18/sandisk-stock-sinks-as-micron-sparks-memory-sell-off",
+      "impact": "bearish",
+      "importance": 4,
+      "tickers": [
+        {
+          "code": "SNDK",
+          "name": "Sandisk",
+          "market": "US"
+        },
+        {
+          "code": "MU",
+          "name": "美光",
+          "market": "US"
+        },
+        {
+          "code": "2408",
+          "name": "南亞科",
+          "market": "TW"
+        },
+        {
+          "code": "8299",
+          "name": "群聯",
+          "market": "TW"
+        }
+      ],
+      "why": "報導指富國銀行將美光目標價由 1,400 美元降至 860 美元，並下修 Sandisk 目標價；NAND 現貨價自 10 月已腰斬。對台灣記憶體與控制 IC 股（南亞科、華邦電、群聯）形成連續賣壓風險。"
+    },
+    {
+      "time": "2026-12-18T23:45:00+08:00",
+      "title": "美光稱出口限制與消費需求疲弱對 NAND 衝擊較大，Sandisk 盤中重挫約 10%",
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sandisk-plunges-10-micron-says-154315868.html",
+      "impact": "bearish",
+      "importance": 3,
+      "tickers": [
+        {
+          "code": "SNDK",
+          "name": "Sandisk",
+          "market": "US"
+        },
+        {
+          "code": "MU",
+          "name": "美光",
+          "market": "US"
+        },
+        {
+          "code": "8299",
+          "name": "群聯",
+          "market": "TW"
+        }
+      ],
+      "why": "DRAM 占美光營收約 73%，NAND 則是 Sandisk 的全部，需求疲弱對純 NAND 廠傷害更大；台灣 NAND 控制晶片與模組廠（群聯等）同樣暴露在這個風險下。"
+    },
+    {
+      "time": "2026-12-18T16:30:00+08:00",
+      "title": "外資反手買超台股逾 207 億元，敲進金融股、買超台積電 6,480 張，調節台塑與聯電",
+      "source": "中央社",
+      "url": "https://cna.com.tw/news/afe/202612180287.aspx",
+      "impact": "bullish",
+      "importance": 4,
+      "tickers": [
+        {
+          "code": "2330",
+          "name": "台積電",
+          "market": "TW"
+        },
+        {
+          "code": "2303",
+          "name": "聯電",
+          "market": "TW"
+        },
+        {
+          "code": "1301",
+          "name": "台塑",
+          "market": "TW"
+        }
+      ],
+      "why": "外資本週由賣轉買，結束連日賣超；但買盤集中在台積電與金融股、同時調節聯電等，顯示資金偏防守且集中權值。能否延續是外資期貨空單（約 10 萬口）是否回補的關鍵。"
+    },
+    {
+      "time": "2026-12-18T16:00:00+08:00",
+      "title": "三大法人買超台股 205.01 億元：外資買超 207.71 億、投信賣超 20.51 億、自營商買超 17.81 億",
+      "source": "中央社",
+      "url": "https://www.cna.com.tw/news/afe/202612180173.aspx",
+      "impact": "bullish",
+      "importance": 3,
+      "tickers": [
+        {
+          "code": "2330",
+          "name": "台積電",
+          "market": "TW"
+        }
+      ],
+      "why": "外資轉買、投信賣超（結束連買），櫃買三大法人合計買超 72.89 億元，但櫃買指數當日跌約 1.14%，顯示買盤集中大型權值、中小型股偏弱，與指數『漲千點後回吐 85%』的結構一致。"
+    },
+    {
+      "time": "2026-12-18T23:12:00+08:00",
+      "title": "聯準會理事 Williams：目前展望意味著利率將走高，2027 年可能再升息",
+      "source": "FXStreet",
+      "url": "https://www.fxstreet.com/news/feds-williams-current-outlook-does-imply-higher-rates-202612181512",
+      "impact": "bearish",
+      "importance": 4,
+      "tickers": [
+        {
+          "code": "NVDA",
+          "name": "輝達",
+          "market": "US"
+        },
+        {
+          "code": "2330",
+          "name": "台積電",
+          "market": "TW"
+        }
+      ],
+      "why": "紐約聯準銀行總裁 Williams 重申進一步緊縮在今年與明年仍屬適當；10 年期美債殖利率約 4.98%，逼近 5%。高殖利率壓抑成長股估值，是 AI 與半導體反彈的主要風險。"
+    },
+    {
+      "time": "2026-12-19T05:15:00+08:00",
+      "title": "Nasdaq 本週大漲約 5.5%、標普 500 週漲 3.33%，華爾街週線收紅",
+      "source": "Seeking Alpha",
+      "url": "https://seekingalpha.com/news/4684772-nasdaq-adds-55-this-week-as-wall-street-ends-in-the-green?feed_item_type=news",
+      "impact": "bullish",
+      "importance": 3,
+      "tickers": [
+        {
+          "code": "NVDA",
+          "name": "輝達",
+          "market": "US"
+        },
+        {
+          "code": "2330",
+          "name": "台積電",
+          "market": "TW"
+        }
+      ],
+      "why": "美股本週在 12/16 至 12/18 連三日反彈後收紅，把 12 月初的跌幅大幅收復；但反彈由超賣與空單回補推動，週一台股需消化台積電 ADR 小跌與美光賣壓。"
+    },
+    {
+      "time": "2026-12-19T02:30:00+08:00",
+      "title": "Nike 財報不如預期，股價大跌：營收年減 11% 至 110.2 億美元，大中華區衰退 32%",
+      "source": "Motley Fool",
+      "url": "https://www.fool.com/investing/2026/12/18/why-nike-stock-is-sinking-today/",
+      "impact": "bearish",
+      "importance": 3,
+      "tickers": [
+        {
+          "code": "NKE",
+          "name": "耐吉",
+          "market": "US"
+        },
+        {
+          "code": "9910",
+          "name": "豐泰",
+          "market": "TW"
+        },
+        {
+          "code": "9904",
+          "name": "寶成",
+          "market": "TW"
+        }
+      ],
+      "why": "營收略低於預期約 1 億美元，大中華區需求最弱；收盤約 -6.65%（來源數字略有出入）。台灣鞋材與代工鏈（豐泰、寶成）訂單能見度與中國消費需求相關。"
+    },
+    {
+      "time": "2026-12-18T22:30:00+08:00",
+      "title": "嘉年華郵輪財報優於預期、股息調升 33%，股價漲約 7%",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/18/stocks-moving-the-most-today-live-updates.html",
+      "impact": "bullish",
+      "importance": 2,
+      "tickers": [
+        {
+          "code": "CCL",
+          "name": "嘉年華郵輪",
+          "market": "US"
+        }
+      ],
+      "why": "調整後 EPS 優於預期、季股息由 0.15 升至 0.20 美元，顯示高油價與高利率下消費端旅遊需求仍強；對航空與旅遊類股情緒略偏正面，但油價回升是風險。"
+    }
+  ],
+  "stocks": [
+    {
+      "code": "2330",
+      "name": "台積電",
+      "market": "TW",
+      "note": "12/18 收 2,125 元（+1.67%），外資買超 6,480 張；ADR 收 355.06 美元（-0.56%），週一開盤看 ADR 小跌與夜盤（未查到）。"
+    },
+    {
+      "code": "MU",
+      "name": "美光",
+      "market": "US",
+      "note": "財報後 12/18 收 806.37 美元（-6.2%），財測下緣略低於預期；富國銀行下調目標價至 860 美元。"
+    },
+    {
+      "code": "NVDA",
+      "name": "輝達",
+      "market": "US",
+      "note": "前一日大漲近 12%，12/18 盤中翻黑後收 +2.5%，聽證與出口管制疑慮暫緩，但美光警語仍具殺傷力。"
+    },
+    {
+      "code": "2344",
+      "name": "華邦電",
+      "market": "TW",
+      "note": "12/18 收跌停 101.5 元（-9.78%），成交量大；美光與 Sandisk 賣壓延續，週一觀察是否續殺。"
+    },
+    {
+      "code": "2408",
+      "name": "南亞科",
+      "market": "TW",
+      "note": "12/18 收 289 元（-8.98%），美光 -6.2% 後下檔壓力仍在；1w 看多預判待驗證。"
+    },
+    {
+      "code": "2317",
+      "name": "鴻海",
+      "market": "TW",
+      "note": "12/18 收 222.5 元（+3.01%），逆勢走強；歷史上類似逆勢強勢權值股隔日常回吐。"
+    },
+    {
+      "code": "SNDK",
+      "name": "Sandisk",
+      "market": "US",
+      "note": "受美光 NAND 警語拖累盤中重挫約 10%，並遭下調目標價；觀察台灣 NAND 控制晶片族群。"
+    },
+    {
+      "code": "NKE",
+      "name": "耐吉",
+      "market": "US",
+      "note": "財報營收不如預期、大中華區 -32%，股價大跌；影響台灣鞋業供應鏈情緒。"
+    }
+  ],
+  "themes": [
+    {
+      "title": "記憶體：財報好、財測不夠好，賣壓蔓延到 NAND",
+      "body": "美光營收創高，但財測下緣低於預期並示警出口管制與消費需求，12/18 收 -6.2%，Sandisk 重挫、富國銀行調降目標價。台灣記憶體股 12/18 已先崩（華邦電跌停、南亞科 -8.98%），週一觀察是止跌或第二波。"
+    },
+    {
+      "title": "AI 反彈進入消化期",
+      "body": "費半前兩日合計約 +15%，12/18 僅 +0.14%、輝達盤中翻黑後收 +2.5%、台積電 ADR 小跌，顯示買盤轉為挑選標的；美國三大指數連三紅，週線 Nasdaq 約 +5.5%。"
+    },
+    {
+      "title": "利率與地緣：升息預期與油價",
+      "body": "Williams 暗示 2027 年仍需升息，10 年期殖利率約 4.98%；Brent 12/17 因中東油輪遇襲漲 4% 至 89.66 美元，12/18 盤中仍在 90 美元附近（尚無 12/18 結算價）。高利率加高油價是估值面的兩道壓力。"
+    }
+  ],
+  "outlook": [
+    "週一（12/21）台股開盤：台積電 ADR 小跌 0.56%、費半持平，台指期夜盤數字本期未查到，開盤方向以台積電與記憶體股的承接力為準。",
+    "記憶體族群：12/18 已重挫，美光與 Sandisk 賣壓延續，觀察華邦電是否續跌停、南亞科 289 元能否止穩，以及外資看法。",
+    "外資轉買能否延續：12/18 買超 207 億元但集中台積電與金融股，期貨淨空約 10 萬口，空單回補與否決定 38,000 點支撐。",
+    "利率面：美債 10 年期逼近 5%，Fed 官員持續偏鷹，成長股估值敏感；留意下週美國經濟數據與台幣走勢。",
+    "年底作帳與美股 12/25 休市前的流動性下降，單日波動可能被放大。"
+  ],
+  "predictions": [
+    {
+      "target": "2344",
+      "direction": "down",
+      "horizon": "1d",
+      "reason": "12/18 跌停 101.5 元後，美國時段美光再收 -6.2%、Sandisk 重挫、富國銀行下調目標價，利空仍在擴散；『利多出盡』看跌預判過去 2 筆命中。風險：連續重挫後的技術性反彈與政策／籌碼面利多。"
+    },
+    {
+      "target": "2317",
+      "direction": "down",
+      "horizon": "1d",
+      "reason": "12/18 逆勢 +3.01% 收 222.5 元，而櫃買指數 -1.14%、指數漲幅僅 0.44%；過去『前一日逆勢走強的權值股隔日續強』預判連 2 筆失敗（2454、2317），回吐機率較高。風險：外資持續買超權值股、鴻佰案影響有限。"
+    }
+  ],
+  "review": [
+    {
+      "target": "MU",
+      "direction": "down",
+      "result": "correct",
+      "note": "2026-12-18-am 的 1d 預判：12/18 收 806.37 美元，-6.2%（前收 859.81）。"
+    }
+  ],
+  "calendar": [
+    {
+      "date": "2026-12-21",
+      "event": "台股週一開盤；2618 長榮航 1w 預判（2026-12-14-pm）、MU 1w 預判（2026-12-14-am）到期；2317 鴻海 1w 預判（2026-12-12-am）待驗證"
+    },
+    {
+      "date": "2026-12-23",
+      "event": "2330 台積電 1w 預判（2026-12-16-pm）、2449 京元電 1w 預判（2026-12-17-pm）到期"
+    },
+    {
+      "date": "2026-12-25",
+      "event": "美股聖誕節休市；2395 研華、2408 南亞科 1w 預判（2026-12-18-pm）到期"
+    }
+  ]
+}
