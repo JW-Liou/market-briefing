@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="每日市場簡報">
+<meta name="theme-color" content="#1f5fbf">
+<title>2026-12-21 盤前版｜每日市場簡報</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#14171c;--sub:#5b6270;--line:#e3e6eb;--accent:#1f5fbf;--up:#d1242f;--down:#13895f;--flat:#6b7280;--chip:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--ink:#e9ecf1;--sub:#9aa3b2;--line:#2a2f38;--accent:#6ea2ff;--up:#ff5c63;--down:#3fcf8e;--flat:#9aa3b2;--chip:#232831}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+header.top{padding:8px 2px 14px}
+.brand{font-size:13px;color:var(--sub);letter-spacing:.04em}
+.edition{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;margin-right:6px;vertical-align:2px}
+.meta{font-size:13px;color:var(--sub);margin-top:2px}
+h1{font-size:22px;line-height:1.4;margin:8px 0 0}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 -2px 4px;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}
+section{margin-top:22px}
+h2{font-size:17px;margin:0 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.news .row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.badge{font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;color:#fff}
+.badge.bullish{background:var(--up)}.badge.bearish{background:var(--down)}.badge.neutral{background:var(--flat)}
+.stars{color:#e0a800;letter-spacing:-1px}
+.news h3{font-size:16px;line-height:1.45;margin:6px 0 4px}
+.why{margin:4px 0;color:var(--ink)}
+.why b{color:var(--sub);font-weight:600}
+.tickers{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tk{font-size:12.5px;padding:1px 8px;border-radius:6px;background:var(--chip)}
+.tk small{color:var(--sub);margin-left:3px}
+.src{font-size:13px;margin-top:6px}
+.empty{color:var(--sub);text-align:center;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.mk .n{font-size:12.5px;color:var(--sub)}.mk .v{font-size:17px;font-weight:700}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--flat)}
+.chg{font-size:13px;font-weight:600}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:4px 0}
+.res{font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;margin-right:6px}
+.res.correct{background:#d9f5e6;color:#0b6b42}.res.wrong{background:#fde2e2;color:#a3121b}.res.unclear{background:var(--chip);color:var(--sub)}
+table.cal{width:100%;border-collapse:collapse;font-size:14.5px}
+table.cal td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cal td:first-child{color:var(--sub);width:7.5em;padding-right:12px}
+footer{margin-top:30px;font-size:13px;color:var(--sub);text-align:center;line-height:1.8}
+.list a.item{display:block}
+.list .item .h{font-weight:600;color:var(--ink)}
+.search{display:flex;gap:6px;margin:4px 0 8px}
+.search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.search button{flex:0 0 auto;font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+.sug,.hits{list-style:none;margin:0 0 10px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sug a,.hits a{display:flex;gap:8px;align-items:baseline;padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)}
+.sug li:first-child a,.hits li:first-child a{border-top:0}
+.sug small,.hits small{color:var(--sub);font-size:12.5px}
+.sug .hot,.hits .hot{margin-left:auto;flex:0 0 auto;font-size:12px;color:var(--accent)}
+a.tk{color:var(--ink)}
+.quote .px{font-size:30px;font-weight:700;line-height:1.2}
+.quote .chg{font-size:16px;margin-left:8px}
+.quote .meta{margin-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.res.pending{background:var(--chip);color:var(--accent)}
+.from{font-size:12.5px;color:var(--sub);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">每日市場簡報</div><div class="meta"><span class="edition">盤前版</span>2026-12-21 · 更新 2026/12/21 07:50</div><h1>週一盤前版：週末無新交易日，台指期夜盤飆 842 點收 39,571、台積電期貨 2,185 元，台股今日開盤有望續攻；外資期貨空單仍逾 10 萬口，且週三 PCE 為聖誕短週最大變數</h1></header>
+<form class="search" action="../stock.html" method="get" role="search"><input id="q" name="q" type="search" value="" placeholder="搜尋代號或名稱，例如 2330、台積" autocomplete="off" enterkeyhint="search" aria-label="搜尋個股"><button type="submit">搜尋</button></form>
+<nav class="toc"><a href="#news">最新重點新聞</a><a href="#market">市場數字</a><a href="#stocks">重點個股</a><a href="#themes">產業與主題</a><a href="#outlook">今日觀察與預判</a><a href="#review">上期預判檢討</a><a href="#calendar">近期行事曆</a></nav>
+<section id="news"><h2>最新重點新聞</h2>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/20 09:00</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>台股前瞻：聖誕短週僅四個交易日，週二看外銷訂單、週三晚間美國 PCE 與 GDP 同步公布</h3><p class="why"><b>為什麼重要：</b>加權指數上週收 38,437.38 點，週漲 1,622.99 點（+4.41%）；12/25 台美股同休，美股 12/24 提早收盤。核心 PCE 預期年增約 3.3%，結果將牽動 1 月 Fed 升息機率（市場定價逾 80%）與成長股估值。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a><a class="tk" href="../stock.html?code=0050">0050 元大台灣50<small>TW</small></a></div><div class="src">來源：<a href="https://uanalyze.com.tw/articles/7853664367" target="_blank" rel="noopener">uanalyze（鉅亨系財經媒體，經 WebSearch 摘要） ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/20 08:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>下週重頭戲：美國 11 月 PCE（核心年增預期約 3.3%）、Anthropic 12/21 加入 Nasdaq-100</h3><p class="why"><b>為什麼重要：</b>Reuters 調查預期 11 月核心 PCE 年增 3.3%，若高於預期將強化 1 月升息預期；Anthropic（ANT）以快速納入規則進入 Nasdaq-100，指數基金需買進約 127 億美元（摩根大通估計），週一開盤前後可能牽動大型科技股資金配置，並帶動 AI 概念買賣盤輪動。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=MU">MU 美光<small>US</small></a></div><div class="src">來源：<a href="https://www.tipranks.com/news/the-week-that-was-the-week-ahead-macro-and-markets-december-20" target="_blank" rel="noopener">TipRanks／CoinCentral（經 WebSearch 摘要） ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/20 08:00</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>外資現貨買超 207.71 億、台指期淨空單卻連 4 日增至 104,631 口，籌碼呈現多空分歧</h3><p class="why"><b>為什麼重要：</b>外資一手買現貨、一手加空單，常被解讀為避險而非單純看空；期貨空單未退，若夜盤延續漲勢，週一開盤可能出現空單回補或壓力測試。數字來自期交所公布資料經第三方整理，請以官方統計為準。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a><a class="tk" href="../stock.html?code=2317">2317 鴻海<small>TW</small></a></div><div class="src">來源：<a href="https://vocus.cc/article/6b27b754fd89780001df5565" target="_blank" rel="noopener">Vocus 財經整理（陳冠儒等） ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/20 10:00</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>台股下週有機會攻 4 萬點？年線約 40,300 點成關鍵，專家點名聖誕節後四日投信作帳行情</h3><p class="why"><b>為什麼重要：</b>分析師認為年底作帳與集團、投信動能有利上攻，但聖誕前後外資休假、量能不易放大，前幾日可能溫吞；台指期夜盤收 39,571 點（+842 點），與 4 萬點僅差 429 點。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://news.tvbs.com.tw/money/4067951" target="_blank" rel="noopener">TVBS 新聞網 ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/20 09:45</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>Tech Stocks Help Reverse Post-Fed Angst Ahead of Next Inflation Test</h3><p class="why"><b>為什麼重要：</b>本週美股在 Fed 升息後的焦慮由科技股反彈緩解，Nasdaq 週漲約 5.5%、標普 500 週漲 3.3%；下一個考驗是 PCE 通膨，反彈由空單回補推動，持續性待驗證。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=AVGO">AVGO 博通<small>US</small></a></div><div class="src">來源：<a href="https://drduru.com/onetwentytwo/2026/12/19/tech-stocks-help-reverse-post-fed-angst-ahead-of-next-inflation-test-the-market-breadth/" target="_blank" rel="noopener">DrDuru（市場廣度週評） ↗</a></div></article>
+<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/20 09:30</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>美元指數連三週上漲至 106.44，日圓貶至約 161.8；日銀升息一碼至 1.5% 未能撐住日圓</h3><p class="why"><b>為什麼重要：</b>美元走強、美債 10 年期殖利率約 4.985% 逼近 5%，通常壓抑新興市場資金與台幣；日圓貶向 162 附近有干預風險，若突然反轉可能引發套利平倉，是 2024 年 8 月式波動的潛在引信。各來源日期略有出入，數字僅供參考。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://dailyforex.com/forex-technical-analysis/2026/12/21st-to-25th-weekly-pairs-in-focus/252973" target="_blank" rel="noopener">DailyForex／BigGo Finance（經 WebSearch 摘要） ↗</a></div></article>
+</section>
+<section id="market"><h2>市場數字</h2>
+<div class="grid"><div class="mk"><div class="n">加權指數（12/18 收）</div><div class="v">38,437.38</div><div class="chg up">+0.44%</div></div><div class="mk"><div class="n">台指期夜盤（12/18 夜盤收）</div><div class="v">39,571</div></div><div class="mk"><div class="n">台積電期貨（夜盤收，元）</div><div class="v">2,185</div></div><div class="mk"><div class="n">S&amp;P 500（12/18 收）</div><div class="v">7,301.33</div><div class="chg up">+1.46%</div></div><div class="mk"><div class="n">Nasdaq（12/18 收）</div><div class="v">24,888.18</div><div class="chg up">+1.92%</div></div><div class="mk"><div class="n">道瓊工業指數（12/18 收）</div><div class="v">49,574.63</div><div class="chg up">+1.23%</div></div><div class="mk"><div class="n">費城半導體（12/18 收）</div><div class="v">約 10,194</div><div class="chg up">+0.14%</div></div><div class="mk"><div class="n">台積電 ADR（12/18 收，美元）</div><div class="v">355.06</div><div class="chg down">-0.56%</div></div><div class="mk"><div class="n">VIX（12/18 收）</div><div class="v">17.39</div><div class="chg down">-14.67%</div></div><div class="mk"><div class="n">美國 10 年期公債殖利率（約）</div><div class="v">約 4.98%</div></div><div class="mk"><div class="n">美元指數（週收，約）</div><div class="v">106.44</div></div><div class="mk"><div class="n">美元兌日圓（週收，約）</div><div class="v">161.8</div></div></div>
+</section>
+<section id="stocks"><h2>重點個股</h2>
+<div class="card"><b><a href="../stock.html?code=2330">2330 台積電</a></b> <span class="tk">TW</span><div>12/18 收 2,125 元；台積電期貨夜盤收 2,185 元（+2.34%），ADR 小跌 0.56%，週一開盤偏多。</div></div>
+<div class="card"><b><a href="../stock.html?code=2344">2344 華邦電</a></b> <span class="tk">TW</span><div>12/18 跌停 101.5 元；美光 12/18 再跌 6.2%，週一觀察是否續殺或打開跌停。</div></div>
+<div class="card"><b><a href="../stock.html?code=2408">2408 南亞科</a></b> <span class="tk">TW</span><div>12/18 收 289 元（-8.98%）；1w 看多預判待驗證，記憶體賣壓是否止穩是關鍵。</div></div>
+<div class="card"><b><a href="../stock.html?code=2317">2317 鴻海</a></b> <span class="tk">TW</span><div>12/18 收 222.5 元；較 12/11 的 206 元約 +8%，1d 看跌預判今日驗證。</div></div>
+<div class="card"><b><a href="../stock.html?code=NVDA">NVDA 輝達</a></b> <span class="tk">US</span><div>週內由 119 美元新低反彈，12/18 收 +2.5%；出口管制與調查風險未消。</div></div>
+<div class="card"><b><a href="../stock.html?code=MU">MU 美光</a></b> <span class="tk">US</span><div>12/18 收 806.37 美元（-6.2%），財測下緣略低於預期；富國下調目標價至 860 美元。</div></div>
+<div class="card"><b><a href="../stock.html?code=ANT">ANT Anthropic</a></b> <span class="tk">US</span><div>12/21 納入 Nasdaq-100，12/18 收盤前上漲約 12.8%；被動買盤預估約 127 億美元，注意進場後的獲利了結。</div></div>
+</section>
+<section id="themes"><h2>產業與主題</h2>
+<div class="card"><b>夜盤與籌碼：多頭氣氛與空單壓力並存</b><div>夜盤 +842 點、台積電期貨 +2.34% 顯示開盤偏多，但外資期貨淨空單約 10.5 萬口、投信賣超 198 億元（ETF 贖回），4 萬點與年線約 40,300 點是壓力區。</div></div>
+<div class="card"><b>聖誕短週：資料與流動性</b><div>本週台美股 12/25 同休，12/22 外銷訂單、12/23 晚間 PCE 與 GDP；外資休假量能偏低，年底作帳行情與 PCE 驚喜將放大波動。</div></div>
+<div class="card"><b>記憶體：利多出盡後能否止穩</b><div>美光財測不如預期、NAND 賣壓擴散；華邦電、南亞科 12/18 已大跌，週一台股記憶體是第二波下殺或技術性反彈，是 2344、2408 預判的檢驗點。</div></div>
+</section>
+<section id="outlook"><h2>今日觀察與預判</h2>
+<div class="card"><ul class="plain"><li>台股開盤：夜盤 39,571、台積電期貨 2,185 元，開盤偏多；觀察指數能否越過 39,000 並接近 4 萬點，以及量能是否放大。</li><li>外資期貨空單約 10.5 萬口：若現貨續買、空單回補，指數易上攻；反之 4 萬點附近壓力大。</li><li>記憶體族群：華邦電是否續跌停、南亞科 289 元能否守住，美光 12/18 的 -6.2% 在週一先反映。</li><li>週二 12/22 外銷訂單、週三 12/23 晚間美國 PCE 與 GDP；PCE 若高於預期，1 月升息預期（逾 80%）將升溫，美債 10 年期逼近 5%。</li><li>Anthropic 12/21 納入 Nasdaq-100，注意科技股資金輪動與年底流動性下降。</li></ul></div>
+<div class="card"><b>可驗證預判</b><ul class="plain"><li><b>2330</b> 看漲（1 日）：台積電期貨夜盤收 2,185 元（+2.34%）、美股連三紅，開盤偏多；與『ADR＋夜盤同向』規律不同的是本次 ADR 小跌 0.56%、夜盤大漲，需當日量能配合。風險：外資期貨空單仍逾 10 萬口、量縮上攻後回吐。</li><li><b>2408</b> 看漲（1 日）：12/18 -8.98% 後，台指期夜盤大漲帶動整體風險偏好，短線有技術性反彈機會。風險：美光 12/18 再跌 6.2% 的賣壓尚未反映，過去『超跌反彈』類預判命中率偏低。</li></ul></div>
+</section>
+<section id="review"><h2>上期預判檢討</h2>
+<div class="card"><ul class="plain" style="list-style:none;padding-left:0"><li><span class="res correct">對</span><b>2317</b> 看漲：2026-12-12-am 的 1w 預判：12/11 收 206 元 → 12/18 收 222.5 元，約 +8.0%。</li><li><span class="res correct">對</span><b>MU</b> 看漲：2026-12-14-am 的 1w 預判：12/11 收 756.75 → 12/18 收 806.37 美元，約 +6.6%（財報後 12/18 雖 -6.2%，一週仍收高）。</li></ul></div>
+</section>
+<section id="calendar"><h2>近期行事曆</h2>
+<div class="card"><table class="cal"><tr><td>2026-12-21</td><td>Anthropic（ANT）加入 Nasdaq-100；2344、2317 1d 預判（2026-12-19-am）與 2618、2330 等 1w 預判到期驗證</td></tr><tr><td>2026-12-22</td><td>台灣 11 月外銷訂單</td></tr><tr><td>2026-12-23</td><td>美國 11 月 PCE 與第三季 GDP（台北時間晚間）；2330、2449 1w 預判到期</td></tr><tr><td>2026-12-24</td><td>美股提前收盤</td></tr><tr><td>2026-12-25</td><td>台美股同休；2395、2408 1w 預判（2026-12-18-pm）到期</td></tr></table></div>
+</section>
+<footer><a href="../index.html">最新一期</a> · <a href="index.html">歷史報告</a><br>本報告由 AI 自動整理，僅供參考，不構成投資建議。</footer>
+</div>
+</body>
+</html>
