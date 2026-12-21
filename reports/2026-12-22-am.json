@@ -1,0 +1,492 @@
+{
+ "id": "2026-12-22-am",
+ "edition": "am",
+ "date": "2026-12-22",
+ "generated_at": "2026-12-22T07:50:00+08:00",
+ "window_start": "2026-12-21T15:10:00+08:00",
+ "headline": "盤前版：美股連四紅但費半收黑，國會 331 比 0 通過 AI 晶片出口管制法案；10 年期殖利率貼 5%，台股 39,520 點後面臨 4 萬點與年線壓力，今日外銷訂單、週三 PCE 是焦點",
+ "market": [
+  {
+   "name": "加權指數（12/21 收）",
+   "value": "39,520.69",
+   "change_pct": 2.82
+  },
+  {
+   "name": "成交金額（億元，12/21）",
+   "value": "7,249.96"
+  },
+  {
+   "name": "台指期夜盤（12/21 收）",
+   "value": "39,880",
+   "change_pct": -0.03
+  },
+  {
+   "name": "道瓊（12/21 收）",
+   "value": "49,799.83",
+   "change_pct": 0.45
+  },
+  {
+   "name": "S&P 500（12/21 收）",
+   "value": "7,349.16",
+   "change_pct": 0.66
+  },
+  {
+   "name": "Nasdaq（12/21 收）",
+   "value": "25,017.28",
+   "change_pct": 0.52
+  },
+  {
+   "name": "費城半導體（12/21 收）",
+   "value": "10,125.62",
+   "change_pct": -0.68
+  },
+  {
+   "name": "台積電 ADR（12/21）",
+   "value": "未取得收盤價",
+   "change_pct": 0.84
+  },
+  {
+   "name": "美元兌台幣（12/21 收）",
+   "value": "33.032"
+  },
+  {
+   "name": "美國 10 年期公債殖利率（約）",
+   "value": "約 5.0%"
+  },
+  {
+   "name": "布蘭特原油（12/21 結算，美元）",
+   "value": "90.61",
+   "change_pct": 0.66
+  },
+  {
+   "name": "現貨黃金（約，美元）",
+   "value": "約 3,620",
+   "change_pct": -1.0
+  }
+ ],
+ "news": [
+  {
+   "time": "2026-12-22T05:30:00+08:00",
+   "title": "美股週一連四紅：S&P 500 收 7,349.16、Nasdaq 收 25,017.28，費半逆勢收黑",
+   "source": "CEO Economy",
+   "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-21",
+   "impact": "neutral",
+   "importance": 5,
+   "tickers": [
+    {
+     "code": "NVDA",
+     "name": "輝達",
+     "market": "US"
+    },
+    {
+     "code": "GOOGL",
+     "name": "Alphabet",
+     "market": "US"
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TW"
+    }
+   ],
+   "why": "道瓊 +0.45% 收 49,799.83、S&P 500 +0.66%、Nasdaq +0.52%，Alphabet 領漲大型股；費半 -0.68% 收 10,125.62 是唯一收黑指數，今日台股開盤將面對『大盤漲、半導體弱』的分歧。"
+  },
+  {
+   "time": "2026-12-22T03:30:00+08:00",
+   "title": "美國會 331 比 0 通過 AI 晶片與設備出口管制法案，送川普簽署",
+   "source": "ABC News",
+   "url": "https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252",
+   "impact": "bearish",
+   "importance": 5,
+   "tickers": [
+    {
+     "code": "NVDA",
+     "name": "輝達",
+     "market": "US"
+    },
+    {
+     "code": "AMD",
+     "name": "超微",
+     "market": "US"
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TW"
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "market": "TW"
+    }
+   ],
+   "why": "法案含位置驗證與更高違規罰則，參議院週日已一致通過；白宮尚未表態是否簽署。費半收黑與此有關，出口管制條文細節將影響輝達、超微及台灣 AI 伺服器供應鏈（鴻海、廣達等）對中出貨。"
+  },
+  {
+   "time": "2026-12-22T05:00:00+08:00",
+   "title": "費半 -0.68%，台積電 ADR +0.84%，聯電 ADR -0.90%、日月光 ADR -1.40%",
+   "source": "民視新聞網",
+   "url": "https://ftvnews.com.tw/news/detail/2026C22W0065",
+   "impact": "neutral",
+   "importance": 4,
+   "tickers": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TW"
+    },
+    {
+     "code": "2303",
+     "name": "聯電",
+     "market": "TW"
+    },
+    {
+     "code": "3711",
+     "name": "日月光投控",
+     "market": "TW"
+    }
+   ],
+   "why": "台積電 ADR 小漲，但聯電、日月光 ADR 偏弱，顯示晶片管制法案壓力集中在二線半導體；與 12/21 台股量縮大漲相比，今日開盤動能可能分化。"
+  },
+  {
+   "time": "2026-12-22T03:00:00+08:00",
+   "title": "Alphabet 因 Gemini Helium 獲好評上漲約 4%，領漲美股大型股",
+   "source": "Unusual Whales",
+   "url": "https://unusualwhales.com/news/alphabet-stock-gemini-helium-lower-cost-2026-12-21",
+   "impact": "bullish",
+   "importance": 4,
+   "tickers": [
+    {
+     "code": "GOOGL",
+     "name": "Alphabet",
+     "market": "US"
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "market": "TW"
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "market": "TW"
+    }
+   ],
+   "why": "獨立測試顯示 Helium 效能接近 Anthropic Claude Opus 5.5 但成本約三分之一；Google 為 TPU／雲端伺服器的主要客戶，利多 AI 伺服器供應鏈。盤中漲幅各家不同（約 2.7%–4.4%），以收盤為準。"
+  },
+  {
+   "time": "2026-12-22T05:30:00+08:00",
+   "title": "美債 10 年期殖利率在 5% 附近，1 月 Fed 升息機率升至約 83%–85%",
+   "source": "FXStreet",
+   "url": "https://fxstreet.com/news/big-tech-lifts-sp-500-to-a-two-week-high-despite-5-yields-202612212136",
+   "impact": "bearish",
+   "importance": 4,
+   "tickers": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TW"
+    },
+    {
+     "code": "0050",
+     "name": "元大台灣50",
+     "market": "TW"
+    }
+   ],
+   "why": "殖利率貼近 5%、美元指數約 106.3–106.4 接近 21 個月高點；週三晚間 PCE 若偏高，成長股估值與外資匯出風險上升。各來源殖利率數字略有出入（4.98%–5.0x%）。"
+  },
+  {
+   "time": "2026-12-22T02:30:00+08:00",
+   "title": "升息押注推升殖利率，黃金跌至近三週低點約 3,620 美元",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/21/gold-price-today-metals-federal-reserve.html",
+   "impact": "bearish",
+   "importance": 3,
+   "tickers": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TW"
+    }
+   ],
+   "why": "現貨金約 -1%，反映實質利率上行；與美元強勢一致，對新興市場資金流向偏不利。"
+  },
+  {
+   "time": "2026-12-22T04:30:00+08:00",
+   "title": "布蘭特原油收 90.61 美元（+0.66%），中東油輪遇襲支撐油價",
+   "source": "BBC Business",
+   "url": "https://bbc.bm/oil-settles-higher-as-middle-east-attacks-outweigh-concerns-about-oversupply",
+   "impact": "neutral",
+   "importance": 3,
+   "tickers": [
+    {
+     "code": "2618",
+     "name": "長榮航",
+     "market": "TW"
+    },
+    {
+     "code": "6505",
+     "name": "台塑化",
+     "market": "TW"
+    }
+   ],
+   "why": "WTI 近月收 81.94 美元；油價高檔維持能源通膨與升息預期，對航空股成本不利、對煉油股有利；高盛、美銀預期 2027 年 Brent 約 80 美元。"
+  },
+  {
+   "time": "2026-12-22T04:00:00+08:00",
+   "title": "超微與美光續弱：AMD 約 -1.5%、美光約 -1.4%，晶片出口法案添壓",
+   "source": "MarketBeat",
+   "url": "https://marketbeat.com/instant-alerts/price-advanced-micro-devices-nasdaq-amd-stock-falls-15-should-you-sell-2026-12-21",
+   "impact": "bearish",
+   "importance": 3,
+   "tickers": [
+    {
+     "code": "AMD",
+     "name": "超微",
+     "market": "US"
+    },
+    {
+     "code": "MU",
+     "name": "美光",
+     "market": "US"
+    },
+    {
+     "code": "2344",
+     "name": "華邦電",
+     "market": "TW"
+    },
+    {
+     "code": "2408",
+     "name": "南亞科",
+     "market": "TW"
+    }
+   ],
+   "why": "美光財報後回檔延續（12/19 收 -6.2%），記憶體趨勢『見頂』疑慮未散；台灣記憶體股 12/21 才剛反彈，今日開盤恐受壓。各來源跌幅不一，數字僅供參考。"
+  },
+  {
+   "time": "2026-12-21T15:12:00+08:00",
+   "title": "三大法人買超台股 602.88 億元：外資 472.15 億、投信 32.91 億、自營商 97.82 億",
+   "source": "中央社",
+   "url": "https://www.cna.com.tw/news/afe/202612210152.aspx",
+   "impact": "bullish",
+   "importance": 4,
+   "tickers": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TW"
+    },
+    {
+     "code": "2891",
+     "name": "中信金",
+     "market": "TW"
+    },
+    {
+     "code": "2880",
+     "name": "華南金",
+     "market": "TW"
+    }
+   ],
+   "why": "外資連 2 日買超，三大法人全買；與外資期貨淨空單仍高（約 10.5 萬口，第三方整理）並存，現貨買、期貨空的『土洋、期現』分歧仍是變數。"
+  },
+  {
+   "time": "2026-12-21T18:00:00+08:00",
+   "title": "外資買超前三名為華南金、中信金、兆豐金；賣超為台塑化、大聯大、聯電；投信由賣轉買",
+   "source": "風傳媒",
+   "url": "https://www.storm.mg/article/11192986",
+   "impact": "bullish",
+   "importance": 3,
+   "tickers": [
+    {
+     "code": "2880",
+     "name": "華南金",
+     "market": "TW"
+    },
+    {
+     "code": "2891",
+     "name": "中信金",
+     "market": "TW"
+    },
+    {
+     "code": "2886",
+     "name": "兆豐金",
+     "market": "TW"
+    },
+    {
+     "code": "2303",
+     "name": "聯電",
+     "market": "TW"
+    }
+   ],
+   "why": "外資加碼金融股，投信買超以聯電居首、並賣超金融股，與 12/21-pm 預判 2891 投信賣超的假設相符；聯電同時被外資賣、投信買。"
+  },
+  {
+   "time": "2026-12-21T16:30:00+08:00",
+   "title": "新台幣升 7.3 分收 33.032，外資回流帶動股匯雙漲",
+   "source": "中央社",
+   "url": "https://www.cna.com.tw/news/afe/202612210227.aspx",
+   "impact": "bullish",
+   "importance": 3,
+   "tickers": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TW"
+    },
+    {
+     "code": "2891",
+     "name": "中信金",
+     "market": "TW"
+    }
+   ],
+   "why": "成交 17.52 億美元；盤中一度貶至 33.110 後翻升。強美元壓境下台幣僅區間整理，外資是否續買是關鍵。"
+  },
+  {
+   "time": "2026-12-22T05:10:00+08:00",
+   "title": "台指期夜盤收 39,880 點（-12），高檔狹幅整理；日盤 1 月期貨收 39,873（+1,144）",
+   "source": "民視新聞網",
+   "url": "https://www.ftvnews.com.tw/news/detail/2026C22W0072",
+   "impact": "neutral",
+   "importance": 4,
+   "tickers": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TW"
+    },
+    {
+     "code": "0050",
+     "name": "元大台灣50",
+     "market": "TW"
+    }
+   ],
+   "why": "夜盤盤中一度上漲約 138 點至 40,030 後回落，4 萬點整數關卡與年線約 40,300 點壓力明顯；今日（12/22）開盤預期持平小幅震盪。"
+  },
+  {
+   "time": "2026-12-22T05:00:00+08:00",
+   "title": "AI 概念股震盪：Anthropic（ANT）約 -4%、AST 約 +17%",
+   "source": "FourWeekMBA",
+   "url": "https://fourweekmba.com/ai-biggest-movers-in-ai-stocks-today-december-21-2026/",
+   "impact": "neutral",
+   "importance": 2,
+   "tickers": [
+    {
+     "code": "ANT",
+     "name": "Anthropic",
+     "market": "US"
+    }
+   ],
+   "why": "來源為第三方彙整，數字未經交易所核對；12/21 Nasdaq-100 成分調整與 ANT 納入的細節，搜尋結果相互矛盾，僅供參考。"
+  }
+ ],
+ "stocks": [
+  {
+   "code": "2330",
+   "name": "台積電",
+   "market": "TW",
+   "note": "12/21 收 2,195 元；ADR +0.84%、夜盤持平，量縮上攻後面臨 4 萬點壓力。"
+  },
+  {
+   "code": "GOOGL",
+   "name": "Alphabet",
+   "market": "US",
+   "note": "Gemini Helium 獲好評，12/21 領漲大型股（盤中漲幅約 2.7%–4.4%）。"
+  },
+  {
+   "code": "NVDA",
+   "name": "輝達",
+   "market": "US",
+   "note": "盤前一度 +2.9%，收盤接近持平；出口管制法案送川普簽署是下一個變數。"
+  },
+  {
+   "code": "AMD",
+   "name": "超微",
+   "market": "US",
+   "note": "約 -1.5% 至 -2.6%（各源不一），晶片出口法案與美光後續拖累。"
+  },
+  {
+   "code": "MU",
+   "name": "美光",
+   "market": "US",
+   "note": "財報後回檔延續，約 -1% 至 -2%；牽動台灣記憶體股。"
+  },
+  {
+   "code": "2344",
+   "name": "華邦電",
+   "market": "TW",
+   "note": "12/21 收 103.5 元（+1.97%），美光再弱恐壓抑反彈。"
+  },
+  {
+   "code": "2303",
+   "name": "聯電",
+   "market": "TW",
+   "note": "ADR -0.90%，外資賣超前三、投信買超第一，籌碼分歧；12/15 舊預判仍待驗證。"
+  },
+  {
+   "code": "3711",
+   "name": "日月光投控",
+   "market": "TW",
+   "note": "ADR -1.40%，今日開盤承壓。"
+  },
+  {
+   "code": "2891",
+   "name": "中信金",
+   "market": "TW",
+   "note": "外資買超前三，12/21 +4.73%；投信賣超金融股，仍有分歧。"
+  }
+ ],
+ "themes": [
+  {
+   "title": "AI 晶片出口管制進入立法階段",
+   "body": "國會 331 比 0 通過後待川普簽署，位置驗證與罰則升級將增加輝達、超微及台灣伺服器供應鏈對中出貨的合規成本；費半已先收黑。"
+  },
+  {
+   "title": "升息預期壓抑估值",
+   "body": "10 年期殖利率貼近 5%、1 月 Fed 升息機率約 83%–85%，美元指數近 21 個月高點，週三晚間 PCE 與 GDP 為本週最大數據事件。"
+  },
+  {
+   "title": "台股量縮上攻後的整理",
+   "body": "外資連 2 日買超、夜盤持平，但成交僅 7,250 億元，期貨空單仍高；4 萬點與年線約 40,300 點是短線壓力，今日外銷訂單可驗證 AI 需求。"
+  }
+ ],
+ "outlook": [
+  "台指期夜盤收 39,880，預期今日開盤高檔震盪；4 萬點與年線約 40,300 點是上方壓力，需看量能是否補上。",
+  "晶片出口管制法案已過國會，留意川普是否簽署，以及輝達、超微、鴻海、廣達等供應鏈反應。",
+  "今日公布 11 月外銷訂單，驗證 AI 需求；週三晚間美國 PCE 與 GDP，殖利率逼近 5%，高估值族群對數據敏感。",
+  "外資現貨連 2 日買超但期貨淨空單仍約 10.5 萬口（第三方整理），須防現期貨分歧。",
+  "本期台指期官方外資期貨部位、櫃買指數收盤與 VIX 查無可靠來源，未列入；美股盤前行情未查到。"
+ ],
+ "predictions": [
+  {
+   "target": "3711",
+   "direction": "down",
+   "horizon": "1d",
+   "reason": "日月光 ADR 12/21 -1.40%，晶片出口法案壓力集中於二線半導體，且 12/21 台股已量縮大漲後獲利了結壓力。風險：外資續買、台股偏多氣氛延續。"
+  },
+  {
+   "target": "GOOGL",
+   "direction": "up",
+   "horizon": "1w",
+   "reason": "Gemini Helium 以約三分之一成本逼近 Claude Opus 5.5 效能，題材與資金仍在；Pentagon 雲端合約追加 3.96 億美元。風險：PCE 與升息預期、一週內獲利了結。"
+  }
+ ],
+ "review": [],
+ "calendar": [
+  {
+   "date": "2026-12-22",
+   "event": "台灣 11 月外銷訂單；2303 舊預判仍待驗證；2330、2891 1d 預判（2026-12-21-pm）以當日收盤驗證"
+  },
+  {
+   "date": "2026-12-23",
+   "event": "美國 11 月 PCE 與第三季 GDP（台北時間晚間）；2330（12/16）1w、2449（12/17）1w 預判到期"
+  },
+  {
+   "date": "2026-12-24",
+   "event": "美股提前收盤"
+  },
+  {
+   "date": "2026-12-25",
+   "event": "台美股同休；2395、2408（2026-12-18-pm）1w 預判到期"
+  }
+ ]
+}

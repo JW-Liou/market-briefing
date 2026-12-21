@@ -42,3 +42,5 @@
 {"target": "2330", "direction": "down", "horizon": "1d", "reason": "12/21 量縮上攻 +3.29% 收 2,195 元，成交僅 7,250 億元；過去 12/14、12/17 量縮反彈隔日 1 次回吐、1 次未回吐，且 4 萬點關卡前套牢賣壓。風險：夜盤與美股延續偏多、年底作帳。", "report_id": "2026-12-21-pm", "status": "pending", "note": ""}
 {"target": "2891", "direction": "down", "horizon": "1d", "reason": "12/21 +4.73% 的『土洋對作』反彈，投信連日賣超（12/18 賣逾 21 萬張）尚未結束，且 12/16 低點 50.6 元起漲 9% 後追價。風險：金融股獲利預期與外資續買。", "report_id": "2026-12-21-pm", "status": "pending", "note": ""}
 {"target": "2308", "direction": "down", "horizon": "1w", "reason": "12/21 單日 +5.71% 收 1,110 元，機器人題材漲停潮與 PCE 週期事件風險並存；一週內高檔獲利了結機率較高。風險：AI 電源訂單與機器人題材續燒。", "report_id": "2026-12-21-pm", "status": "pending", "note": ""}
+{"target": "3711", "direction": "down", "horizon": "1d", "reason": "日月光 ADR 12/21 -1.40%，晶片出口法案壓力集中於二線半導體，且 12/21 台股已量縮大漲後獲利了結壓力。風險：外資續買、台股偏多氣氛延續。", "report_id": "2026-12-22-am", "status": "pending", "note": ""}
+{"target": "GOOGL", "direction": "up", "horizon": "1w", "reason": "Gemini Helium 以約三分之一成本逼近 Claude Opus 5.5 效能，題材與資金仍在；Pentagon 雲端合約追加 3.96 億美元。風險：PCE 與升息預期、一週內獲利了結。", "report_id": "2026-12-22-am", "status": "pending", "note": ""}
