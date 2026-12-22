@@ -47,3 +47,5 @@
 {"target": "2330", "direction": "up", "horizon": "1d", "reason": "12/22 -2.28% 收 2,145 元且量縮（7,072 億），前日已回吐近八成漲幅；12/23 若法案簽署疑慮未擴大，技術性反彈機率較高。風險：川普簽署、PCE 偏高。", "report_id": "2026-12-22-pm", "status": "pending", "note": ""}
 {"target": "2345", "direction": "up", "horizon": "1w", "reason": "11 月營收年增 107%，公司已澄清並暫停與華運往來、申請移除別名，法人仍看好基本面；跌停後一週內有誤列消息澄清的反彈空間。風險：BIS 更正進度慢、供應商遞延出貨。", "report_id": "2026-12-22-pm", "status": "pending", "note": ""}
 {"target": "3037", "direction": "down", "horizon": "1d", "reason": "12/22 與智邦同步被連帶殺低，載板高檔修正與出口管制疑慮未解，短線賣壓延續機率高。風險：跌停後急殺反彈。", "report_id": "2026-12-22-pm", "status": "pending", "note": ""}
+{"target": "2330", "direction": "down", "horizon": "1d", "reason": "台積電 ADR 隔夜 -3.06%、台指期夜盤 -334 點，同向偏空；過去『ADR＋夜盤同向』預判命中率高，且 12/22 外資賣超 158 億。風險是前一日已量縮回吐近八成漲幅，超跌後技術性反彈。", "report_id": "2026-12-23-am", "status": "pending", "note": ""}
+{"target": "2382", "direction": "down", "horizon": "1d", "reason": "輝達遭降評並自查輸台受管制產品出貨，AI 伺服器代工首當其衝；費半 -4.57% 領跌。風險是外銷訂單創高與法人逢低承接。", "report_id": "2026-12-23-am", "status": "pending", "note": ""}
