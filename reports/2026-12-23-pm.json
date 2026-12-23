@@ -1,0 +1,321 @@
+{
+ "id": "2026-12-23-pm",
+ "edition": "pm",
+ "date": "2026-12-23",
+ "generated_at": "2026-12-23T15:20:00+08:00",
+ "window_start": "2026-12-23T07:40:00+08:00",
+ "headline": "盤後版：晶片出口管制加輝達降評，台股重挫 1,396 點收 37,271、台積電 -3.73% 收 2,065，高價股與載板全面重挫；今晚 PCE 與川普簽署與否是下一個焦點",
+ "market": [
+  {
+   "name": "加權指數（12/23 收）",
+   "value": "37,271.13",
+   "change_pct": -3.61
+  },
+  {
+   "name": "櫃買指數（12/23 收，點數未查到）",
+   "value": "未取得",
+   "change_pct": -4.63
+  },
+  {
+   "name": "S&P 500（12/22 收）",
+   "value": "7,318.07",
+   "change_pct": -0.42
+  },
+  {
+   "name": "Nasdaq（12/22 收）",
+   "value": "24,745.98",
+   "change_pct": -1.08
+  },
+  {
+   "name": "費城半導體（12/22 收）",
+   "value": "9,662.64",
+   "change_pct": -4.57
+  },
+  {
+   "name": "台積電 ADR（12/22 收，美元）",
+   "value": "347.09",
+   "change_pct": -3.06
+  },
+  {
+   "name": "Brent 原油（12/22 結算，美元）",
+   "value": "93.90",
+   "change_pct": 3.63
+  }
+ ],
+ "news": [
+  {
+   "time": "2026-12-23T13:50:00+08:00",
+   "title": "台股跌 1396.36 點收 37,271.13，成交 7,081 億元",
+   "source": "中央社",
+   "url": "https://www.cna.com.tw/news/afe/202612230151.aspx",
+   "impact": "bearish",
+   "importance": 5,
+   "tickers": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TW"
+    }
+   ],
+   "why": "連兩日合計重挫 2,249 點；美國晶片出口管制升級加輝達遭降評，直接衝擊 AI 供應鏈與大盤。"
+  },
+  {
+   "time": "2026-12-23T14:30:00+08:00",
+   "title": "高價電子股倒一片 台股重挫 1396 點失守 38000 點",
+   "source": "經濟日報",
+   "url": "https://money.udn.com/money/story/5612/9957858",
+   "impact": "bearish",
+   "importance": 5,
+   "tickers": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TW"
+    },
+    {
+     "code": "2454",
+     "name": "聯發科",
+     "market": "TW"
+    },
+    {
+     "code": "2308",
+     "name": "台達電",
+     "market": "TW"
+    },
+    {
+     "code": "3037",
+     "name": "欣興",
+     "market": "TW"
+    },
+    {
+     "code": "2368",
+     "name": "金像電",
+     "market": "TW"
+    }
+   ],
+   "why": "2330 台積電收 2,065 元（-80、-3.73%）、2454 聯發科 -220 收 3,510、2308 台達電 -6.6% 收 990；3037 欣興跌約 9.2%、2368 金像電跌約 9.1%，南電、景碩鎖跌停，高價股與 PCB 載板族群重災。"
+  },
+  {
+   "time": "2026-12-23T14:30:00+08:00",
+   "title": "台股收跌 1396 點殺回 37K 台積電重挫 80 元 深層隱憂曝光",
+   "source": "中時新聞網",
+   "url": "https://www.chinatimes.com/realtimenews/20261223002810-260410",
+   "impact": "bearish",
+   "importance": 4,
+   "tickers": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TW"
+    }
+   ],
+   "why": "除晶片禁令持續發酵外，分析師點出年底投信結帳賣壓也是壓力來源之一，短線反彈力道可能受限。"
+  },
+  {
+   "time": "2026-12-23T14:40:00+08:00",
+   "title": "台股收盤／台積電重挫 80 元 資安、網通這 14 檔硬扛",
+   "source": "三立新聞網",
+   "url": "https://inews.setn.com/news/1960125",
+   "impact": "neutral",
+   "importance": 3,
+   "tickers": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TW"
+    }
+   ],
+   "why": "上市櫃僅約 528 檔上漲、1,824 檔下跌，資金流向資安與網通等相對抗跌題材，賣壓已擴散到中小型股。"
+  },
+  {
+   "time": "2026-12-23T14:00:00+08:00",
+   "title": "輝達遭降評、晶片管制升級 台股重挫 1396 點失守 3 萬 8",
+   "source": "台視新聞",
+   "url": "https://news.ttv.com.tw/news/11512230001500W",
+   "impact": "bearish",
+   "importance": 4,
+   "tickers": [
+    {
+     "code": "NVDA",
+     "name": "輝達",
+     "market": "US"
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TW"
+    }
+   ],
+   "why": "標普降評輝達加上出口管制法案待簽，費半前一日 -4.57% 為台股開低主因；評等下調可能推高 AI 投資的融資成本。"
+  },
+  {
+   "time": "2026-12-23T14:20:00+08:00",
+   "title": "台股狂瀉 1,396 點、千金股重災 年底作帳行情還有戲？",
+   "source": "經濟日報",
+   "url": "https://money.udn.com/money/story/5607/9957808",
+   "impact": "bearish",
+   "importance": 3,
+   "tickers": [
+    {
+     "code": "5274",
+     "name": "信驊",
+     "market": "TW"
+    }
+   ],
+   "why": "信驊鎖跌停 10,620 元，千金股回檔明顯，年底作帳行情在 37,000 點附近面臨考驗。"
+  },
+  {
+   "time": "2026-12-23T10:00:00+08:00",
+   "title": "Asian shares are mixed after chip stocks sank on Wall Street",
+   "source": "美聯社（U.S. News）",
+   "url": "https://www.usnews.com/news/business/articles/2026-12-23/asian-shares-are-mixed-after-chip-stocks-sank-on-wall-street",
+   "impact": "neutral",
+   "importance": 3,
+   "tickers": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "TW"
+    }
+   ],
+   "why": "Nikkei 約 -0.9%、Kospi 約 +0.9%、恆生約 +2.2%，台股走勢相對最弱，顯示管制法案對台灣 AI 供應鏈的敏感度高。"
+  },
+  {
+   "time": "2026-12-23T09:30:00+08:00",
+   "title": "Asia stocks edge higher as Trump casts doubts on sweeping chip curbs",
+   "source": "路透（Investing.com）",
+   "url": "https://www.investing.com/news/economy-news/asia-stocks-edge-higher-as-trump-casts-doubts-on-sweeping-chip-curbs-5101875",
+   "impact": "neutral",
+   "importance": 4,
+   "tickers": [
+    {
+     "code": "NVDA",
+     "name": "輝達",
+     "market": "US"
+    },
+    {
+     "code": "AMD",
+     "name": "超微",
+     "market": "US"
+    }
+   ],
+   "why": "川普對華爾街日報表示法案若生效恐傷害美國晶片產業，但未承諾否決；簽署與否是未來 10 天晶片股的最大變數。"
+  }
+ ],
+ "stocks": [
+  {
+   "code": "2330",
+   "name": "台積電",
+   "market": "TW",
+   "note": "12/23 收 2,065 元（-80、-3.73%），市值一日蒸發約 2.07 兆元。"
+  },
+  {
+   "code": "2454",
+   "name": "聯發科",
+   "market": "TW",
+   "note": "12/23 收 3,510 元（-220）。"
+  },
+  {
+   "code": "2308",
+   "name": "台達電",
+   "market": "TW",
+   "note": "12/23 收 990 元（-6.6%），12/21 機器人題材大漲後回吐。"
+  },
+  {
+   "code": "3037",
+   "name": "欣興",
+   "market": "TW",
+   "note": "12/23 重挫約 9.2%，載板／PCB 族群領跌。"
+  },
+  {
+   "code": "5274",
+   "name": "信驊",
+   "market": "TW",
+   "note": "12/23 鎖跌停 10,620 元。"
+  },
+  {
+   "code": "NVDA",
+   "name": "輝達",
+   "market": "US",
+   "note": "12/22 收 134.93 美元（-4.6%），遭標普降評至 AA-，法案待川普簽署。"
+  }
+ ],
+ "themes": [
+  {
+   "title": "晶片管制與輝達降評的雙重衝擊",
+   "body": "費半 12/22 -4.57%、台股 12/23 -3.61%，兩日累計 -2,249 點；法案送交川普簽署（10 天內），川普表態保留但未否決，政策不確定性延續。"
+  },
+  {
+   "title": "高價股與載板族群賣壓擴散",
+   "body": "聯發科、台達電、信驊、欣興、金像電等高價股與 PCB 載板重挫，上市櫃 1,824 檔下跌、1,432 家收黑，相對抗跌的是資安與網通題材。"
+  }
+ ],
+ "outlook": [
+  "今晚 21:30 美國 11 月 PCE 與第三季 GDP：核心 PCE 偏高將強化 1 月升息預期，加壓成長股。",
+  "川普是否簽署晶片出口管制法案，及輝達、超微與台灣 AI 供應鏈反應。",
+  "37,000 點整數關卡與年線支撐能否守住，外資現貨與期貨空單變化（12/23 法人數字尚未查到）。",
+  "12/24 美股提前收盤、12/25 休市，聖誕假期前量能可能萎縮。"
+ ],
+ "predictions": [
+  {
+   "target": "2330",
+   "direction": "up",
+   "horizon": "1d",
+   "reason": "兩日累跌約 6%（收 2,065 元），且川普對法案態度保留，短線超跌有技術性反彈空間。風險：PCE 偏高、法案簽署、外資續賣。"
+  },
+  {
+   "target": "NVDA",
+   "direction": "up",
+   "horizon": "1w",
+   "reason": "12/22 收 134.93 美元，降評與法案利空已大幅反映，川普表態保留；一週內有消息面緩解的反彈機會。風險：川普簽署、其他評等機構跟進、PCE。"
+  }
+ ],
+ "calendar": [
+  {
+   "date": "2026-12-23",
+   "event": "美國 11 月 PCE、第三季 GDP 終值（台北時間 21:30）"
+  },
+  {
+   "date": "2026-12-24",
+   "event": "美股提前收盤；2449（12/17）1w 預判到期"
+  },
+  {
+   "date": "2026-12-25",
+   "event": "美股休市；2395、2408（2026-12-18-pm）1w 預判到期"
+  },
+  {
+   "date": "2026-12-28",
+   "event": "2308（2026-12-21-pm）1w 預判到期"
+  }
+ ],
+ "review": [
+  {
+   "target": "2330",
+   "direction": "up",
+   "horizon": "1w",
+   "result": "correct",
+   "note": "2026-12-16-pm：12/16 收 2,020 → 12/23 收 2,065，約 +2.2%。"
+  },
+  {
+   "target": "2330",
+   "direction": "up",
+   "horizon": "1d",
+   "result": "wrong",
+   "note": "2026-12-22-pm：12/23 -3.73%。"
+  },
+  {
+   "target": "2330",
+   "direction": "down",
+   "horizon": "1d",
+   "result": "correct",
+   "note": "2026-12-23-am：12/23 -3.73%。"
+  },
+  {
+   "target": "3037",
+   "direction": "down",
+   "horizon": "1d",
+   "result": "correct",
+   "note": "2026-12-22-pm：12/23 欣興跌約 9.2%。"
+  }
+ ]
+}
