@@ -24,7 +24,8 @@ h1{font-size:22px;line-height:1.4;margin:8px 0 0}
 nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 -2px 4px;scrollbar-width:none}
 nav.toc::-webkit-scrollbar{display:none}
 nav.toc a{flex:0 0 auto;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}
-section{margin-top:22px}
+section{margin-top:22px;scroll-margin-top:56px}
+[hidden]{display:none!important}
 h2{font-size:17px;margin:0 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
 .news .row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
@@ -56,40 +57,69 @@ footer{margin-top:30px;font-size:13px;color:var(--sub);text-align:center;line-he
 .search{display:flex;gap:6px;margin:4px 0 8px}
 .search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .search button{flex:0 0 auto;font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+.searchbox{position:relative}
+.sug{position:absolute;z-index:20;left:0;right:0;top:100%;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .sug,.hits{list-style:none;margin:0 0 10px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .sug a,.hits a{display:flex;gap:8px;align-items:baseline;padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)}
 .sug li:first-child a,.hits li:first-child a{border-top:0}
 .sug small,.hits small{color:var(--sub);font-size:12.5px}
-.sug .hot,.hits .hot{margin-left:auto;flex:0 0 auto;font-size:12px;color:var(--accent)}
+.sug .pc,.hits .pc{margin-left:auto;flex:0 0 auto;font-size:13.5px;font-weight:600}
+.sug .none{padding:9px 12px;color:var(--sub)}
 a.tk{color:var(--ink)}
 .quote .px{font-size:30px;font-weight:700;line-height:1.2}
 .quote .chg{font-size:16px;margin-left:8px}
 .quote .meta{margin-top:4px}
-.links{display:flex;flex-wrap:wrap;gap:8px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .links a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 .res.pending{background:var(--chip);color:var(--accent)}
 .from{font-size:12.5px;color:var(--sub);margin-top:4px}
+.lead{margin:6px 0 0;color:var(--sub);font-size:15px}
+.hint{color:var(--sub);font-size:14px;margin:0 2px 10px}
+.mk .note{font-size:11.5px;color:var(--sub)}
+.cats{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:0 0 auto;font:inherit;font-size:13px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.cat{margin-left:auto;font-size:12px}
+button.more,a.more{display:block;width:100%;font:inherit;font-size:14px;text-align:center;padding:9px;margin-bottom:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--accent);cursor:pointer}
+summary{cursor:pointer}
+details.news>summary{list-style:none}
+details.news>summary::-webkit-details-marker{display:none}
+details.news h3{margin-bottom:0}
+details.news h3::after{content:" ＋";color:var(--accent);font-weight:400}
+details.news[open] h3::after{content:" －"}
+.insti{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 14px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:24px;font-size:14px}
+.split{height:8px;border-radius:4px;overflow:hidden;display:flex;margin:6px 0;background:var(--flat)}
+.split i{display:block}.split .u{background:var(--up)}.split .d{background:var(--down)}
+.between{display:flex;justify-content:space-between;gap:10px}
+.sectors{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+.sectors .between{padding:3px 0;border-bottom:1px solid var(--line);font-size:14px}
+.fold{padding:0;overflow:hidden}.fold>summary{padding:10px 14px;font-weight:600}
+.fold .hits{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+@media (min-width:900px){.wrap{max-width:860px}}
+.breadth{font-size:14.5px}.breadth+.breadth{margin-top:10px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand">每日市場簡報</div><div class="meta"><span class="edition">盤前版</span>2026-12-17 · 更新 2026/12/17 07:38</div><h1>費半暴衝近 6%、台積電 ADR 大漲 5%，夜盤飆 935 點；但央行升息、美光財報與 Lutnick 聽證三大事件待驗證</h1></header>
-<form class="search" action="../stock.html" method="get" role="search"><input id="q" name="q" type="search" value="" placeholder="搜尋代號或名稱，例如 2330、台積" autocomplete="off" enterkeyhint="search" aria-label="搜尋個股"><button type="submit">搜尋</button></form>
+<header class="top"><div class="brand">每日市場簡報</div><div class="meta"><span class="edition">盤前版</span>2026-12-17 · 更新 2026/12/17 07:38</div><h1>費半暴衝近 6%、台積電 ADR 大漲 5%，夜盤飆 935 點</h1><p class="lead">但央行升息、美光財報與 Lutnick 聽證三大事件待驗證</p></header>
+<div class="searchbox"><form class="search" action="../stock.html" method="get" role="search"><input id="q" name="q" type="search" value="" placeholder="搜尋個股或產業" autocomplete="off" enterkeyhint="search" aria-label="搜尋個股"><button type="submit">搜尋</button></form><ul class="sug" hidden></ul></div>
 <nav class="toc"><a href="#news">最新重點新聞</a><a href="#market">市場數字</a><a href="#stocks">重點個股</a><a href="#themes">產業與主題</a><a href="#outlook">今日觀察與預判</a><a href="#review">上期預判檢討</a><a href="#calendar">近期行事曆</a></nav>
 <section id="news"><h2>最新重點新聞</h2>
-<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/17 05:30</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>美股收盤：費半大漲 5.99%、台積電ADR 漲 5.04% 收 333.40 美元</h3><p class="why"><b>為什麼重要：</b>那斯達克 +1.48%、S&amp;P 500 +1.17%、道瓊 +0.43%（結束連五黑），費半收 9,369.93 點，為反彈主力；台積電ADR 較台北溢價約 9.2%，12/17 台股開盤有補漲壓力。反彈是否延續，取決於 12/17 美光財報與 Lutnick 聽證。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=AMD">AMD 超微<small>US</small></a></div><div class="src">來源：<a href="https://ec.ltn.com.tw/article/breakingnews/5675164" target="_blank" rel="noopener">自由財經 ↗</a></div></article>
-<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/17 05:00</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>台指期夜盤大漲 935 點收 37,849 點，台積電期貨收 2,083 元</h3><p class="why"><b>為什麼重要：</b>夜盤 +2.53%，對照 12/16 現貨收 36,866.52 點，預告 12/17 台股開高、有機會重回 37,000 點上方。外資期貨淨空單近 10 萬口，是否繼續回補是關鍵。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://money.udn.com/money/story/123398/9945102" target="_blank" rel="noopener">經濟日報／聯合新聞網 ↗</a></div></article>
-<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/17 05:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>晶片股反彈：中國官媒稱川普向習近平表示願擴大對中晶片出口</h3><p class="why"><b>為什麼重要：</b>消息主要來自中國官媒，白宮尚未證實，範圍與時程不明；同時國會的 NDAA 仍有加嚴晶片出口管制的條文，政策方向互相拉扯，利多可信度需打折。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=AMD">AMD 超微<small>US</small></a><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://en.sedaily.com/world/2026/12/17/chip-stocks-rebound-on-micron-apple-deal-china-hopes-nasdaq" target="_blank" rel="noopener">首爾經濟日報（Seoul Economic Daily） ↗</a></div></article>
-<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/17 05:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>美光與蘋果簽下約 85 億美元記憶體供應合約，美光漲約 8%</h3><p class="why"><b>為什麼重要：</b>晶片股合計增加約 5,300 億美元市值；美光 12/17 盤後財報前預期已升溫，財報後可能出現利多出盡，與台灣記憶體股（2408 南亞科、2344 華邦電）連動。</p><div class="tickers"><a class="tk" href="../stock.html?code=MU">MU 美光<small>US</small></a><a class="tk" href="../stock.html?code=AAPL">AAPL 蘋果<small>US</small></a></div><div class="src">來源：<a href="https://www.benzinga.com/markets/equities/26/12/64233275/chip-stocks-530-billion-micron-apple-deal-trump-hoover" target="_blank" rel="noopener">Benzinga ↗</a></div></article>
-<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/17 01:00</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>美元逼近 21 個月高點、金價跌至兩週低，Fed 1 月升息機率約 81.5%</h3><p class="why"><b>為什麼重要：</b>核心 PPI 高於預期後，市場重新定價 2027 年續升息；強美元與高殖利率不利新台幣與外資回流，也使 12/17 台灣央行理監事會的升息半碼預期更受關注。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://www.cnbc.com/2026/12/16/gold-price-today-federal-reserve-metals.html" target="_blank" rel="noopener">CNBC ↗</a></div></article>
-<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/17 00:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>Lutnick 12/17 參院聽證將被問輝達晶片如何流入中國</h3><p class="why"><b>為什麼重要：</b>聽證於美東 12/17 上午 9 點（台北 12/17 22:00）；Lutnick 傳出向共和黨參議員表示 Bessent 應負責，若出現更嚴格的出口審查，將衝擊輝達與台灣 AI 伺服器供應鏈。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://www.csmonitor.com/USA/Politics/2026/1216/lutnick-hearing-nvidia-chips-china" target="_blank" rel="noopener">基督教科學箴言報（CSMonitor） ↗</a></div></article>
-<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/16 23:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>紐約州檢察長調查輝達：涉黃仁勳與 Megaspeed 往來及揭露問題（AP）</h3><p class="why"><b>為什麼重要：</b>屬民事調查、處於早期階段，消息來自匿名人士，輝達未公開回應；加州檢察長與 SEC、司法部、商務部的調查也在進行，輝達較 10 月高點仍跌近五成，治理風險持續壓抑 AI 供應鏈評價。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a></div><div class="src">來源：<a href="https://www.ksat.com/business/2026/12/16/the-new-york-attorney-general-is-investigating-nvidia-a-source-tells-ap/" target="_blank" rel="noopener">AP（KSAT 轉載） ↗</a></div></article>
-<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/17 05:30</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>日月光投控 ADR 12/16 大漲 8.02% 收 31.12 美元，折台股約 515 元</h3><p class="why"><b>為什麼重要：</b>換算價約 515 元，高於 12/16 台股收盤 492 元（+1.97%），約 4.7% 溢價；封測與先進封裝族群 12/17 有望補漲，但換算值非實際成交價。</p><div class="tickers"><a class="tk" href="../stock.html?code=3711">3711 日月光投控<small>TW</small></a></div><div class="src">來源：<a href="https://news.pchome.com.tw/finance/cna_business/20261217/index-17974575941910822003.html" target="_blank" rel="noopener">中央社（PChome 新聞） ↗</a></div></article>
-<article class="card news"><div class="row1"><span class="badge bullish">利多</span><span>12/16 23:50</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>超微（AMD）盤中漲逾 6%，領漲 AI 晶片股</h3><p class="why"><b>為什麼重要：</b>主因是中國官媒報導與 AI 晶片股整體反彈，並傳輝達暫停部分對中出貨的晶片；收盤漲幅各來源不一（約 6% 至 9%）。</p><div class="tickers"><a class="tk" href="../stock.html?code=AMD">AMD 超微<small>US</small></a></div><div class="src">來源：<a href="https://www.fool.com/investing/2026/12/16/why-advanced-micro-devices-stock-is-up-today/" target="_blank" rel="noopener">Motley Fool ↗</a></div></article>
-<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/16 21:30</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>美國 11 月零售銷售持平於 7,487 億美元，年增 6.2%</h3><p class="why"><b>為什麼重要：</b>加油站銷售月減 5.3% 拖累整體，餐飲與無店鋪零售成長；各媒體對核心項目解讀不一，但數據未明顯降低市場對 1 月 Fed 升息的預期。</p><div class="src">來源：<a href="https://www.advisorperspectives.com/dshort/updates/2026/12/16/retail-sales-november-2026" target="_blank" rel="noopener">Advisor Perspectives ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge bullish">利多</span><span>12/17 05:30</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>美股收盤：費半大漲 5.99%、台積電ADR 漲 5.04% 收 333.40 美元</h3><p class="why"><b>為什麼重要：</b>那斯達克 +1.48%、S&amp;P 500 +1.17%、道瓊 +0.43%（結束連五黑），費半收 9,369.93 點，為反彈主力；台積電ADR 較台北溢價約 9.2%，12/17 台股開盤有補漲壓力。反彈是否延續，取決於 12/17 美光財報與 Lutnick 聽證。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=AMD">AMD 超微<small>US</small></a></div><div class="src">來源：<a href="https://ec.ltn.com.tw/article/breakingnews/5675164" target="_blank" rel="noopener">自由財經 ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge bullish">利多</span><span>12/17 05:00</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>台指期夜盤大漲 935 點收 37,849 點，台積電期貨收 2,083 元</h3><p class="why"><b>為什麼重要：</b>夜盤 +2.53%，對照 12/16 現貨收 36,866.52 點，預告 12/17 台股開高、有機會重回 37,000 點上方。外資期貨淨空單近 10 萬口，是否繼續回補是關鍵。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://money.udn.com/money/story/123398/9945102" target="_blank" rel="noopener">經濟日報／聯合新聞網 ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge bullish">利多</span><span>12/17 05:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>晶片股反彈：中國官媒稱川普向習近平表示願擴大對中晶片出口</h3><p class="why"><b>為什麼重要：</b>消息主要來自中國官媒，白宮尚未證實，範圍與時程不明；同時國會的 NDAA 仍有加嚴晶片出口管制的條文，政策方向互相拉扯，利多可信度需打折。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=AMD">AMD 超微<small>US</small></a><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://en.sedaily.com/world/2026/12/17/chip-stocks-rebound-on-micron-apple-deal-china-hopes-nasdaq" target="_blank" rel="noopener">首爾經濟日報（Seoul Economic Daily） ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge bullish">利多</span><span>12/17 05:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>美光與蘋果簽下約 85 億美元記憶體供應合約，美光漲約 8%</h3><p class="why"><b>為什麼重要：</b>晶片股合計增加約 5,300 億美元市值；美光 12/17 盤後財報前預期已升溫，財報後可能出現利多出盡，與台灣記憶體股（2408 南亞科、2344 華邦電）連動。</p><div class="tickers"><a class="tk" href="../stock.html?code=MU">MU 美光<small>US</small></a><a class="tk" href="../stock.html?code=AAPL">AAPL 蘋果<small>US</small></a></div><div class="src">來源：<a href="https://www.benzinga.com/markets/equities/26/12/64233275/chip-stocks-530-billion-micron-apple-deal-trump-hoover" target="_blank" rel="noopener">Benzinga ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge bearish">利空</span><span>12/17 01:00</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>美元逼近 21 個月高點、金價跌至兩週低，Fed 1 月升息機率約 81.5%</h3><p class="why"><b>為什麼重要：</b>核心 PPI 高於預期後，市場重新定價 2027 年續升息；強美元與高殖利率不利新台幣與外資回流，也使 12/17 台灣央行理監事會的升息半碼預期更受關注。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://www.cnbc.com/2026/12/16/gold-price-today-federal-reserve-metals.html" target="_blank" rel="noopener">CNBC ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge neutral">中性</span><span>12/17 00:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>Lutnick 12/17 參院聽證將被問輝達晶片如何流入中國</h3><p class="why"><b>為什麼重要：</b>聽證於美東 12/17 上午 9 點（台北 12/17 22:00）；Lutnick 傳出向共和黨參議員表示 Bessent 應負責，若出現更嚴格的出口審查，將衝擊輝達與台灣 AI 伺服器供應鏈。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://www.csmonitor.com/USA/Politics/2026/1216/lutnick-hearing-nvidia-chips-china" target="_blank" rel="noopener">基督教科學箴言報（CSMonitor） ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge bearish">利空</span><span>12/16 23:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>紐約州檢察長調查輝達：涉黃仁勳與 Megaspeed 往來及揭露問題（AP）</h3><p class="why"><b>為什麼重要：</b>屬民事調查、處於早期階段，消息來自匿名人士，輝達未公開回應；加州檢察長與 SEC、司法部、商務部的調查也在進行，輝達較 10 月高點仍跌近五成，治理風險持續壓抑 AI 供應鏈評價。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a></div><div class="src">來源：<a href="https://www.ksat.com/business/2026/12/16/the-new-york-attorney-general-is-investigating-nvidia-a-source-tells-ap/" target="_blank" rel="noopener">AP（KSAT 轉載） ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge bullish">利多</span><span>12/17 05:30</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>日月光投控 ADR 12/16 大漲 8.02% 收 31.12 美元，折台股約 515 元</h3><p class="why"><b>為什麼重要：</b>換算價約 515 元，高於 12/16 台股收盤 492 元（+1.97%），約 4.7% 溢價；封測與先進封裝族群 12/17 有望補漲，但換算值非實際成交價。</p><div class="tickers"><a class="tk" href="../stock.html?code=3711">3711 日月光投控<small>TW</small></a></div><div class="src">來源：<a href="https://news.pchome.com.tw/finance/cna_business/20261217/index-17974575941910822003.html" target="_blank" rel="noopener">中央社（PChome 新聞） ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge bullish">利多</span><span>12/16 23:50</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>超微（AMD）盤中漲逾 6%，領漲 AI 晶片股</h3><p class="why"><b>為什麼重要：</b>主因是中國官媒報導與 AI 晶片股整體反彈，並傳輝達暫停部分對中出貨的晶片；收盤漲幅各來源不一（約 6% 至 9%）。</p><div class="tickers"><a class="tk" href="../stock.html?code=AMD">AMD 超微<small>US</small></a></div><div class="src">來源：<a href="https://www.fool.com/investing/2026/12/16/why-advanced-micro-devices-stock-is-up-today/" target="_blank" rel="noopener">Motley Fool ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge neutral">中性</span><span>12/16 21:30</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>美國 11 月零售銷售持平於 7,487 億美元，年增 6.2%</h3><p class="why"><b>為什麼重要：</b>加油站銷售月減 5.3% 拖累整體，餐飲與無店鋪零售成長；各媒體對核心項目解讀不一，但數據未明顯降低市場對 1 月 Fed 升息的預期。</p><div class="src">來源：<a href="https://www.advisorperspectives.com/dshort/updates/2026/12/16/retail-sales-november-2026" target="_blank" rel="noopener">Advisor Perspectives ↗</a></div></article>
 </section>
 <section id="market"><h2>市場數字</h2>
-<div class="grid"><div class="mk"><div class="n">加權指數（12/16）</div><div class="v">36,866.52</div><div class="chg up">+2.12%</div></div><div class="mk"><div class="n">櫃買指數（12/16）</div><div class="v">290.92</div><div class="chg up">+3.62%</div></div><div class="mk"><div class="n">成交值（億元，12/16）</div><div class="v">8,646.17</div></div><div class="mk"><div class="n">三大法人（12/16 合計買超，億元）</div><div class="v">43.55</div></div><div class="mk"><div class="n">台指期夜盤（12/16 夜盤收）</div><div class="v">37,849</div><div class="chg up">+2.53%</div></div><div class="mk"><div class="n">道瓊工業（12/16）</div><div class="v">47,916.42</div><div class="chg up">+0.43%</div></div><div class="mk"><div class="n">S&amp;P 500（12/16）</div><div class="v">6,974.08</div><div class="chg up">+1.17%</div></div><div class="mk"><div class="n">那斯達克（12/16）</div><div class="v">23,448.50</div><div class="chg up">+1.48%</div></div><div class="mk"><div class="n">費城半導體（12/16）</div><div class="v">9,369.93</div><div class="chg up">+5.99%</div></div><div class="mk"><div class="n">台積電 ADR（12/16）</div><div class="v">333.40</div><div class="chg up">+5.04%</div></div><div class="mk"><div class="n">輝達 NVDA（12/16）</div><div class="v">123.28</div><div class="chg up">+3.41%</div></div><div class="mk"><div class="n">VIX（12/15）</div><div class="v">25.40</div></div><div class="mk"><div class="n">美國 10 年期公債殖利率（12/15）</div><div class="v">4.86%</div></div><div class="mk"><div class="n">布蘭特原油（12/15 結算，美元）</div><div class="v">83.17</div></div></div>
+<div class="grid"><div class="mk"><div class="n">加權指數</div><div class="v">36,866.52</div><div class="chg up">+2.12%</div><div class="note">12/16</div></div><div class="mk"><div class="n">櫃買指數</div><div class="v">290.92</div><div class="chg up">+3.62%</div><div class="note">12/16</div></div><div class="mk"><div class="n">成交值</div><div class="v">8,646.17</div><div class="note">億元，12/16</div></div><div class="mk"><div class="n">三大法人</div><div class="v">43.55</div><div class="note">12/16 合計買超，億元</div></div><div class="mk"><div class="n">台指期夜盤</div><div class="v">37,849</div><div class="chg up">+2.53%</div><div class="note">12/16 夜盤收</div></div><div class="mk"><div class="n">道瓊工業</div><div class="v">47,916.42</div><div class="chg up">+0.43%</div><div class="note">12/16</div></div><div class="mk"><div class="n">S&amp;P 500</div><div class="v">6,974.08</div><div class="chg up">+1.17%</div><div class="note">12/16</div></div><div class="mk"><div class="n">那斯達克</div><div class="v">23,448.50</div><div class="chg up">+1.48%</div><div class="note">12/16</div></div><div class="mk"><div class="n">費城半導體</div><div class="v">9,369.93</div><div class="chg up">+5.99%</div><div class="note">12/16</div></div><div class="mk"><div class="n">台積電 ADR</div><div class="v">333.40</div><div class="chg up">+5.04%</div><div class="note">12/16</div></div><div class="mk"><div class="n">輝達 NVDA</div><div class="v">123.28</div><div class="chg up">+3.41%</div><div class="note">12/16</div></div><div class="mk"><div class="n">VIX</div><div class="v">25.40</div><div class="note">12/15</div></div><div class="mk"><div class="n">美國 10 年期公債殖利率</div><div class="v">4.86%</div><div class="note">12/15</div></div><div class="mk"><div class="n">布蘭特原油</div><div class="v">83.17</div><div class="note">12/15 結算，美元</div></div></div>
 </section>
 <section id="stocks"><h2>重點個股</h2>
 <div class="card"><b><a href="../stock.html?code=2330">2330 台積電</a></b> <span class="tk">TW</span><div>ADR +5.04%、台積電期貨收 2,083 元（12/16 現貨收 2,020 元），12/17 預期開高；留意央行與外資是否續回補。</div></div>
@@ -114,9 +144,168 @@ a.tk{color:var(--ink)}
 <div class="card"><ul class="plain" style="list-style:none;padding-left:0"><li><span class="res correct">對</span><b>AVGO</b> 看漲：2026-12-09-am 的 1w 預判：12/9 收 316.37 美元，12/15 收約 350 美元（約 +10%，來源間數字略有差異），12/16 晶片股再大漲，一週內走高。</li><li><span class="res correct">對</span><b>3711</b> 看漲：2026-12-15-pm 的 1d 預判：12/16 收 492 元，+1.97%，跌深反彈（證交所收盤行情）。</li></ul></div>
 </section>
 <section id="calendar"><h2>近期行事曆</h2>
-<div class="card"><table class="cal"><tr><td>2026-12-17</td><td>台灣央行理監事會（市場預期升息半碼）；美光財報（美股盤後）；Lutnick 參院聽證（台北晚間）</td></tr><tr><td>2026-12-18</td><td>日本央行決議；富時羅素台灣指數換股盤後生效；輝達 1w 預判到期</td></tr><tr><td>2026-12-19</td><td>2317 鴻海 1w 預判到期（以 12/19 後首個收盤驗證）</td></tr><tr><td>2026-12-21</td><td>2618 長榮航 1w 預判到期</td></tr><tr><td>2026-12-23</td><td>美光 1w 預判（2026-12-14-am）到期</td></tr></table></div>
+<div class="card"><table class="cal"><tr><td>2026-12-17</td><td>台灣央行理監事會（市場預期升息半碼）；美光財報（美股盤後）；Lutnick 參院聽證（台北晚間）</td></tr><tr><td>2026-12-18</td><td>日本央行決議；富時羅素台灣指數換股盤後生效</td></tr><tr><td>2026-12-23</td><td>美光 1w 預判（2026-12-14-am）到期</td></tr></table></div>
 </section>
-<footer><a href="../index.html">最新一期</a> · <a href="index.html">歷史報告</a><br>本報告由 AI 自動整理，僅供參考，不構成投資建議。</footer>
+<nav class="pager" aria-label="其他期"><a href="../archive/2026-12-16-pm.html">← 12/16 盤後版</a><a href="../archive/2026-12-17-pm.html">12/17 盤後版 →</a></nav><footer><a href="../index.html">最新一期</a> · <a href="index.html">歷史報告</a><br>本報告由 AI 自動整理，僅供參考，不構成投資建議。</footer>
+<script>var BASE = "../";
+/* Shared stock search: inlined into every page that has the search box. BASE is the path to the site root. */
+var Search = (function () {
+"use strict";
+var NOISE = /(新聞|股價|股票|個股|行情|走勢|報價)$/;
+/* Large US names people look up, so they are found before any report mentions them. */
+var US = {AAPL: "蘋果 Apple", MSFT: "微軟 Microsoft", GOOGL: "谷歌 Alphabet Google", AMZN: "亞馬遜 Amazon", META: "Meta 臉書 Facebook",
+  NVDA: "輝達 NVIDIA 英偉達", TSLA: "特斯拉 Tesla", AVGO: "博通 Broadcom", AMD: "超微 AMD", MU: "美光 Micron", INTC: "英特爾 Intel",
+  QCOM: "高通 Qualcomm", ORCL: "甲骨文 Oracle", TSM: "台積電ADR", ASML: "艾司摩爾 ASML", ARM: "安謀 Arm", SMCI: "美超微 Supermicro",
+  DELL: "戴爾 Dell", IBM: "IBM", CSCO: "思科 Cisco", ADBE: "奧多比 Adobe", CRM: "賽富時 Salesforce", NFLX: "網飛 Netflix", PLTR: "Palantir",
+  JPM: "摩根大通 JPMorgan", BAC: "美國銀行 Bank of America", GS: "高盛 Goldman Sachs", MS: "摩根士丹利 Morgan Stanley", V: "Visa", MA: "萬事達卡 Mastercard",
+  LLY: "禮來 Eli Lilly", JNJ: "嬌生 Johnson", UNH: "聯合健康 UnitedHealth", PFE: "輝瑞 Pfizer", MRK: "默克 Merck", NVO: "諾和諾德 Novo Nordisk",
+  XOM: "埃克森美孚 Exxon", CVX: "雪佛龍 Chevron", WMT: "沃爾瑪 Walmart", COST: "好市多 Costco", KO: "可口可樂 Coca-Cola", PEP: "百事 Pepsi",
+  MCD: "麥當勞 McDonald's", SBUX: "星巴克 Starbucks", NKE: "耐吉 Nike", DIS: "迪士尼 Disney", BA: "波音 Boeing", CAT: "開拓重工 Caterpillar",
+  GE: "奇異 GE", F: "福特 Ford", GM: "通用汽車 GM", UBER: "優步 Uber"};
+var ALIAS = {"2330": "tsmc 護國神山 台積", "2317": "foxconn hon hai", "2454": "mediatek 發哥", "2303": "umc", "2308": "delta",
+  "3711": "ase 日月光", "2382": "quanta", "3231": "wistron", "2357": "asus", "2353": "acer", "2603": "evergreen", "2412": "chunghwa 中華電信",
+  "2618": "eva air", "2610": "china airlines 中華航空", "0050": "台灣五十", "2498": "htc", "2881": "fubon 富邦金控", "2882": "cathay 國泰金控", "2891": "ctbc 中信金控"};
+var state = {market: null, mindex: {}, byCode: {}, index: []};
+var loading = null;
+
+function norm(s) { return String(s || "").normalize("NFKC").toUpperCase().replace(/臺/g, "台").trim(); }
+function hot(code) { return state.mindex[code] ? state.mindex[code][2] : 0; }
+function getJSON(path) {
+  return fetch(BASE + path, {cache: "no-cache"}).then(function (r) {
+    if (!r.ok) throw new Error(path + " " + r.status);
+    return r.json();
+  });
+}
+function build(mindex, market) {
+  state.mindex = mindex || {};
+  state.market = market;
+  var by = state.byCode = {};
+  ((market && market.stocks) || []).forEach(function (s) { by[s.c] = s; });
+  Object.keys(state.mindex).forEach(function (c) {
+    if (!by[c]) by[c] = {c: c, n: state.mindex[c][0], m: state.mindex[c][1], i: ""};
+  });
+  Object.keys(US).forEach(function (c) {
+    if (!by[c]) by[c] = {c: c, n: US[c].split(" ")[0], m: "美股", i: ""};
+  });
+  state.index = Object.keys(by).map(function (c) {
+    var s = by[c];
+    return {s: s, code: norm(s.c), name: norm(s.n), more: norm([ALIAS[c], s.m === "美股" ? US[c] : ""].join(" ")),
+            ind: norm(s.i), val: (s.p || 0) * (s.v || 0)};
+  });
+}
+function load() {
+  if (!loading) loading = Promise.all([
+    getJSON("data/mentions-index.json").catch(function () { return {}; }),
+    getJSON("data/market.json").catch(function () { return null; })
+  ]).then(function (r) { build(r[0], r[1]); return state; });
+  return loading;
+}
+function clean(q) {
+  return norm(q).split(/[\s,，、]+/).map(function (t) { return t.replace(NOISE, "") || t; })
+    .filter(function (t, i, all) { return t && !(all.length > 1 && NOISE.test(t)); });
+}
+/* 0 exact code or name, 1 exact alias, 2 partial, 3 industry, -1 no match */
+function rank(x, t) {
+  if (x.code === t || x.name === t) return 0;
+  if ((" " + x.more + " ").indexOf(" " + t + " ") >= 0) return 1;
+  if (x.code.indexOf(t) === 0 || x.name.indexOf(t) >= 0 || x.more.indexOf(t) >= 0) return 2;
+  return x.ind.indexOf(t) >= 0 ? 3 : -1;
+}
+/* → [{s, r}] best first. Every word must match; an industry word alone lists that industry. */
+function find(q) {
+  var words = clean(q);
+  if (!words.length) return [];
+  var hits = [], whole = words.join("");  // "台 積" should still find 台積電
+  state.index.forEach(function (x) {
+    var ranks = words.map(function (t) { return rank(x, t); });
+    var r = ranks.indexOf(-1) < 0 ? Math.min.apply(null, ranks) : -1, w = rank(x, whole);
+    if (w >= 0) r = r < 0 ? w : Math.min(r, w);
+    if (r >= 0) hits.push({s: x.s, r: r, val: x.val});
+  });
+  hits.sort(function (a, b) {
+    return Math.min(a.r, 2) - Math.min(b.r, 2) || (hot(b.s.c) ? 1 : 0) - (hot(a.s.c) ? 1 : 0) || b.val - a.val || (a.s.c < b.s.c ? -1 : 1);
+  });
+  return hits.map(function (h) { return {s: h.s, r: h.r}; });
+}
+/* The one stock a query clearly means, or null */
+function sure(hits) { return hits.length && (hits.length === 1 || (hits[0].r < 2 && hits[0].r < hits[1].r)) ? hits[0].s : null; }
+function href(code) { return BASE + "stock.html?code=" + encodeURIComponent(code); }
+
+function el(tag, cls, text) {
+  var x = document.createElement(tag);
+  if (cls) x.className = cls;
+  if (text !== undefined && text !== null) x.textContent = String(text);
+  return x;
+}
+function add(parent) {
+  for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]);
+  return parent;
+}
+function clear(x) { while (x.firstChild) x.removeChild(x.firstChild); }
+function pctEl(p) {
+  if (p === null || p === undefined) return null;
+  return el("span", "pc " + (p > 0 ? "up" : p < 0 ? "down" : "flat"), (p > 0 ? "+" : "") + Number(p).toFixed(2) + "%");
+}
+function row(s) {
+  var a = el("a");
+  a.href = href(s.c);
+  add(a, el("b", null, s.c), el("span", "nm", s.n || ""), el("small", null, s.i || s.m), pctEl(s.pct));
+  return add(el("li"), a);
+}
+function attach(form) {
+  var input = form.querySelector("input"), sug = form.nextElementSibling;
+  function show() {
+    load().then(function () {
+      var hits = find(input.value).slice(0, 8);
+      clear(sug);
+      hits.forEach(function (h) { add(sug, row(h.s)); });
+      if (!hits.length && input.value.trim()) add(sug, el("li", "none", "找不到「" + input.value.trim() + "」"));
+      sug.hidden = !input.value.trim();
+    });
+  }
+  input.addEventListener("input", show);
+  input.addEventListener("focus", function () { load(); if (input.value.trim()) show(); });
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var q = input.value.trim();
+    if (!q) { input.focus(); return; }
+    load().then(function () {
+      var s = sure(find(q));
+      location.href = s ? href(s.c) : BASE + "stock.html?q=" + encodeURIComponent(q);
+    });
+  });
+  form.parentNode.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") { sug.hidden = true; return; }
+    if (sug.hidden || (ev.key !== "ArrowDown" && ev.key !== "ArrowUp")) return;
+    var links = Array.prototype.slice.call(sug.querySelectorAll("a"));
+    var at = links.indexOf(document.activeElement) + (ev.key === "ArrowDown" ? 1 : -1);
+    if (document.activeElement !== input && links.indexOf(document.activeElement) < 0) return;
+    ev.preventDefault();
+    (links[at] || input).focus();
+  });
+  document.addEventListener("click", function (ev) {
+    if (!form.contains(ev.target) && !sug.contains(ev.target)) sug.hidden = true;
+  });
+}
+return {state: state, load: load, find: find, sure: sure, hot: hot, href: href, el: el, add: add, clear: clear, row: row,
+        pctEl: pctEl, getJSON: getJSON, attach: attach};
+})();
+Search.attach(document.querySelector("form.search"));
+</script>
+<script>
+(function () {
+  var bar = document.querySelector(".cats");
+  if (!bar) return;
+  bar.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("button");
+    if (!btn) return;
+    bar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+    document.querySelectorAll("article.news").forEach(function (a) {
+      a.hidden = !!btn.dataset.cat && a.dataset.cat !== btn.dataset.cat;
+    });
+  });
+})();
+</script>
 </div>
 </body>
 </html>

@@ -14,7 +14,8 @@ h1{font-size:22px;line-height:1.4;margin:8px 0 0}
 nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 -2px 4px;scrollbar-width:none}
 nav.toc::-webkit-scrollbar{display:none}
 nav.toc a{flex:0 0 auto;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}
-section{margin-top:22px}
+section{margin-top:22px;scroll-margin-top:56px}
+[hidden]{display:none!important}
 h2{font-size:17px;margin:0 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
 .news .row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
@@ -46,16 +47,45 @@ footer{margin-top:30px;font-size:13px;color:var(--sub);text-align:center;line-he
 .search{display:flex;gap:6px;margin:4px 0 8px}
 .search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .search button{flex:0 0 auto;font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+.searchbox{position:relative}
+.sug{position:absolute;z-index:20;left:0;right:0;top:100%;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .sug,.hits{list-style:none;margin:0 0 10px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .sug a,.hits a{display:flex;gap:8px;align-items:baseline;padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)}
 .sug li:first-child a,.hits li:first-child a{border-top:0}
 .sug small,.hits small{color:var(--sub);font-size:12.5px}
-.sug .hot,.hits .hot{margin-left:auto;flex:0 0 auto;font-size:12px;color:var(--accent)}
+.sug .pc,.hits .pc{margin-left:auto;flex:0 0 auto;font-size:13.5px;font-weight:600}
+.sug .none{padding:9px 12px;color:var(--sub)}
 a.tk{color:var(--ink)}
 .quote .px{font-size:30px;font-weight:700;line-height:1.2}
 .quote .chg{font-size:16px;margin-left:8px}
 .quote .meta{margin-top:4px}
-.links{display:flex;flex-wrap:wrap;gap:8px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .links a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 .res.pending{background:var(--chip);color:var(--accent)}
 .from{font-size:12.5px;color:var(--sub);margin-top:4px}
+.lead{margin:6px 0 0;color:var(--sub);font-size:15px}
+.hint{color:var(--sub);font-size:14px;margin:0 2px 10px}
+.mk .note{font-size:11.5px;color:var(--sub)}
+.cats{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:0 0 auto;font:inherit;font-size:13px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.cat{margin-left:auto;font-size:12px}
+button.more,a.more{display:block;width:100%;font:inherit;font-size:14px;text-align:center;padding:9px;margin-bottom:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--accent);cursor:pointer}
+summary{cursor:pointer}
+details.news>summary{list-style:none}
+details.news>summary::-webkit-details-marker{display:none}
+details.news h3{margin-bottom:0}
+details.news h3::after{content:" ＋";color:var(--accent);font-weight:400}
+details.news[open] h3::after{content:" －"}
+.insti{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 14px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:24px;font-size:14px}
+.split{height:8px;border-radius:4px;overflow:hidden;display:flex;margin:6px 0;background:var(--flat)}
+.split i{display:block}.split .u{background:var(--up)}.split .d{background:var(--down)}
+.between{display:flex;justify-content:space-between;gap:10px}
+.sectors{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+.sectors .between{padding:3px 0;border-bottom:1px solid var(--line);font-size:14px}
+.fold{padding:0;overflow:hidden}.fold>summary{padding:10px 14px;font-weight:600}
+.fold .hits{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+@media (min-width:900px){.wrap{max-width:860px}}
+.breadth{font-size:14.5px}.breadth+.breadth{margin-top:10px}

@@ -8,7 +8,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
 sys.path.insert(0, str(HERE))
 
-from build_site import DISCLAIMER, build_site, render_report  # noqa: E402
+from build_site import DISCLAIMER, build_site, hit_rate, public_events, render_report  # noqa: E402
+from facts_html import render_facts  # noqa: E402
 from test_report_schema import news_item, valid_report  # noqa: E402
 
 
@@ -63,6 +64,49 @@ class RenderReportTest(unittest.TestCase):
         self.assertNotIn("white-space:nowrap", out)
 
 
+    def test_headline_drops_edition_and_splits(self):
+        r = valid_report()
+        r["headline"] = "盤後版：台股重挫；今晚看 PCE"
+        out = render_report(r, "archive/index.html")
+        self.assertIn("<h1>台股重挫</h1>", out)
+        self.assertIn('<p class="lead">今晚看 PCE</p>', out)
+        r["headline"] = "週一盤前版：台股有望續攻"
+        self.assertIn("<h1>台股有望續攻</h1>", render_report(r, "archive/index.html"))
+
+    def test_market_hides_missing_values_and_moves_note(self):
+        r = valid_report()
+        r["market"] = [{"name": "櫃買指數（點數未查到）", "value": "未取得", "change_pct": -4.6},
+                       {"name": "加權指數（12/23 收）", "value": "37,271.13", "change_pct": -3.61}]
+        out = render_report(r, "archive/index.html")
+        self.assertNotIn("未取得", out)
+        self.assertIn('<div class="n">加權指數</div>', out)
+        self.assertIn('<div class="note">12/23 收</div>', out)
+
+    def test_calendar_drops_bookkeeping(self):
+        items = [{"date": "2026-12-24", "event": "美股提前收盤；2449（12/17）1w 預判到期"},
+                 {"date": "2026-12-28", "event": "2308（2026-12-21-pm）1w 預判到期"}]
+        self.assertEqual(public_events(items), [{"date": "2026-12-24", "event": "美股提前收盤"}])
+
+    def test_category_chips(self):
+        r = valid_report()
+        self.assertNotIn('class="cats"', render_report(r, "archive/index.html"))
+        r["news"][0]["category"], r["news"][1]["category"] = "金融", "科技"
+        out = render_report(r, "archive/index.html")
+        self.assertIn('data-cat="金融">金融 1</button>', out)
+        self.assertIn('<article class="card news" data-cat="科技">', out)
+
+    def test_hit_rate(self):
+        self.assertEqual(hit_rate([{"status": "pending"}]), "")
+        rows = [{"status": s} for s in ("correct", "correct", "correct", "wrong", "unclear")]
+        self.assertIn("看對 3 次、看錯 1 次（命中率 75%）", hit_rate(rows))
+
+    def test_facts_escape_names_and_survive_missing_parts(self):
+        self.assertEqual(render_facts({}), "")
+        out = render_facts({"movers": {"date": "2026-12-23", "up": [{"c": "1111", "n": "<b>x", "i": "", "p": 1, "pct": 9.9}]}})
+        self.assertIn("&lt;b&gt;x", out)
+        self.assertIn("強勢股（12/23）", out)
+
+
 def write_report(d: Path, report: dict):
     (d / f"{report['id']}.json").write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
 
@@ -96,6 +140,9 @@ class BuildSiteTest(unittest.TestCase):
         listing = (self.out / "archive" / "index.html").read_text(encoding="utf-8")
         self.assertLess(listing.index("2026-12-08-pm"), listing.index("2026-12-08-am"))
         self.assertTrue((self.out / ".nojekyll").exists())
+        older = (self.out / "archive" / "2026-12-08-am.html").read_text(encoding="utf-8")
+        self.assertIn('href="../archive/2026-12-08-pm.html">12/08 盤後版 →', older)
+        self.assertIn('class="search"', listing)
 
     def test_build_raises_on_invalid_report(self):
         write_report(self.reports, valid_report())

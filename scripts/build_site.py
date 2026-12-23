@@ -3,16 +3,19 @@
 Usage: python scripts/build_site.py [reports_dir] [out_dir]
 """
 import json
+import re
 import sys
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
-from report_schema import validate_report
+from report_schema import CATEGORIES, validate_report
 
 ROOT = Path(__file__).resolve().parent.parent
 CSS = (Path(__file__).resolve().parent / "style.css").read_text(encoding="utf-8")
+SEARCH_JS = (Path(__file__).resolve().parent / "search.js").read_text(encoding="utf-8")
 TAIPEI = timezone(timedelta(hours=8))
 SITE_TITLE = "每日市場簡報"
 DISCLAIMER = "本報告由 AI 自動整理，僅供參考，不構成投資建議。"
@@ -49,11 +52,39 @@ def _page(title: str, body: str) -> str:
 
 
 def search_form(action: str, value: str = "") -> str:
-    """A GET form that sends field q to the stock page; stock.html upgrades it with live suggestions."""
-    return (f'<form class="search" action="{e(action)}" method="get" role="search">'
-            f'<input id="q" name="q" type="search" value="{e(value)}" placeholder="搜尋代號或名稱，例如 2330、台積" '
+    """A GET form that sends field q to the stock page; search_script() adds live suggestions to it."""
+    return (f'<div class="searchbox"><form class="search" action="{e(action)}" method="get" role="search">'
+            f'<input id="q" name="q" type="search" value="{e(value)}" placeholder="搜尋個股或產業" '
             'autocomplete="off" enterkeyhint="search" aria-label="搜尋個股">'
-            '<button type="submit">搜尋</button></form>')
+            '<button type="submit">搜尋</button></form><ul class="sug" hidden></ul></div>')
+
+
+def search_script(base: str) -> str:
+    return f"<script>var BASE = {json.dumps(base)};\n{SEARCH_JS}</script>"
+
+
+# Tapping a chip shows only that category's cards.
+FILTER_JS = """<script>
+(function () {
+  var bar = document.querySelector(".cats");
+  if (!bar) return;
+  bar.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("button");
+    if (!btn) return;
+    bar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+    document.querySelectorAll("article.news").forEach(function (a) {
+      a.hidden = !!btn.dataset.cat && a.dataset.cat !== btn.dataset.cat;
+    });
+  });
+})();
+</script>"""
+
+
+def split_headline(report: dict) -> tuple:
+    """(main point, the rest) without the edition name, which the page already shows as a badge."""
+    text = re.sub(r"^\s*(盤[前後]|[^：:，；]{0,6}版)\s*[：:]\s*", "", report["headline"]).strip() or report["headline"]
+    first, _, rest = text.partition("；")
+    return first, rest
 
 
 def _change_class(pct) -> str:
@@ -81,15 +112,21 @@ def _news_section(news, base: str = "") -> str:
         return '<div class="card empty">本期無重大新聞</div>'
     ordered = sorted(news, key=lambda n: (-n["importance"], -_tpe(n["time"]).timestamp()))
     cards = []
+    count = Counter(n["category"] for n in news if n.get("category"))
+    if len(count) > 1:
+        buttons = "".join(f'<button type="button" aria-pressed="false" data-cat="{e(c)}">{e(c)} {count[c]}</button>'
+                          for c in CATEGORIES if count[c])
+        cards.append(f'<div class="cats"><button type="button" aria-pressed="true" data-cat="">全部 {len(news)}</button>{buttons}</div>')
     for n in ordered:
         stars = "★" * n["importance"] + "☆" * (5 - n["importance"])
         cards.append(
-            '<article class="card news">'
+            f'<article class="card news" data-cat="{e(n.get("category", ""))}">'
             f'<div class="row1"><span class="badge {e(n["impact"])}">{IMPACT_LABEL[n["impact"]]}</span>'
             f'<span>{e(_fmt_news_time(n["time"]))}</span>'
-            f'<span class="stars" title="重要度 {n["importance"]}/5">{stars}</span></div>'
-            f'<h3>{e(n["title"])}</h3>'
-            f'<p class="why"><b>為什麼重要：</b>{e(n["why"])}</p>'
+            f'<span class="stars" title="重要度 {n["importance"]}/5">{stars}</span>'
+            + (f'<span class="cat">{e(n["category"])}</span>' if n.get("category") else "") + "</div>"
+            + f'<h3>{e(n["title"])}</h3>'
+            + f'<p class="why"><b>為什麼重要：</b>{e(n["why"])}</p>'
             f'{_tickers(n.get("tickers"), base)}'
             f'<div class="src">來源：<a href="{e(n["url"])}" target="_blank" rel="noopener">{e(n["source"])} ↗</a></div>'
             "</article>"
@@ -100,13 +137,17 @@ def _news_section(news, base: str = "") -> str:
 def _market_section(items) -> str:
     cells = []
     for m in items:
+        if not re.search(r"\d", m["value"]):  # "未取得" and the like tell the reader nothing
+            continue
+        name, note = re.match(r"^(.+?)(?:（(.*)）)?$", m["name"], re.S).groups()
         pct = m.get("change_pct")
         chg = ""
         if isinstance(pct, (int, float)):
             sign = "+" if pct > 0 else ""
             chg = f'<div class="chg {_change_class(pct)}">{sign}{pct:.2f}%</div>'
-        cells.append(f'<div class="mk"><div class="n">{e(m["name"])}</div>'
-                     f'<div class="v">{e(m["value"])}</div>{chg}</div>')
+        cells.append(f'<div class="mk"><div class="n">{e(name)}</div>'
+                     f'<div class="v">{e(m["value"])}</div>{chg}'
+                     + (f'<div class="note">{e(note)}</div>' if note else "") + "</div>")
     return f'<div class="grid">{"".join(cells)}</div>'
 
 
@@ -121,7 +162,16 @@ def _themes_section(items) -> str:
     return "\n".join(f'<div class="card"><b>{e(t["title"])}</b><div>{e(t["body"])}</div></div>' for t in items)
 
 
-def _outlook_section(outlook, predictions) -> str:
+def hit_rate(predictions: list) -> str:
+    """"看對 32 次、看錯 10 次" over every settled prediction, or "" before the first one."""
+    count = Counter(p.get("status") for p in predictions)
+    ok, bad = count["correct"], count["wrong"]
+    if not ok + bad:
+        return ""
+    return f"到目前為止看對 {ok} 次、看錯 {bad} 次（命中率 {round(ok * 100 / (ok + bad))}%）"
+
+
+def _outlook_section(outlook, predictions, record: str = "") -> str:
     parts = []
     if outlook:
         parts.append('<div class="card"><ul class="plain">' + "".join(f"<li>{e(x)}</li>" for x in outlook) + "</ul></div>")
@@ -130,7 +180,8 @@ def _outlook_section(outlook, predictions) -> str:
             f'<li><b>{e(p["target"])}</b> {DIRECTION_LABEL.get(p.get("direction"), "")}'
             f'（{HORIZON_LABEL.get(p.get("horizon"), "")}）：{e(p["reason"])}</li>' for p in predictions
         )
-        parts.append(f'<div class="card"><b>可驗證預判</b><ul class="plain">{rows}</ul></div>')
+        parts.append(f'<div class="card"><b>可驗證預判</b><ul class="plain">{rows}</ul>'
+                     + (f'<div class="from">{e(record)}</div>' if record else "") + "</div>")
     return "\n".join(parts)
 
 
@@ -140,6 +191,16 @@ def _review_section(items) -> str:
         f'<b>{e(r["target"])}</b> {DIRECTION_LABEL.get(r.get("direction"), "")}：{e(r["note"])}</li>' for r in items
     )
     return f'<div class="card"><ul class="plain" style="list-style:none;padding-left:0">{rows}</ul></div>'
+
+
+def public_events(items) -> list:
+    """Calendar entries without the agent's own bookkeeping ("2449（12/17）1w 預判到期")."""
+    out = []
+    for c in items or []:
+        event = "；".join(x.strip() for x in c["event"].split("；") if x.strip() and not re.search(r"預判.{0,6}到期", x))
+        if event:
+            out.append({"date": c["date"], "event": event})
+    return out
 
 
 def _calendar_section(items) -> str:
@@ -152,36 +213,53 @@ def _footer(archive_href: str, home_href: str) -> str:
             f"<br>{e(DISCLAIMER)}</footer>")
 
 
-def render_report(report: dict, archive_href: str, home_href: str = "index.html") -> str:
+def _pager(base: str, older, newer) -> str:
+    def link(r, text):
+        if not r:
+            return "<span></span>"
+        label = f'{r["date"][5:].replace("-", "/")} {EDITION_LABEL.get(r["edition"], "")}'
+        return f'<a href="{e(base)}archive/{e(r["id"])}.html">{e(text.format(label))}</a>'
+    if not older and not newer:
+        return ""
+    return f'<nav class="pager" aria-label="其他期">{link(older, "← {}")}{link(newer, "{} →")}</nav>'
+
+
+def render_report(report: dict, archive_href: str, home_href: str = "index.html", older=None, newer=None,
+                  facts_html: str = "", record: str = "") -> str:
+    """older/newer: neighbouring reports; facts_html: the 盤面總覽 section (home page only)."""
     edition = EDITION_LABEL.get(report["edition"], report["edition"])
     updated = _tpe(report["generated_at"]).strftime("%Y/%m/%d %H:%M")
     base = home_href[: -len("index.html")] if home_href.endswith("index.html") else ""
     sections = [("news", "最新重點新聞", _news_section(report.get("news", []), base))]
+    if facts_html:
+        sections.append(("facts", "台股盤面總覽", facts_html))
     optional = [
         ("market", "市場數字", report.get("market"), _market_section),
         ("stocks", "重點個股", report.get("stocks"), lambda items: _stocks_section(items, base)),
         ("themes", "產業與主題", report.get("themes"), _themes_section),
         ("review", "上期預判檢討", report.get("review"), _review_section),
-        ("calendar", "近期行事曆", report.get("calendar"), _calendar_section),
+        ("calendar", "近期行事曆", public_events(report.get("calendar")), _calendar_section),
     ]
     for key, title, items, fn in optional[:3]:
         if items:
             sections.append((key, title, fn(items)))
     if report.get("outlook") or report.get("predictions"):
-        sections.append(("outlook", "今日觀察與預判", _outlook_section(report.get("outlook"), report.get("predictions"))))
+        sections.append(("outlook", "今日觀察與預判", _outlook_section(report.get("outlook"), report.get("predictions"), record)))
     for key, title, items, fn in optional[3:]:
         if items:
             sections.append((key, title, fn(items)))
 
     toc = "".join(f'<a href="#{k}">{t}</a>' for k, t, _ in sections)
+    main_point, rest = split_headline(report)
+    pager = _pager(base, older, newer)
     body = (
         f'<header class="top"><div class="brand">{e(SITE_TITLE)}</div>'
         f'<div class="meta"><span class="edition">{e(edition)}</span>{e(report["date"])} · 更新 {e(updated)}</div>'
-        f'<h1>{e(report["headline"])}</h1></header>\n'
-        f'{search_form(base + "stock.html")}\n'
+        f'<h1>{e(main_point)}</h1>' + (f'<p class="lead">{e(rest)}</p>' if rest else "") + "</header>\n"
+        + f'{search_form(base + "stock.html")}\n'
         f'<nav class="toc">{toc}</nav>\n'
         + "\n".join(f'<section id="{k}"><h2>{t}</h2>\n{html}\n</section>' for k, t, html in sections)
-        + "\n" + _footer(archive_href, home_href)
+        + "\n" + pager + _footer(archive_href, home_href) + "\n" + search_script(base) + "\n" + FILTER_JS
     )
     return _page(f"{report['date']} {edition}｜{SITE_TITLE}", body)
 
@@ -189,11 +267,12 @@ def render_report(report: dict, archive_href: str, home_href: str = "index.html"
 def render_archive(reports: list) -> str:
     items = "".join(
         f'<a class="card item" href="{e(r["id"])}.html"><div class="meta">'
-        f'<span class="edition">{EDITION_LABEL.get(r["edition"], "")}</span>{e(r["id"])}</div>'
-        f'<div class="h">{e(r["headline"])}</div></a>' for r in reports
+        f'<span class="edition">{EDITION_LABEL.get(r["edition"], "")}</span>{e(r["date"])}</div>'
+        f'<div class="h">{e(split_headline(r)[0])}</div></a>' for r in reports
     )
     body = (f'<header class="top"><div class="brand">{e(SITE_TITLE)}</div><h1>歷史報告</h1></header>'
-            f'<div class="list">{items}</div>' + _footer("index.html", "../index.html"))
+            f'{search_form("../stock.html")}'
+            f'<div class="list">{items}</div>' + _footer("index.html", "../index.html") + "\n" + search_script("../"))
     return _page(f"歷史報告｜{SITE_TITLE}", body)
 
 
@@ -209,7 +288,7 @@ def _load_predictions(path: Path) -> list:
     return [r for r in rows if isinstance(r, dict) and r.get("target")]
 
 
-def _load_market(path: Path):
+def _load_json(path: Path):
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError):
@@ -222,12 +301,13 @@ def build_site(reports_dir: Path, out_dir: Path, predictions_path: Path = None) 
 
     predictions_path defaults to <reports_dir>/../knowledge/predictions.jsonl.
     """
-    from stock_pages import build_stock_data  # imported here: stock_pages imports this module
+    from facts_html import render_facts  # imported here: both modules import this one
+    from stock_pages import build_stock_data
 
     reports_dir, out_dir = Path(reports_dir), Path(out_dir)
     if predictions_path is None:
         predictions_path = reports_dir.parent / "knowledge" / "predictions.jsonl"
-    reports, problems = [], []
+    reports, problems, notes = [], [], {}
     for path in sorted(reports_dir.glob("*.json")):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -238,10 +318,9 @@ def build_site(reports_dir: Path, out_dir: Path, predictions_path: Path = None) 
         if isinstance(data, dict) and data.get("id") is not None and path.name != f"{data['id']}.json":
             errors.append(f"file name must be <id>.json ({data['id']}.json)")
         problems.extend(f"{path.name}: {err}" for err in errors)
-        for w in warnings:
-            print(f"warning: {path.name}: {w}", file=sys.stderr)
         if not errors:
             reports.append(data)
+            notes[data["id"]] = warnings
     ordered = sorted(reports, key=lambda r: _tpe(r["generated_at"]))
     for prev, cur in zip(ordered, ordered[1:]):
         if _tpe(cur["window_start"]) < _tpe(prev["generated_at"]):
@@ -255,14 +334,22 @@ def build_site(reports_dir: Path, out_dir: Path, predictions_path: Path = None) 
     reports.sort(key=lambda r: _tpe(r["generated_at"]), reverse=True)
     archive = out_dir / "archive"
     archive.mkdir(parents=True, exist_ok=True)
-    for r in reports:
+    for w in notes[reports[0]["id"]]:  # older editions can no longer be changed
+        print(f"warning: {reports[0]['id']}.json: {w}", file=sys.stderr)
+    predictions = _load_predictions(Path(predictions_path))
+    market = _load_json(out_dir / "data" / "market.json")
+    facts = _load_json(out_dir / "data" / "facts.json") or {}
+    record = hit_rate(predictions)
+    for newer, r, older in zip([None] + reports, reports, reports[1:] + [None]):
         (archive / f"{r['id']}.html").write_text(
-            render_report(r, "index.html", home_href="../index.html"), encoding="utf-8")
+            render_report(r, "index.html", home_href="../index.html", older=older, newer=newer), encoding="utf-8")
     (archive / "index.html").write_text(render_archive(reports), encoding="utf-8")
-    (out_dir / "index.html").write_text(render_report(reports[0], "archive/index.html"), encoding="utf-8")
+    (out_dir / "index.html").write_text(render_report(
+        reports[0], "archive/index.html", older=reports[1] if len(reports) > 1 else None,
+        facts_html=render_facts(facts), record=record), encoding="utf-8")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
-    build_stock_data(reports, _load_predictions(Path(predictions_path)),
-                     _load_market(out_dir / "data" / "market.json"), out_dir)
+    days = list(((market or {}).get("dates") or {}).values()) + [(facts.get("index") or {}).get("date")]
+    build_stock_data(reports, predictions, market, out_dir, max((d for d in days if d), default=""))
     return [r["id"] for r in reports]
 
 

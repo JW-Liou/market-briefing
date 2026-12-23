@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-from report_schema import validate_report  # noqa: E402
+from report_schema import CATEGORIES, validate_report  # noqa: E402
 
 
 def news_item(i=0, time="2026-12-08T06:10:00+08:00", importance=4):
@@ -19,6 +19,12 @@ def news_item(i=0, time="2026-12-08T06:10:00+08:00", importance=4):
         "tickers": [{"code": "2330", "name": "台積電", "market": "TW"}],
         "why": "AI 需求強勁",
     }
+
+
+def varied_news(n):
+    """n items that pass the variety checks: categories rotate and no stock repeats."""
+    return [dict(news_item(i), category=CATEGORIES[i % len(CATEGORIES)],
+                 tickers=[{"code": str(1000 + i), "name": "股", "market": "TW"}]) for i in range(n)]
 
 
 def valid_report(n_news=16):
@@ -42,7 +48,7 @@ def valid_report(n_news=16):
 
 class ValidateReportTest(unittest.TestCase):
     def test_valid_report_has_no_errors(self):
-        errors, warnings = validate_report(valid_report())
+        errors, warnings = validate_report(dict(valid_report(), news=varied_news(16)))
         self.assertEqual(errors, [])
         self.assertEqual(warnings, [])
 
@@ -74,9 +80,9 @@ class ValidateReportTest(unittest.TestCase):
         self.assertTrue(any(e.startswith("id") for e in errors), errors)
 
     def test_news_count_warning(self):
-        errors, warnings = validate_report(valid_report(n_news=3))
+        errors, warnings = validate_report(dict(valid_report(), news=varied_news(3)))
         self.assertEqual(errors, [])
-        self.assertEqual(len(warnings), 1)
+        self.assertTrue(any("3 items, expected" in w for w in warnings), warnings)
 
     def test_rejects_missing_top_level_key(self):
         r = valid_report()
@@ -116,6 +122,21 @@ class ValidateReportTest(unittest.TestCase):
         r["market"][0]["value"] = 23456
         errors, _ = validate_report(r)
         self.assertTrue(any("market[0].value" in e for e in errors), errors)
+
+    def test_bad_category_is_an_error(self):
+        r = valid_report()
+        r["news"][0]["category"] = "八卦"
+        self.assertTrue(any("category" in x for x in validate_report(r)[0]))
+
+    def test_variety_warnings(self):
+        r = dict(valid_report(), news=varied_news(15))
+        self.assertEqual(validate_report(r), ([], []))
+        for n in r["news"]:
+            n["category"] = "科技"
+            n["tickers"] = [{"code": "2330", "name": "台積電", "market": "TW"}]
+        text = " ".join(validate_report(r)[1])
+        self.assertIn("only 1 categories", text)
+        self.assertIn("2330 is in 15 of 15", text)
 
 
 if __name__ == "__main__":

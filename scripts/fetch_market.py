@@ -3,6 +3,7 @@
 Usage: python scripts/fetch_market.py
 On failure the previous market.json is kept and the script exits 1 with 行情未更新.
 """
+import http.client
 import json
 import re
 import sys
@@ -22,7 +23,9 @@ TPEX_URL = "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes
 WALK_BACK_PAUSE = 3  # seconds between MI_INDEX requests
 _sleep = time.sleep  # replaced in tests
 
-KEEP_SECTIONS ={"股票", "ETF", "臺灣存託憑證"}
+KEEP_SECTIONS = ("股票", "創新板", "ETF", "臺灣存託憑證")  # the TDR heading ends in "(TDR)"
+MIN_DIRECTORY = 500  # per market; a shorter list is a cut-off download
+DIRECTORY_DAYS = 7  # the list hardly changes, so the 10 MB download runs once a week
 CODE_RE = re.compile(r"^([1-9]\d{3}|00\d{2,4}[A-Z]?)$")
 TAG_RE = re.compile(r"<[^>]+>")
 ROW_RE = re.compile(r"<tr>(.*?)</tr>", re.S)
@@ -56,13 +59,13 @@ def parse_isin(html: str, market: str) -> list:
         if "colspan" in row and len(cells) == 1:
             section = cells[0]
             continue
-        if section not in KEEP_SECTIONS or len(cells) < 5:
+        if section is None or not section.startswith(KEEP_SECTIONS) or len(cells) < 5:
             continue
         code, _, name = cells[0].partition("　")
         code, name = code.strip(), name.strip()
         if not CODE_RE.match(code):
             continue
-        industry = cells[4] or ("ETF" if section == "ETF" else section if section != "股票" else "")
+        industry = cells[4] or ("ETF" if section == "ETF" else "存託憑證" if section.startswith("臺灣存託憑證") else "")
         out.append({"c": code, "n": name, "m": market, "i": industry, "d": cells[2]})
     return out
 
@@ -139,10 +142,21 @@ def merge(directory: list, quotes_by_market: dict, dates: dict) -> dict:
     }
 
 
-def _get(url: str) -> bytes:
+def _get_once(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 market-briefing"})
-    with urllib.request.urlopen(req, timeout=90) as resp:
+    with urllib.request.urlopen(req, timeout=40) as resp:
         return resp.read()
+
+
+def _get(url: str, tries: int = 3) -> bytes:
+    """The ISIN list is 10 MB and often arrives cut off, so retry network errors."""
+    for left in range(tries - 1, -1, -1):
+        try:
+            return _get_once(url)
+        except (OSError, http.client.HTTPException):
+            if not left:
+                raise
+            _sleep(WALK_BACK_PAUSE)
 
 
 def _json(raw: bytes, source: str):
@@ -152,35 +166,76 @@ def _json(raw: bytes, source: str):
         raise RuntimeError(f"{source} 回應不是 JSON（可能被限流）：{raw[:80]!r}") from None
 
 
-def fetch_all(out_path: Path, today: date) -> int:
+def _load_old(path: Path) -> dict:
     try:
-        directory = []
-        for mode, market in ((2, "上市"), (4, "上櫃")):
-            html = _get(ISIN_URL.format(mode=mode)).decode("cp950", errors="replace")
-            directory += parse_isin(html, market)
-        twse_day, twse, asked = None, {}, 0
-        for back in range(10):  # walk back over holidays to the latest trading day
-            d = today - timedelta(days=back)
-            if d.weekday() >= 5:  # never a trading day: don't spend a request on it
-                continue
-            if asked:
-                _sleep(WALK_BACK_PAUSE)  # TWSE blocks clients that fire requests back to back
-            asked += 1
-            twse_day, twse = parse_twse_quotes(_json(_get(TWSE_URL.format(ymd=d.strftime("%Y%m%d"))), "TWSE"))
-            if twse:
-                break
-        tpex_day, tpex = parse_tpex_quotes(_json(_get(TPEX_URL), "TPEx"))
-        if len(directory) < 1000 or not twse or not tpex:
-            raise RuntimeError(f"資料不完整：名錄 {len(directory)} 筆、上市行情 {len(twse)} 筆、上櫃行情 {len(tpex)} 筆")
-    except Exception as exc:  # network, parse or completeness failure: keep the old file
-        print(f"行情未更新：{exc}", file=sys.stderr)
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _directory(mode: int, market: str, old_rows: list, fetched, today: date) -> tuple:
+    """(rows, ISO date they were downloaded). A cut-off or failed download falls back to the previous list."""
+    known = [{k: s.get(k, "") for k in ("c", "n", "m", "i", "d")} for s in old_rows if s.get("m") == market]
+    if fetched and len(known) >= MIN_DIRECTORY and (today - date.fromisoformat(fetched)).days < DIRECTORY_DAYS:
+        return known, fetched
+    try:
+        rows = parse_isin(_get(ISIN_URL.format(mode=mode)).decode("cp950", errors="replace"), market)
+        if len(rows) >= MIN_DIRECTORY:
+            return rows, today.isoformat()
+        problem = f"只有 {len(rows)} 筆"
+    except Exception as exc:
+        problem = repr(exc)
+    print(f"{market}名錄沿用舊資料（{problem}）", file=sys.stderr)
+    return known, fetched
+
+
+def _twse_quotes(today: date):
+    asked = 0
+    for back in range(10):  # walk back over holidays to the latest trading day
+        d = today - timedelta(days=back)
+        if d.weekday() >= 5:  # never a trading day: don't spend a request on it
+            continue
+        if asked:
+            _sleep(WALK_BACK_PAUSE)  # TWSE blocks clients that fire requests back to back
+        asked += 1
+        day, quotes = parse_twse_quotes(_json(_get(TWSE_URL.format(ymd=d.strftime("%Y%m%d"))), "TWSE"))
+        if quotes:
+            return day, quotes
+    return None, {}
+
+
+def fetch_all(out_path: Path, today: date) -> int:
+    """Each market is fetched on its own; one that fails keeps its previous quotes and data date."""
+    old = _load_old(out_path)
+    old_rows = [s for s in old.get("stocks", []) if isinstance(s, dict) and "c" in s]
+    directory, listed_on = [], {}
+    for mode, market in ((2, "上市"), (4, "上櫃")):
+        rows, listed_on[market] = _directory(mode, market, old_rows, (old.get("directory") or {}).get(market), today)
+        directory += rows
+    quotes, dates, fresh = {}, {}, 0
+    sources = {"上市": lambda: _twse_quotes(today),
+               "上櫃": lambda: parse_tpex_quotes(_json(_get(TPEX_URL), "TPEx"))}
+    for market, fetch in sources.items():
+        try:
+            day, rows = fetch()
+            if not rows:
+                raise RuntimeError("沒有行情資料")
+            fresh += 1
+        except Exception as exc:  # network, parse or empty reply
+            day = (old.get("dates") or {}).get(market)
+            rows = {s["c"]: {k: s.get(k) for k in ("n", "p", "ch", "v")} for s in old_rows if s.get("m") == market}
+            print(f"{market}行情未更新，沿用 {day}：{exc}", file=sys.stderr)
+        quotes[market], dates[market] = rows, day
+    if not fresh or not all(quotes.values()):
+        print("行情未更新", file=sys.stderr)
         return 1
-    data = merge(directory, {"上市": twse, "上櫃": tpex}, {"上市": twse_day, "上櫃": tpex_day})
+    data = dict(merge(directory, quotes, dates), directory=listed_on)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = out_path.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     tmp.replace(out_path)
-    print(f"行情已更新：{len(data['stocks'])} 檔；上市 {twse_day}、上櫃 {tpex_day}")
+    print(f"行情已更新：{len(data['stocks'])} 檔；上市 {dates['上市']}、上櫃 {dates['上櫃']}")
     return 0
 
 

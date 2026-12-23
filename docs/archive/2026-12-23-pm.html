@@ -24,7 +24,8 @@ h1{font-size:22px;line-height:1.4;margin:8px 0 0}
 nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 -2px 4px;scrollbar-width:none}
 nav.toc::-webkit-scrollbar{display:none}
 nav.toc a{flex:0 0 auto;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}
-section{margin-top:22px}
+section{margin-top:22px;scroll-margin-top:56px}
+[hidden]{display:none!important}
 h2{font-size:17px;margin:0 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
 .news .row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
@@ -56,38 +57,67 @@ footer{margin-top:30px;font-size:13px;color:var(--sub);text-align:center;line-he
 .search{display:flex;gap:6px;margin:4px 0 8px}
 .search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .search button{flex:0 0 auto;font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+.searchbox{position:relative}
+.sug{position:absolute;z-index:20;left:0;right:0;top:100%;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .sug,.hits{list-style:none;margin:0 0 10px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .sug a,.hits a{display:flex;gap:8px;align-items:baseline;padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)}
 .sug li:first-child a,.hits li:first-child a{border-top:0}
 .sug small,.hits small{color:var(--sub);font-size:12.5px}
-.sug .hot,.hits .hot{margin-left:auto;flex:0 0 auto;font-size:12px;color:var(--accent)}
+.sug .pc,.hits .pc{margin-left:auto;flex:0 0 auto;font-size:13.5px;font-weight:600}
+.sug .none{padding:9px 12px;color:var(--sub)}
 a.tk{color:var(--ink)}
 .quote .px{font-size:30px;font-weight:700;line-height:1.2}
 .quote .chg{font-size:16px;margin-left:8px}
 .quote .meta{margin-top:4px}
-.links{display:flex;flex-wrap:wrap;gap:8px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .links a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 .res.pending{background:var(--chip);color:var(--accent)}
 .from{font-size:12.5px;color:var(--sub);margin-top:4px}
+.lead{margin:6px 0 0;color:var(--sub);font-size:15px}
+.hint{color:var(--sub);font-size:14px;margin:0 2px 10px}
+.mk .note{font-size:11.5px;color:var(--sub)}
+.cats{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:0 0 auto;font:inherit;font-size:13px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.cat{margin-left:auto;font-size:12px}
+button.more,a.more{display:block;width:100%;font:inherit;font-size:14px;text-align:center;padding:9px;margin-bottom:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--accent);cursor:pointer}
+summary{cursor:pointer}
+details.news>summary{list-style:none}
+details.news>summary::-webkit-details-marker{display:none}
+details.news h3{margin-bottom:0}
+details.news h3::after{content:" ＋";color:var(--accent);font-weight:400}
+details.news[open] h3::after{content:" －"}
+.insti{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 14px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:24px;font-size:14px}
+.split{height:8px;border-radius:4px;overflow:hidden;display:flex;margin:6px 0;background:var(--flat)}
+.split i{display:block}.split .u{background:var(--up)}.split .d{background:var(--down)}
+.between{display:flex;justify-content:space-between;gap:10px}
+.sectors{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+.sectors .between{padding:3px 0;border-bottom:1px solid var(--line);font-size:14px}
+.fold{padding:0;overflow:hidden}.fold>summary{padding:10px 14px;font-weight:600}
+.fold .hits{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+@media (min-width:900px){.wrap{max-width:860px}}
+.breadth{font-size:14.5px}.breadth+.breadth{margin-top:10px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand">每日市場簡報</div><div class="meta"><span class="edition">盤後版</span>2026-12-23 · 更新 2026/12/23 15:20</div><h1>盤後版：晶片出口管制加輝達降評，台股重挫 1,396 點收 37,271、台積電 -3.73% 收 2,065，高價股與載板全面重挫；今晚 PCE 與川普簽署與否是下一個焦點</h1></header>
-<form class="search" action="../stock.html" method="get" role="search"><input id="q" name="q" type="search" value="" placeholder="搜尋代號或名稱，例如 2330、台積" autocomplete="off" enterkeyhint="search" aria-label="搜尋個股"><button type="submit">搜尋</button></form>
+<header class="top"><div class="brand">每日市場簡報</div><div class="meta"><span class="edition">盤後版</span>2026-12-23 · 更新 2026/12/23 15:20</div><h1>晶片出口管制加輝達降評，台股重挫 1,396 點收 37,271、台積電 -3.73% 收 2,065，高價股與載板全面重挫</h1><p class="lead">今晚 PCE 與川普簽署與否是下一個焦點</p></header>
+<div class="searchbox"><form class="search" action="../stock.html" method="get" role="search"><input id="q" name="q" type="search" value="" placeholder="搜尋個股或產業" autocomplete="off" enterkeyhint="search" aria-label="搜尋個股"><button type="submit">搜尋</button></form><ul class="sug" hidden></ul></div>
 <nav class="toc"><a href="#news">最新重點新聞</a><a href="#market">市場數字</a><a href="#stocks">重點個股</a><a href="#themes">產業與主題</a><a href="#outlook">今日觀察與預判</a><a href="#review">上期預判檢討</a><a href="#calendar">近期行事曆</a></nav>
 <section id="news"><h2>最新重點新聞</h2>
-<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/23 14:30</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>高價電子股倒一片 台股重挫 1396 點失守 38000 點</h3><p class="why"><b>為什麼重要：</b>2330 台積電收 2,065 元（-80、-3.73%）、2454 聯發科 -220 收 3,510、2308 台達電 -6.6% 收 990；3037 欣興跌約 9.2%、2368 金像電跌約 9.1%，南電、景碩鎖跌停，高價股與 PCB 載板族群重災。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a><a class="tk" href="../stock.html?code=2454">2454 聯發科<small>TW</small></a><a class="tk" href="../stock.html?code=2308">2308 台達電<small>TW</small></a><a class="tk" href="../stock.html?code=3037">3037 欣興<small>TW</small></a><a class="tk" href="../stock.html?code=2368">2368 金像電<small>TW</small></a></div><div class="src">來源：<a href="https://money.udn.com/money/story/5612/9957858" target="_blank" rel="noopener">經濟日報 ↗</a></div></article>
-<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/23 13:50</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>台股跌 1396.36 點收 37,271.13，成交 7,081 億元</h3><p class="why"><b>為什麼重要：</b>連兩日合計重挫 2,249 點；美國晶片出口管制升級加輝達遭降評，直接衝擊 AI 供應鏈與大盤。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://www.cna.com.tw/news/afe/202612230151.aspx" target="_blank" rel="noopener">中央社 ↗</a></div></article>
-<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/23 14:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>台股收跌 1396 點殺回 37K 台積電重挫 80 元 深層隱憂曝光</h3><p class="why"><b>為什麼重要：</b>除晶片禁令持續發酵外，分析師點出年底投信結帳賣壓也是壓力來源之一，短線反彈力道可能受限。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://www.chinatimes.com/realtimenews/20261223002810-260410" target="_blank" rel="noopener">中時新聞網 ↗</a></div></article>
-<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/23 14:00</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>輝達遭降評、晶片管制升級 台股重挫 1396 點失守 3 萬 8</h3><p class="why"><b>為什麼重要：</b>標普降評輝達加上出口管制法案待簽，費半前一日 -4.57% 為台股開低主因；評等下調可能推高 AI 投資的融資成本。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://news.ttv.com.tw/news/11512230001500W" target="_blank" rel="noopener">台視新聞 ↗</a></div></article>
-<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/23 09:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>Asia stocks edge higher as Trump casts doubts on sweeping chip curbs</h3><p class="why"><b>為什麼重要：</b>川普對華爾街日報表示法案若生效恐傷害美國晶片產業，但未承諾否決；簽署與否是未來 10 天晶片股的最大變數。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=AMD">AMD 超微<small>US</small></a></div><div class="src">來源：<a href="https://www.investing.com/news/economy-news/asia-stocks-edge-higher-as-trump-casts-doubts-on-sweeping-chip-curbs-5101875" target="_blank" rel="noopener">路透（Investing.com） ↗</a></div></article>
-<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/23 14:40</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>台股收盤／台積電重挫 80 元 資安、網通這 14 檔硬扛</h3><p class="why"><b>為什麼重要：</b>上市櫃僅約 528 檔上漲、1,824 檔下跌，資金流向資安與網通等相對抗跌題材，賣壓已擴散到中小型股。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://inews.setn.com/news/1960125" target="_blank" rel="noopener">三立新聞網 ↗</a></div></article>
-<article class="card news"><div class="row1"><span class="badge bearish">利空</span><span>12/23 14:20</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>台股狂瀉 1,396 點、千金股重災 年底作帳行情還有戲？</h3><p class="why"><b>為什麼重要：</b>信驊鎖跌停 10,620 元，千金股回檔明顯，年底作帳行情在 37,000 點附近面臨考驗。</p><div class="tickers"><a class="tk" href="../stock.html?code=5274">5274 信驊<small>TW</small></a></div><div class="src">來源：<a href="https://money.udn.com/money/story/5607/9957808" target="_blank" rel="noopener">經濟日報 ↗</a></div></article>
-<article class="card news"><div class="row1"><span class="badge neutral">中性</span><span>12/23 10:00</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>Asian shares are mixed after chip stocks sank on Wall Street</h3><p class="why"><b>為什麼重要：</b>Nikkei 約 -0.9%、Kospi 約 +0.9%、恆生約 +2.2%，台股走勢相對最弱，顯示管制法案對台灣 AI 供應鏈的敏感度高。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://www.usnews.com/news/business/articles/2026-12-23/asian-shares-are-mixed-after-chip-stocks-sank-on-wall-street" target="_blank" rel="noopener">美聯社（U.S. News） ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge bearish">利空</span><span>12/23 14:30</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>高價電子股倒一片 台股重挫 1396 點失守 38000 點</h3><p class="why"><b>為什麼重要：</b>2330 台積電收 2,065 元（-80、-3.73%）、2454 聯發科 -220 收 3,510、2308 台達電 -6.6% 收 990；3037 欣興跌約 9.2%、2368 金像電跌約 9.1%，南電、景碩鎖跌停，高價股與 PCB 載板族群重災。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a><a class="tk" href="../stock.html?code=2454">2454 聯發科<small>TW</small></a><a class="tk" href="../stock.html?code=2308">2308 台達電<small>TW</small></a><a class="tk" href="../stock.html?code=3037">3037 欣興<small>TW</small></a><a class="tk" href="../stock.html?code=2368">2368 金像電<small>TW</small></a></div><div class="src">來源：<a href="https://money.udn.com/money/story/5612/9957858" target="_blank" rel="noopener">經濟日報 ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge bearish">利空</span><span>12/23 13:50</span><span class="stars" title="重要度 5/5">★★★★★</span></div><h3>台股跌 1396.36 點收 37,271.13，成交 7,081 億元</h3><p class="why"><b>為什麼重要：</b>連兩日合計重挫 2,249 點；美國晶片出口管制升級加輝達遭降評，直接衝擊 AI 供應鏈與大盤。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://www.cna.com.tw/news/afe/202612230151.aspx" target="_blank" rel="noopener">中央社 ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge bearish">利空</span><span>12/23 14:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>台股收跌 1396 點殺回 37K 台積電重挫 80 元 深層隱憂曝光</h3><p class="why"><b>為什麼重要：</b>除晶片禁令持續發酵外，分析師點出年底投信結帳賣壓也是壓力來源之一，短線反彈力道可能受限。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://www.chinatimes.com/realtimenews/20261223002810-260410" target="_blank" rel="noopener">中時新聞網 ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge bearish">利空</span><span>12/23 14:00</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>輝達遭降評、晶片管制升級 台股重挫 1396 點失守 3 萬 8</h3><p class="why"><b>為什麼重要：</b>標普降評輝達加上出口管制法案待簽，費半前一日 -4.57% 為台股開低主因；評等下調可能推高 AI 投資的融資成本。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://news.ttv.com.tw/news/11512230001500W" target="_blank" rel="noopener">台視新聞 ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge neutral">中性</span><span>12/23 09:30</span><span class="stars" title="重要度 4/5">★★★★☆</span></div><h3>Asia stocks edge higher as Trump casts doubts on sweeping chip curbs</h3><p class="why"><b>為什麼重要：</b>川普對華爾街日報表示法案若生效恐傷害美國晶片產業，但未承諾否決；簽署與否是未來 10 天晶片股的最大變數。</p><div class="tickers"><a class="tk" href="../stock.html?code=NVDA">NVDA 輝達<small>US</small></a><a class="tk" href="../stock.html?code=AMD">AMD 超微<small>US</small></a></div><div class="src">來源：<a href="https://www.investing.com/news/economy-news/asia-stocks-edge-higher-as-trump-casts-doubts-on-sweeping-chip-curbs-5101875" target="_blank" rel="noopener">路透（Investing.com） ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge neutral">中性</span><span>12/23 14:40</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>台股收盤／台積電重挫 80 元 資安、網通這 14 檔硬扛</h3><p class="why"><b>為什麼重要：</b>上市櫃僅約 528 檔上漲、1,824 檔下跌，資金流向資安與網通等相對抗跌題材，賣壓已擴散到中小型股。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://inews.setn.com/news/1960125" target="_blank" rel="noopener">三立新聞網 ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge bearish">利空</span><span>12/23 14:20</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>台股狂瀉 1,396 點、千金股重災 年底作帳行情還有戲？</h3><p class="why"><b>為什麼重要：</b>信驊鎖跌停 10,620 元，千金股回檔明顯，年底作帳行情在 37,000 點附近面臨考驗。</p><div class="tickers"><a class="tk" href="../stock.html?code=5274">5274 信驊<small>TW</small></a></div><div class="src">來源：<a href="https://money.udn.com/money/story/5607/9957808" target="_blank" rel="noopener">經濟日報 ↗</a></div></article>
+<article class="card news" data-cat=""><div class="row1"><span class="badge neutral">中性</span><span>12/23 10:00</span><span class="stars" title="重要度 3/5">★★★☆☆</span></div><h3>Asian shares are mixed after chip stocks sank on Wall Street</h3><p class="why"><b>為什麼重要：</b>Nikkei 約 -0.9%、Kospi 約 +0.9%、恆生約 +2.2%，台股走勢相對最弱，顯示管制法案對台灣 AI 供應鏈的敏感度高。</p><div class="tickers"><a class="tk" href="../stock.html?code=2330">2330 台積電<small>TW</small></a></div><div class="src">來源：<a href="https://www.usnews.com/news/business/articles/2026-12-23/asian-shares-are-mixed-after-chip-stocks-sank-on-wall-street" target="_blank" rel="noopener">美聯社（U.S. News） ↗</a></div></article>
 </section>
 <section id="market"><h2>市場數字</h2>
-<div class="grid"><div class="mk"><div class="n">加權指數（12/23 收）</div><div class="v">37,271.13</div><div class="chg down">-3.61%</div></div><div class="mk"><div class="n">櫃買指數（12/23 收，點數未查到）</div><div class="v">未取得</div><div class="chg down">-4.63%</div></div><div class="mk"><div class="n">S&amp;P 500（12/22 收）</div><div class="v">7,318.07</div><div class="chg down">-0.42%</div></div><div class="mk"><div class="n">Nasdaq（12/22 收）</div><div class="v">24,745.98</div><div class="chg down">-1.08%</div></div><div class="mk"><div class="n">費城半導體（12/22 收）</div><div class="v">9,662.64</div><div class="chg down">-4.57%</div></div><div class="mk"><div class="n">台積電 ADR（12/22 收，美元）</div><div class="v">347.09</div><div class="chg down">-3.06%</div></div><div class="mk"><div class="n">Brent 原油（12/22 結算，美元）</div><div class="v">93.90</div><div class="chg up">+3.63%</div></div></div>
+<div class="grid"><div class="mk"><div class="n">加權指數</div><div class="v">37,271.13</div><div class="chg down">-3.61%</div><div class="note">12/23 收</div></div><div class="mk"><div class="n">S&amp;P 500</div><div class="v">7,318.07</div><div class="chg down">-0.42%</div><div class="note">12/22 收</div></div><div class="mk"><div class="n">Nasdaq</div><div class="v">24,745.98</div><div class="chg down">-1.08%</div><div class="note">12/22 收</div></div><div class="mk"><div class="n">費城半導體</div><div class="v">9,662.64</div><div class="chg down">-4.57%</div><div class="note">12/22 收</div></div><div class="mk"><div class="n">台積電 ADR</div><div class="v">347.09</div><div class="chg down">-3.06%</div><div class="note">12/22 收，美元</div></div><div class="mk"><div class="n">Brent 原油</div><div class="v">93.90</div><div class="chg up">+3.63%</div><div class="note">12/22 結算，美元</div></div></div>
 </section>
 <section id="stocks"><h2>重點個股</h2>
 <div class="card"><b><a href="../stock.html?code=2330">2330 台積電</a></b> <span class="tk">TW</span><div>12/23 收 2,065 元（-80、-3.73%），市值一日蒸發約 2.07 兆元。</div></div>
@@ -109,9 +139,168 @@ a.tk{color:var(--ink)}
 <div class="card"><ul class="plain" style="list-style:none;padding-left:0"><li><span class="res correct">對</span><b>2330</b> 看漲：2026-12-16-pm：12/16 收 2,020 → 12/23 收 2,065，約 +2.2%。</li><li><span class="res wrong">錯</span><b>2330</b> 看漲：2026-12-22-pm：12/23 -3.73%。</li><li><span class="res correct">對</span><b>2330</b> 看跌：2026-12-23-am：12/23 -3.73%。</li><li><span class="res correct">對</span><b>3037</b> 看跌：2026-12-22-pm：12/23 欣興跌約 9.2%。</li></ul></div>
 </section>
 <section id="calendar"><h2>近期行事曆</h2>
-<div class="card"><table class="cal"><tr><td>2026-12-23</td><td>美國 11 月 PCE、第三季 GDP 終值（台北時間 21:30）</td></tr><tr><td>2026-12-24</td><td>美股提前收盤；2449（12/17）1w 預判到期</td></tr><tr><td>2026-12-25</td><td>美股休市；2395、2408（2026-12-18-pm）1w 預判到期</td></tr><tr><td>2026-12-28</td><td>2308（2026-12-21-pm）1w 預判到期</td></tr></table></div>
+<div class="card"><table class="cal"><tr><td>2026-12-23</td><td>美國 11 月 PCE、第三季 GDP 終值（台北時間 21:30）</td></tr><tr><td>2026-12-24</td><td>美股提前收盤</td></tr><tr><td>2026-12-25</td><td>美股休市</td></tr></table></div>
 </section>
-<footer><a href="../index.html">最新一期</a> · <a href="index.html">歷史報告</a><br>本報告由 AI 自動整理，僅供參考，不構成投資建議。</footer>
+<nav class="pager" aria-label="其他期"><a href="../archive/2026-12-23-am.html">← 12/23 盤前版</a><span></span></nav><footer><a href="../index.html">最新一期</a> · <a href="index.html">歷史報告</a><br>本報告由 AI 自動整理，僅供參考，不構成投資建議。</footer>
+<script>var BASE = "../";
+/* Shared stock search: inlined into every page that has the search box. BASE is the path to the site root. */
+var Search = (function () {
+"use strict";
+var NOISE = /(新聞|股價|股票|個股|行情|走勢|報價)$/;
+/* Large US names people look up, so they are found before any report mentions them. */
+var US = {AAPL: "蘋果 Apple", MSFT: "微軟 Microsoft", GOOGL: "谷歌 Alphabet Google", AMZN: "亞馬遜 Amazon", META: "Meta 臉書 Facebook",
+  NVDA: "輝達 NVIDIA 英偉達", TSLA: "特斯拉 Tesla", AVGO: "博通 Broadcom", AMD: "超微 AMD", MU: "美光 Micron", INTC: "英特爾 Intel",
+  QCOM: "高通 Qualcomm", ORCL: "甲骨文 Oracle", TSM: "台積電ADR", ASML: "艾司摩爾 ASML", ARM: "安謀 Arm", SMCI: "美超微 Supermicro",
+  DELL: "戴爾 Dell", IBM: "IBM", CSCO: "思科 Cisco", ADBE: "奧多比 Adobe", CRM: "賽富時 Salesforce", NFLX: "網飛 Netflix", PLTR: "Palantir",
+  JPM: "摩根大通 JPMorgan", BAC: "美國銀行 Bank of America", GS: "高盛 Goldman Sachs", MS: "摩根士丹利 Morgan Stanley", V: "Visa", MA: "萬事達卡 Mastercard",
+  LLY: "禮來 Eli Lilly", JNJ: "嬌生 Johnson", UNH: "聯合健康 UnitedHealth", PFE: "輝瑞 Pfizer", MRK: "默克 Merck", NVO: "諾和諾德 Novo Nordisk",
+  XOM: "埃克森美孚 Exxon", CVX: "雪佛龍 Chevron", WMT: "沃爾瑪 Walmart", COST: "好市多 Costco", KO: "可口可樂 Coca-Cola", PEP: "百事 Pepsi",
+  MCD: "麥當勞 McDonald's", SBUX: "星巴克 Starbucks", NKE: "耐吉 Nike", DIS: "迪士尼 Disney", BA: "波音 Boeing", CAT: "開拓重工 Caterpillar",
+  GE: "奇異 GE", F: "福特 Ford", GM: "通用汽車 GM", UBER: "優步 Uber"};
+var ALIAS = {"2330": "tsmc 護國神山 台積", "2317": "foxconn hon hai", "2454": "mediatek 發哥", "2303": "umc", "2308": "delta",
+  "3711": "ase 日月光", "2382": "quanta", "3231": "wistron", "2357": "asus", "2353": "acer", "2603": "evergreen", "2412": "chunghwa 中華電信",
+  "2618": "eva air", "2610": "china airlines 中華航空", "0050": "台灣五十", "2498": "htc", "2881": "fubon 富邦金控", "2882": "cathay 國泰金控", "2891": "ctbc 中信金控"};
+var state = {market: null, mindex: {}, byCode: {}, index: []};
+var loading = null;
+
+function norm(s) { return String(s || "").normalize("NFKC").toUpperCase().replace(/臺/g, "台").trim(); }
+function hot(code) { return state.mindex[code] ? state.mindex[code][2] : 0; }
+function getJSON(path) {
+  return fetch(BASE + path, {cache: "no-cache"}).then(function (r) {
+    if (!r.ok) throw new Error(path + " " + r.status);
+    return r.json();
+  });
+}
+function build(mindex, market) {
+  state.mindex = mindex || {};
+  state.market = market;
+  var by = state.byCode = {};
+  ((market && market.stocks) || []).forEach(function (s) { by[s.c] = s; });
+  Object.keys(state.mindex).forEach(function (c) {
+    if (!by[c]) by[c] = {c: c, n: state.mindex[c][0], m: state.mindex[c][1], i: ""};
+  });
+  Object.keys(US).forEach(function (c) {
+    if (!by[c]) by[c] = {c: c, n: US[c].split(" ")[0], m: "美股", i: ""};
+  });
+  state.index = Object.keys(by).map(function (c) {
+    var s = by[c];
+    return {s: s, code: norm(s.c), name: norm(s.n), more: norm([ALIAS[c], s.m === "美股" ? US[c] : ""].join(" ")),
+            ind: norm(s.i), val: (s.p || 0) * (s.v || 0)};
+  });
+}
+function load() {
+  if (!loading) loading = Promise.all([
+    getJSON("data/mentions-index.json").catch(function () { return {}; }),
+    getJSON("data/market.json").catch(function () { return null; })
+  ]).then(function (r) { build(r[0], r[1]); return state; });
+  return loading;
+}
+function clean(q) {
+  return norm(q).split(/[\s,，、]+/).map(function (t) { return t.replace(NOISE, "") || t; })
+    .filter(function (t, i, all) { return t && !(all.length > 1 && NOISE.test(t)); });
+}
+/* 0 exact code or name, 1 exact alias, 2 partial, 3 industry, -1 no match */
+function rank(x, t) {
+  if (x.code === t || x.name === t) return 0;
+  if ((" " + x.more + " ").indexOf(" " + t + " ") >= 0) return 1;
+  if (x.code.indexOf(t) === 0 || x.name.indexOf(t) >= 0 || x.more.indexOf(t) >= 0) return 2;
+  return x.ind.indexOf(t) >= 0 ? 3 : -1;
+}
+/* → [{s, r}] best first. Every word must match; an industry word alone lists that industry. */
+function find(q) {
+  var words = clean(q);
+  if (!words.length) return [];
+  var hits = [], whole = words.join("");  // "台 積" should still find 台積電
+  state.index.forEach(function (x) {
+    var ranks = words.map(function (t) { return rank(x, t); });
+    var r = ranks.indexOf(-1) < 0 ? Math.min.apply(null, ranks) : -1, w = rank(x, whole);
+    if (w >= 0) r = r < 0 ? w : Math.min(r, w);
+    if (r >= 0) hits.push({s: x.s, r: r, val: x.val});
+  });
+  hits.sort(function (a, b) {
+    return Math.min(a.r, 2) - Math.min(b.r, 2) || (hot(b.s.c) ? 1 : 0) - (hot(a.s.c) ? 1 : 0) || b.val - a.val || (a.s.c < b.s.c ? -1 : 1);
+  });
+  return hits.map(function (h) { return {s: h.s, r: h.r}; });
+}
+/* The one stock a query clearly means, or null */
+function sure(hits) { return hits.length && (hits.length === 1 || (hits[0].r < 2 && hits[0].r < hits[1].r)) ? hits[0].s : null; }
+function href(code) { return BASE + "stock.html?code=" + encodeURIComponent(code); }
+
+function el(tag, cls, text) {
+  var x = document.createElement(tag);
+  if (cls) x.className = cls;
+  if (text !== undefined && text !== null) x.textContent = String(text);
+  return x;
+}
+function add(parent) {
+  for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]);
+  return parent;
+}
+function clear(x) { while (x.firstChild) x.removeChild(x.firstChild); }
+function pctEl(p) {
+  if (p === null || p === undefined) return null;
+  return el("span", "pc " + (p > 0 ? "up" : p < 0 ? "down" : "flat"), (p > 0 ? "+" : "") + Number(p).toFixed(2) + "%");
+}
+function row(s) {
+  var a = el("a");
+  a.href = href(s.c);
+  add(a, el("b", null, s.c), el("span", "nm", s.n || ""), el("small", null, s.i || s.m), pctEl(s.pct));
+  return add(el("li"), a);
+}
+function attach(form) {
+  var input = form.querySelector("input"), sug = form.nextElementSibling;
+  function show() {
+    load().then(function () {
+      var hits = find(input.value).slice(0, 8);
+      clear(sug);
+      hits.forEach(function (h) { add(sug, row(h.s)); });
+      if (!hits.length && input.value.trim()) add(sug, el("li", "none", "找不到「" + input.value.trim() + "」"));
+      sug.hidden = !input.value.trim();
+    });
+  }
+  input.addEventListener("input", show);
+  input.addEventListener("focus", function () { load(); if (input.value.trim()) show(); });
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var q = input.value.trim();
+    if (!q) { input.focus(); return; }
+    load().then(function () {
+      var s = sure(find(q));
+      location.href = s ? href(s.c) : BASE + "stock.html?q=" + encodeURIComponent(q);
+    });
+  });
+  form.parentNode.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") { sug.hidden = true; return; }
+    if (sug.hidden || (ev.key !== "ArrowDown" && ev.key !== "ArrowUp")) return;
+    var links = Array.prototype.slice.call(sug.querySelectorAll("a"));
+    var at = links.indexOf(document.activeElement) + (ev.key === "ArrowDown" ? 1 : -1);
+    if (document.activeElement !== input && links.indexOf(document.activeElement) < 0) return;
+    ev.preventDefault();
+    (links[at] || input).focus();
+  });
+  document.addEventListener("click", function (ev) {
+    if (!form.contains(ev.target) && !sug.contains(ev.target)) sug.hidden = true;
+  });
+}
+return {state: state, load: load, find: find, sure: sure, hot: hot, href: href, el: el, add: add, clear: clear, row: row,
+        pctEl: pctEl, getJSON: getJSON, attach: attach};
+})();
+Search.attach(document.querySelector("form.search"));
+</script>
+<script>
+(function () {
+  var bar = document.querySelector(".cats");
+  if (!bar) return;
+  bar.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("button");
+    if (!btn) return;
+    bar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+    document.querySelectorAll("article.news").forEach(function (a) {
+      a.hidden = !!btn.dataset.cat && a.dataset.cat !== btn.dataset.cat;
+    });
+  });
+})();
+</script>
 </div>
 </body>
 </html>

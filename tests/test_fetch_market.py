@@ -166,6 +166,60 @@ class FetchAllTest(unittest.TestCase):
         self.assertEqual(self.out.read_text(encoding="utf-8"), '{"old": true}')
         self.assertEqual(list(self.out.parent.iterdir()), [self.out])
 
+    def test_truncated_listed_directory_keeps_known_industry(self):
+        """A cut-off ISIN page must not wipe the industry of listed stocks (it did on 2026-12-23)."""
+        self.stub({"20261207": json.dumps(TWSE_JSON).encode()})
+        self.assertEqual(fm.fetch_all(self.out, date(2026, 12, 7)), 0)
+        good = fm._get
+        fm._get = lambda url: b"<table>" if "strMode=2" in url else good(url)
+        old = json.loads(self.out.read_text(encoding="utf-8"))
+        old["directory"] = {"上市": "2026-11-01", "上櫃": "2026-11-01"}  # due for a new download
+        self.out.write_text(json.dumps(old), encoding="utf-8")
+        self.assertEqual(fm.fetch_all(self.out, date(2026, 12, 7)), 0)
+        by = {s["c"]: s for s in json.loads(self.out.read_text(encoding="utf-8"))["stocks"]}
+        self.assertEqual(by["1101"]["i"], "其他業")
+
+    def test_directory_is_downloaded_once_a_week(self):
+        self.stub({"20261207": json.dumps(TWSE_JSON).encode()})
+        orig, fm.MIN_DIRECTORY = fm.MIN_DIRECTORY, 1
+        good, calls = fm._get, []
+        fm._get = lambda url: calls.append(url) or good(url)
+        try:
+            for day, downloads in ((7, 2), (7, 2)):
+                self.assertEqual(fm.fetch_all(self.out, date(2026, 12, day)), 0)
+                self.assertEqual(sum("strMode" in u for u in calls), downloads)
+        finally:
+            fm.MIN_DIRECTORY = orig
+
+    def test_one_market_down_keeps_its_old_quotes_and_date(self):
+        self.stub({"20261207": json.dumps(TWSE_JSON).encode()})
+        fm.fetch_all(self.out, date(2026, 12, 7))
+        self.stub({"20261208": json.dumps(dict(TWSE_JSON, date="20261208")).encode()}, tpex=[])
+        self.assertEqual(fm.fetch_all(self.out, date(2026, 12, 8)), 0)
+        data = json.loads(self.out.read_text(encoding="utf-8"))
+        self.assertEqual(data["dates"], {"上市": "2026-12-08", "上櫃": "2026-12-07"})
+        self.assertEqual({s["c"]: s for s in data["stocks"]}["6488"]["p"], 533.0)
+
+    def test_get_retries_a_cut_off_download(self):
+        import http.client
+        calls = []
+
+        def flaky(url):
+            calls.append(url)
+            if len(calls) < 3:
+                raise http.client.IncompleteRead(b"")
+            return b"ok"
+        orig, fm._get_once = fm._get_once, flaky
+        try:
+            self.assertEqual(self.orig[0]("https://x"), b"ok")
+        finally:
+            fm._get_once = orig
+
+    def test_parse_isin_keeps_innovation_board_and_tdr(self):
+        html = "<table>" + isin_header("創新板") + isin_row("2258　鴻華先進-創", "TW", "2023/11/20", "上市", "汽車工業", "E", "") \
+            + isin_header("臺灣存託憑證(TDR)") + isin_row("9105　泰金寶-DR", "TW", "2003/09/22", "上市", "", "E", "") + "</table>"
+        self.assertEqual([(r["c"], r["i"]) for r in parse_isin(html, "上市")], [("2258", "汽車工業"), ("9105", "存託憑證")])
+
     def test_empty_tpex_returns_1_and_writes_nothing(self):
         self.stub({"20261207": json.dumps(TWSE_JSON).encode()}, tpex=[])
         self.assertEqual(fm.fetch_all(self.out, date(2026, 12, 7)), 1)

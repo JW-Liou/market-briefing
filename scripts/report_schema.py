@@ -1,5 +1,6 @@
 """Validate a market-briefing report dict. Standard library only."""
 import re
+from collections import Counter
 from datetime import datetime
 
 REQUIRED_TOP = ("id", "edition", "date", "generated_at", "window_start", "headline", "news")
@@ -10,6 +11,10 @@ DIRECTIONS = ("up", "down")
 HORIZONS = ("1d", "1w")
 RESULTS = ("correct", "wrong", "unclear")
 NEWS_MIN, NEWS_MAX = 15, 25
+CATEGORIES = ("大盤籌碼", "科技", "金融", "傳產能源", "生技消費", "總經政策")
+MIN_CATEGORIES = 5  # an edition should touch at least this many categories
+MAX_SHARE = 0.4  # no category or single stock should fill more of the news than this
+HEADLINE_MAX = 45
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -44,6 +49,26 @@ def _check_list(data, key, required, errors, enums=None):
             if item.get(k) not in allowed:
                 errors.append(f"{key}[{i}].{k}: must be one of {allowed}, got {item.get(k)!r}")
     return items
+
+
+def _variety_warnings(data, news):
+    out = []
+    if len(data["headline"]) > HEADLINE_MAX:
+        out.append(f"headline: {len(data['headline'])} characters, keep it within {HEADLINE_MAX}")
+    if not news:
+        return out
+    cats = Counter(n.get("category") for n in news)
+    missing = cats.pop(None, 0)
+    if missing:
+        out.append(f"news: {missing} items have no category")
+    elif len(cats) < MIN_CATEGORIES:
+        out.append(f"variety: only {len(cats)} categories, nothing about {'、'.join(c for c in CATEGORIES if c not in cats)}")
+    limit = max(3, int(len(news) * MAX_SHARE))
+    codes = Counter(c for n in news for c in {t["code"] for t in n.get("tickers", [])})
+    for label, count in cats.most_common(1) + codes.most_common(3):
+        if count > limit:
+            out.append(f"variety: {label} is in {count} of {len(news)} items (at most {limit}); merge repeats and cover others")
+    return out
 
 
 def validate_report(data):
@@ -97,6 +122,8 @@ def validate_report(data):
             errors.append(f"{p}.url: must be an http(s) URL")
         if "impact" in item and item["impact"] not in IMPACTS:
             errors.append(f"{p}.impact: must be one of {IMPACTS}, got {item['impact']!r}")
+        if "category" in item and item["category"] not in CATEGORIES:
+            errors.append(f"{p}.category: must be one of {CATEGORIES}, got {item['category']!r}")
         imp = item.get("importance")
         if "importance" in item and not (isinstance(imp, int) and not isinstance(imp, bool) and 1 <= imp <= 5):
             errors.append(f"{p}.importance: must be an integer 1-5, got {imp!r}")
@@ -119,6 +146,9 @@ def validate_report(data):
 
     if not NEWS_MIN <= len(news) <= NEWS_MAX:
         warnings.append(f"news: {len(news)} items, expected {NEWS_MIN}-{NEWS_MAX}")
+
+    if not errors:
+        warnings.extend(_variety_warnings(data, news))
 
     _check_list(data, "market", ("name", "value"), errors)
     _check_list(data, "stocks", ("code", "name", "note"), errors, {"market": MARKETS})
