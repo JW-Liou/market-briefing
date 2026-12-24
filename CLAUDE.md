@@ -72,7 +72,9 @@ python scripts/market_facts.py
 
 找到題目後，用 WebSearch 查原因與出處。盤面數字可以直接引用，但要寫資料日；沒查到原因就只寫事實，不要猜。
 
-再用 WebSearch 搜尋 `window_start` 之後的新聞。搜尋的 `mode` 一律用 `extended`（`standard` 常常找不到當天的報導）。WebFetch 可能被雲端網路擋住：第一次失敗後，這期就改用搜尋摘要，不要逐站重試。
+再用 WebSearch 搜尋 `window_start` 之後的新聞。搜尋的 `mode` 一律用 `extended`（`standard` 常常找不到當天的報導）。用 WebFetch 打開重要新聞的原文，確認內容、數字與發布時間。雲端只開放這些新聞網站：`www.cna.com.tw`、`news.cnyes.com`、`www.cnyes.com`、`money.udn.com`、`www.ctee.com.tw`、`www.moneydj.com`、`tw.stock.yahoo.com`、`www.cnbc.com`，同一件事優先選這些網站的報導。其他網站（例如 `udn.com`）連不上，不要試，改用搜尋摘要。某一站失敗時只略過那一站，其他站照常使用。
+
+新聞的 `time` 要用原文或搜尋結果標示的發布時間，不可以用網址序號或盤中報導推估；查不到就換一則有標示時間的報導，或不收。
 
 **六個分類每一類都至少搜尋一次**，不要找到科技新聞就停：
 
