@@ -59,3 +59,5 @@
 {"target": "MSFT", "direction": "up", "horizon": "1w", "reason": "12/24 +1.40% 逆費半走強，晶片法案與出口管制對軟體與雲端衝擊較小，年底資金有輪動至大型平台股的跡象。風險：10 年期殖利率站穩 5% 以上與升息預期。", "report_id": "2026-12-25-am", "status": "pending", "note": ""}
 {"target": "2882", "direction": "up", "horizon": "1w", "reason": "法人看好升息利差與壽險受惠股市熱絡，且高股息 ETF 換股賣壓 12/28 結束；一週內有補漲空間。風險：美債殖利率破 5%、外資轉賣。", "report_id": "2026-12-25-pm", "status": "pending", "note": ""}
 {"target": "AMD", "direction": "down", "horizon": "1w", "reason": "路透分析指晶片出口管制法案可能增加超微法遵成本並衝擊營收，12/28 美股復市時才一次反映；風險：法案緩衝期長、資金回補科技股。", "report_id": "2026-12-25-pm", "status": "pending", "note": ""}
+{"target": "MU", "direction": "down", "horizon": "1w", "reason": "TrendForce 資料顯示 NAND 現貨自高點跌約 59%、DDR5 跌約 18%，前次財報後已有利多出盡走勢；一週內記憶體族群有現貨價疑慮的賣壓。風險：三大廠稱產能售罄、資金回補科技股。", "report_id": "2026-12-26-am", "status": "pending", "note": ""}
+{"target": "6505", "direction": "up", "horizon": "1w", "reason": "科威特連續遇襲、荷莫茲局勢未解，Brent 維持 90 美元上下，油品相關股受供應風險支撐；風險：中東降溫導致油價回落、外資持續賣超。", "report_id": "2026-12-26-am", "status": "pending", "note": ""}
