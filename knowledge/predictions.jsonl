@@ -57,3 +57,5 @@
 {"target": "2891", "direction": "up", "horizon": "1w", "reason": "投信換股賣壓於 12/28 結束，外資連日承接，12/24 收 56.40 元；賣壓退場後有補漲空間。風險：美債殖利率升破 5%、外資轉賣。", "report_id": "2026-12-24-pm", "status": "pending", "note": ""}
 {"target": "2330", "direction": "down", "horizon": "1d", "reason": "費半 12/24 -0.9%、台積電 ADR -0.50%，川普改口簽署晶片法案，稀土反制傳聞待釐清；12/28 復市首日一次反映海外弱勢，且 12/24 已先反彈 2.66%。風險：外資持續買超、內資年底作帳。", "report_id": "2026-12-25-am", "status": "pending", "note": ""}
 {"target": "MSFT", "direction": "up", "horizon": "1w", "reason": "12/24 +1.40% 逆費半走強，晶片法案與出口管制對軟體與雲端衝擊較小，年底資金有輪動至大型平台股的跡象。風險：10 年期殖利率站穩 5% 以上與升息預期。", "report_id": "2026-12-25-am", "status": "pending", "note": ""}
+{"target": "2882", "direction": "up", "horizon": "1w", "reason": "法人看好升息利差與壽險受惠股市熱絡，且高股息 ETF 換股賣壓 12/28 結束；一週內有補漲空間。風險：美債殖利率破 5%、外資轉賣。", "report_id": "2026-12-25-pm", "status": "pending", "note": ""}
+{"target": "AMD", "direction": "down", "horizon": "1w", "reason": "路透分析指晶片出口管制法案可能增加超微法遵成本並衝擊營收，12/28 美股復市時才一次反映；風險：法案緩衝期長、資金回補科技股。", "report_id": "2026-12-25-pm", "status": "pending", "note": ""}
