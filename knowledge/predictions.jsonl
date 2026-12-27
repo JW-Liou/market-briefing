@@ -61,3 +61,5 @@
 {"target": "AMD", "direction": "down", "horizon": "1w", "reason": "路透分析指晶片出口管制法案可能增加超微法遵成本並衝擊營收，12/28 美股復市時才一次反映；風險：法案緩衝期長、資金回補科技股。", "report_id": "2026-12-25-pm", "status": "pending", "note": ""}
 {"target": "MU", "direction": "down", "horizon": "1w", "reason": "TrendForce 資料顯示 NAND 現貨自高點跌約 59%、DDR5 跌約 18%，前次財報後已有利多出盡走勢；一週內記憶體族群有現貨價疑慮的賣壓。風險：三大廠稱產能售罄、資金回補科技股。", "report_id": "2026-12-26-am", "status": "pending", "note": ""}
 {"target": "6505", "direction": "up", "horizon": "1w", "reason": "科威特連續遇襲、荷莫茲局勢未解，Brent 維持 90 美元上下，油品相關股受供應風險支撐；風險：中東降溫導致油價回落、外資持續賣超。", "report_id": "2026-12-26-am", "status": "pending", "note": ""}
+{"target": "2002", "direction": "down", "horizon": "1w", "reason": "陸鋼庫存較年初增 20.8%、中國業獲利 -25.4%，加拿大自 12/30 縮減台灣配額；一週內出口壓力與價差擔憂偏空。風險：年底作帳資金輪動傳產、陸鋼減產。", "report_id": "2026-12-28-am", "status": "pending", "note": ""}
+{"target": "1795", "direction": "up", "horizon": "1w", "reason": "取得首張美國 FDA 藥證且生技族群資金回流（授權、藥證事件密集）；一週內有題材延續空間。風險：消息已反映、封關前獲利了結。", "report_id": "2026-12-28-am", "status": "pending", "note": ""}
