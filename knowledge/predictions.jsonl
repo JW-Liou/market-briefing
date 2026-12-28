@@ -66,3 +66,5 @@
 {"target": "7765", "direction": "down", "horizon": "1w", "reason": "12 月漲幅逾 130%、周轉率過高被列注意股，資安股 12/28 急殺且事件題材已被反映；一週內獲利了結與處置風險偏空。風險：資安事件續發、PQC 題材重燃買盤。", "report_id": "2026-12-28-pm", "status": "pending", "note": ""}
 {"target": "2603", "direction": "up", "horizon": "1w", "reason": "FactSet 目標價中位數上修至 280.5 元，航運類股 12/28 -0.48% 相對抗跌、近 5 日 +2.06%；封關前有作帳與法人上修支撐。風險：大盤續跌、運價回落。", "report_id": "2026-12-28-pm", "status": "pending", "note": ""}
 {"target": "4174", "direction": "down", "horizon": "1d", "reason": "12/28 漲停 176 元、近 5 日 +39.74%，外資近 5 日賣超 583 張，生技類股指數同日 -1.74%；高檔隔日獲利了結機率較高。風險：授權題材持續、續鎖漲停。", "report_id": "2026-12-28-pm", "status": "pending", "note": ""}
+{"target": "2330", "direction": "up", "horizon": "1d", "reason": "ADR 平盤收 348.03 美元、台指期夜盤大漲 644 點收 38,627，費半尾盤翻紅，12/28 台積電收平盤後有補漲條件；先進製程傳明年漲價 5–10%。風險：外資期貨空單近 10 萬口、晶片管制細則。", "report_id": "2026-12-29-am", "status": "pending", "note": ""}
+{"target": "3026", "direction": "down", "horizon": "1d", "reason": "現增定價 235 元較 12/28 收盤 311.5 元折價約 24%，發行 7,000 張稀釋股本；公告後首個交易日價差收斂壓力大。風險：被動元件族群資金續攻、漲停鎖死。", "report_id": "2026-12-29-am", "status": "pending", "note": ""}
