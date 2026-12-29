@@ -129,3 +129,6 @@
 - 2026-12-28-pm 工具限制：fetch_market.py、market_facts.py 成功；window 僅約 9 小時（07:58 起），新聞 12 則（低於 15）；WebFetch 可讀 cnyes、udn、MoneyDJ（含發布時間），wantrich、pchome、yahoo 域名無法解析；美股 12/28 未開盤故市場數字沿用 12/24。udn 部分頁面時間顯示 00:00 不可採。
 
 - 2026-12-29-am 工具限制：fetch_market.py 成功（上市櫃 12/28）；ptt／pchome／chinatimes／newtalk／cna／ftvnews／benzinga 無法 WebFetch，僅 cnyes、udn、cnbc 可讀並有發布時間；window 12/28 16:50 起，可驗證新聞 15 則（多取自盤前整理文，同一網址含多則）。無預判到期（2308、GOOGL、2345 等 1w 預判待 12/29 起陸續到期）。
+
+- 2026-12-30-am 驗證：2345 1w 看多命中（12/22 收 1,660 → 12/29 收 1,710，約 +3.0%）；GOOGL 1w 看多失敗（289.92 → 285.55，約 -1.5%，12/29 Google 遭駭）。
+- 觀察（待驗證）：一週期看多預判遇突發資安／監管事件時失敗（GOOGL，樣本 1 筆）；12/30 新增 2330 1d 看跌，依據為 ADR -1.56％＋夜盤 -370 點同向走弱。
