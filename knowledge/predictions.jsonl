@@ -83,3 +83,5 @@
 {"target": "6488", "direction": "up", "horizon": "1w", "reason": "12 吋矽晶圓漲價與供給吃緊題材，12/31 盤中漲停、近 5 日 +10.66%，投信連買；風險：外資賣超與漲停未鎖住顯示追價力道有限。", "report_id": "2026-12-31-pm", "status": "pending", "note": ""}
 {"target": "1609", "direction": "up", "horizon": "1w", "reason": "美國 1/1 起對精煉銅課 15% 關稅（2028 年加倍），國際銅價大漲，線纜以銅價加加工費報價、低價庫存有利差；風險：銅價回落、無調價條款的長約工程成本壓力、題材已於 12/31 部分反映。", "report_id": "2027-01-01-am", "status": "pending", "note": ""}
 {"target": "2618", "direction": "down", "horizon": "1w", "reason": "12/31 布蘭特 +7.13% 至 90.33 美元、全年 +48%，伊朗戰事重燃疑慮使燃油成本與升息預期同步上升；風險：油價回落、元旦連假旅運需求支撐。", "report_id": "2027-01-01-am", "status": "pending", "note": ""}
+{"target": "2330", "direction": "down", "horizon": "1d", "reason": "1/4 為連假後首日，需反映美股四連黑、費半 -1.60% 與中國反制風險；風險：外資回流預期、國安基金擴容消息與 12/31 已先跌 1.15%。", "report_id": "2027-01-01-pm", "status": "pending", "note": ""}
+{"target": "2610", "direction": "down", "horizon": "1w", "reason": "布蘭特 12/31 +7.13% 至 90.33 美元，燃油成本與升息預期上升；風險：元旦連假旅運需求、油價回落。", "report_id": "2027-01-01-pm", "status": "pending", "note": ""}
