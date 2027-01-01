@@ -10,6 +10,19 @@ header.top{padding:8px 2px 14px}
 .brand{font-size:13px;color:var(--sub);letter-spacing:.04em}
 .edition{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;margin-right:6px;vertical-align:2px}
 .meta{font-size:13px;color:var(--sub);margin-top:2px}
+.picker{display:flex;gap:8px;margin:8px 0 10px}
+.picker a:hover{text-decoration:none}
+.days,.eds{display:flex;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.days{flex:0 0 auto}.eds{flex:1}
+.step,.day,.ed{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--ink)}
+.step{width:36px;font-size:22px;color:var(--accent)}span.step{opacity:.25;color:var(--sub)}
+.day{font-size:14.5px;font-weight:600;white-space:nowrap}
+.day small{margin-left:2px;color:var(--sub)}
+.ed{flex:1;font-size:15px;font-weight:600;white-space:nowrap}
+.ed+.ed{border-left:1px solid var(--line)}
+.ed[aria-current]{background:var(--accent);color:#fff}
+.ed.off{flex-direction:column;line-height:1.25;font-weight:400;color:var(--sub);opacity:.75}
+.ed.off small{font-size:11px}
 h1{font-size:22px;line-height:1.4;margin:8px 0 0}
 nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 -2px 4px;scrollbar-width:none}
 nav.toc::-webkit-scrollbar{display:none}

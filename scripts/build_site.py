@@ -6,7 +6,7 @@ import json
 import re
 import sys
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -20,6 +20,7 @@ TAIPEI = timezone(timedelta(hours=8))
 SITE_TITLE = "每日市場簡報"
 DISCLAIMER = "本報告由 AI 自動整理，僅供參考，不構成投資建議。"
 EDITION_LABEL = {"am": "盤前版", "pm": "盤後版"}
+WEEKDAYS = "一二三四五六日"
 IMPACT_LABEL = {"bullish": "利多", "bearish": "利空", "neutral": "中性"}
 RESULT_LABEL = {"correct": "對", "wrong": "錯", "unclear": "不明"}
 DIRECTION_LABEL = {"up": "看漲", "down": "看跌"}
@@ -224,9 +225,48 @@ def _pager(base: str, older, newer) -> str:
     return f'<nav class="pager" aria-label="其他期">{link(older, "← {}")}{link(newer, "{} →")}</nav>'
 
 
+def _edition_picker(report: dict, reports: list, base: str) -> str:
+    """Top-of-page row: previous/next day around the date, then that day's 盤前版 and 盤後版.
+
+    reports: every report, newest first. The newest one is linked as the home page.
+    """
+    def href(r):
+        return f"{base}index.html" if r is reports[0] else f'{base}archive/{r["id"]}.html'
+
+    def label(day):
+        d = date.fromisoformat(day)
+        return f"{d:%m/%d}（{WEEKDAYS[d.weekday()]}）"
+
+    days = list(dict.fromkeys(r["date"] for r in reports))  # newest first
+    at = days.index(report["date"])
+
+    def step(i, arrow, text):
+        if not 0 <= i < len(days):
+            return f'<span class="step" aria-hidden="true">{arrow}</span>'
+        target = next(r for r in reports if r["date"] == days[i])  # that day's last edition
+        return f'<a class="step" href="{e(href(target))}" aria-label="{text} {e(label(days[i]))}">{arrow}</a>'
+
+    tabs = []
+    for key, name in EDITION_LABEL.items():
+        r = next((r for r in reports if r["date"] == report["date"] and r["edition"] == key), None)
+        if r is None:
+            # no 盤後版 on Saturdays, so only a weekday's can still be on its way
+            due = key == "pm" and at == 0 and date.fromisoformat(report["date"]).weekday() < 5
+            tabs.append(f'<span class="ed off">{name}<small>{"尚未發布" if due else "無"}</small></span>')
+        elif key == report["edition"]:
+            tabs.append(f'<a class="ed" aria-current="page" href="{e(href(r))}">{name}</a>')
+        else:
+            tabs.append(f'<a class="ed" href="{e(href(r))}">{name}</a>')
+    return (f'<nav class="picker" aria-label="選擇日期與版本"><div class="days">{step(at + 1, "‹", "前一天")}'
+            f'<a class="day" href="{e(base)}archive/index.html" aria-label="{e(label(report["date"]))}，看所有日期">'
+            f'{e(label(report["date"]))}<small>▾</small></a>{step(at - 1, "›", "後一天")}</div>'
+            f'<div class="eds">{"".join(tabs)}</div></nav>')
+
+
 def render_report(report: dict, archive_href: str, home_href: str = "index.html", older=None, newer=None,
-                  facts_html: str = "", record: str = "") -> str:
-    """older/newer: neighbouring reports; facts_html: the 盤面總覽 section (home page only)."""
+                  facts_html: str = "", record: str = "", reports: list = None) -> str:
+    """older/newer: neighbouring reports; facts_html: the 盤面總覽 section (home page only);
+    reports: every report, newest first, for the date and edition picker."""
     edition = EDITION_LABEL.get(report["edition"], report["edition"])
     updated = _tpe(report["generated_at"]).strftime("%Y/%m/%d %H:%M")
     base = home_href[: -len("index.html")] if home_href.endswith("index.html") else ""
@@ -254,7 +294,8 @@ def render_report(report: dict, archive_href: str, home_href: str = "index.html"
     pager = _pager(base, older, newer)
     body = (
         f'<header class="top"><div class="brand">{e(SITE_TITLE)}</div>'
-        f'<div class="meta"><span class="edition">{e(edition)}</span>{e(report["date"])} · 更新 {e(updated)}</div>'
+        f'{_edition_picker(report, reports or [report], base)}'
+        f'<div class="meta">更新 {e(updated)}</div>'
         f'<h1>{e(main_point)}</h1>' + (f'<p class="lead">{e(rest)}</p>' if rest else "") + "</header>\n"
         + f'{search_form(base + "stock.html")}\n'
         f'<nav class="toc">{toc}</nav>\n'
@@ -342,11 +383,12 @@ def build_site(reports_dir: Path, out_dir: Path, predictions_path: Path = None) 
     record = hit_rate(predictions)
     for newer, r, older in zip([None] + reports, reports, reports[1:] + [None]):
         (archive / f"{r['id']}.html").write_text(
-            render_report(r, "index.html", home_href="../index.html", older=older, newer=newer), encoding="utf-8")
+            render_report(r, "index.html", home_href="../index.html", older=older, newer=newer,
+                          reports=reports), encoding="utf-8")
     (archive / "index.html").write_text(render_archive(reports), encoding="utf-8")
     (out_dir / "index.html").write_text(render_report(
         reports[0], "archive/index.html", older=reports[1] if len(reports) > 1 else None,
-        facts_html=render_facts(facts), record=record), encoding="utf-8")
+        facts_html=render_facts(facts), record=record, reports=reports), encoding="utf-8")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
     days = list(((market or {}).get("dates") or {}).values()) + [(facts.get("index") or {}).get("date")]
     build_stock_data(reports, predictions, market, out_dir, max((d for d in days if d), default=""))

@@ -20,6 +20,19 @@ header.top{padding:8px 2px 14px}
 .brand{font-size:13px;color:var(--sub);letter-spacing:.04em}
 .edition{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;margin-right:6px;vertical-align:2px}
 .meta{font-size:13px;color:var(--sub);margin-top:2px}
+.picker{display:flex;gap:8px;margin:8px 0 10px}
+.picker a:hover{text-decoration:none}
+.days,.eds{display:flex;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.days{flex:0 0 auto}.eds{flex:1}
+.step,.day,.ed{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--ink)}
+.step{width:36px;font-size:22px;color:var(--accent)}span.step{opacity:.25;color:var(--sub)}
+.day{font-size:14.5px;font-weight:600;white-space:nowrap}
+.day small{margin-left:2px;color:var(--sub)}
+.ed{flex:1;font-size:15px;font-weight:600;white-space:nowrap}
+.ed+.ed{border-left:1px solid var(--line)}
+.ed[aria-current]{background:var(--accent);color:#fff}
+.ed.off{flex-direction:column;line-height:1.25;font-weight:400;color:var(--sub);opacity:.75}
+.ed.off small{font-size:11px}
 h1{font-size:22px;line-height:1.4;margin:8px 0 0}
 nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 -2px 4px;scrollbar-width:none}
 nav.toc::-webkit-scrollbar{display:none}
@@ -103,7 +116,7 @@ details.news[open] h3::after{content:" －"}
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand">每日市場簡報</div><div class="meta"><span class="edition">盤前版</span>2026-12-17 · 更新 2026/12/17 07:38</div><h1>費半暴衝近 6%、台積電 ADR 大漲 5%，夜盤飆 935 點</h1><p class="lead">但央行升息、美光財報與 Lutnick 聽證三大事件待驗證</p></header>
+<header class="top"><div class="brand">每日市場簡報</div><nav class="picker" aria-label="選擇日期與版本"><div class="days"><a class="step" href="../archive/2026-12-16-pm.html" aria-label="前一天 12/16（三）">‹</a><a class="day" href="../archive/index.html" aria-label="12/17（四），看所有日期">12/17（四）<small>▾</small></a><a class="step" href="../archive/2026-12-18-pm.html" aria-label="後一天 12/18（五）">›</a></div><div class="eds"><a class="ed" aria-current="page" href="../archive/2026-12-17-am.html">盤前版</a><a class="ed" href="../archive/2026-12-17-pm.html">盤後版</a></div></nav><div class="meta">更新 2026/12/17 07:38</div><h1>費半暴衝近 6%、台積電 ADR 大漲 5%，夜盤飆 935 點</h1><p class="lead">但央行升息、美光財報與 Lutnick 聽證三大事件待驗證</p></header>
 <div class="searchbox"><form class="search" action="../stock.html" method="get" role="search"><input id="q" name="q" type="search" value="" placeholder="搜尋個股或產業" autocomplete="off" enterkeyhint="search" aria-label="搜尋個股"><button type="submit">搜尋</button></form><ul class="sug" hidden></ul></div>
 <nav class="toc"><a href="#news">最新重點新聞</a><a href="#market">市場數字</a><a href="#stocks">重點個股</a><a href="#themes">產業與主題</a><a href="#outlook">今日觀察與預判</a><a href="#review">上期預判檢討</a><a href="#calendar">近期行事曆</a></nav>
 <section id="news"><h2>最新重點新聞</h2>

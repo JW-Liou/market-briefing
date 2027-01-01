@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -34,6 +35,38 @@ class RenderReportTest(unittest.TestCase):
         archived = render_report(valid_report(), "index.html", home_href="../index.html")
         self.assertIn('href="../stock.html?code=2330"', archived)
 
+    def test_edition_picker(self):
+        def rep(day, edition):
+            return dict(valid_report(), id=f"{day}-{edition}", date=day, edition=edition)
+        mon_am, sat, fri_pm, fri_am = (rep("2026-12-07", "am"), rep("2026-12-05", "am"),
+                                       rep("2026-12-04", "pm"), rep("2026-12-04", "am"))
+        every = [mon_am, sat, fri_pm, fri_am]  # newest first
+
+        def picker(report, home="index.html"):
+            out = render_report(report, "archive/index.html", home_href=home, reports=every)
+            self.assertLess(out.index('<nav class="picker"'), out.index("<h1>"))
+            return out.split('<nav class="picker"')[1].split("</nav>")[0]
+
+        home = picker(mon_am)
+        self.assertIn("12/07（一）", home)
+        self.assertIn('<a class="ed" aria-current="page" href="index.html">盤前版</a>', home)
+        self.assertIn("盤後版<small>尚未發布</small>", home)
+        self.assertIn('href="archive/2026-12-05-am.html" aria-label="前一天 12/05（六）"', home)
+        self.assertNotIn("後一天", home)
+
+        saturday = picker(sat, "../index.html")
+        self.assertIn("盤後版<small>無</small>", saturday)
+        self.assertIn('href="../archive/2026-12-04-pm.html" aria-label="前一天', saturday)  # the day's last edition
+        self.assertIn('href="../index.html" aria-label="後一天', saturday)  # the newest edition is the home page
+
+        friday = picker(fri_pm, "../index.html")
+        self.assertIn('<a class="ed" href="../archive/2026-12-04-am.html">盤前版</a>', friday)
+        self.assertIn('aria-current="page" href="../archive/2026-12-04-pm.html">盤後版</a>', friday)
+        self.assertNotIn("前一天", friday)
+
+        every[:] = [sat, fri_pm, fri_am]
+        self.assertIn("盤後版<small>無</small>", picker(sat))  # Saturday has no 盤後版 to wait for
+
     def test_render_empty_news(self):
         r = valid_report()
         r["news"] = []
@@ -61,7 +94,9 @@ class RenderReportTest(unittest.TestCase):
 
     def test_calendar_date_can_wrap(self):
         out = render_report(valid_report(), "archive/index.html")
-        self.assertNotIn("white-space:nowrap", out)
+        cal = re.findall(r"table\.cal[^{]*\{[^}]*\}", out)
+        self.assertTrue(cal)
+        self.assertNotIn("white-space:nowrap", "".join(cal))
 
 
     def test_headline_drops_edition_and_splits(self):
